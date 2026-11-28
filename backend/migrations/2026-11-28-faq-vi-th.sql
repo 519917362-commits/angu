@@ -41,107 +41,46 @@ UPDATE products SET
 WHERE slug = 'passive-slope-protection-barrier-gl100';
 
 -- ── 2) 六款模板 FAQ：只换 MOQ / 认证 / 交期 / 包装四条 ──
+--
+-- 服务器 sqlite3 是 3.26 (2018)，json_set 对 '$[0].a' 这种数组元素子字段路径直接报
+-- "JSON path error"，那个能力要 3.31+。所以这里改成整段 JSON 重写：
+-- 基底是线上原始 8 问，只把 0/1/2/6 四条答案换成本表校对后的译文，
+-- 产品专属问题（网球场高度、PVC 选项、SS304/316 差异、海边寿命等）一字不动。
 
--- crimped-wire-mesh-10mm（不锈钢轧花网，实际 MOQ 10 m²，旧模板写 1000 m²）
 UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ là 10 m² mỗi quy cách. Đây là lưới thép không gỉ bán theo diện tích, nên mức tối thiểu là một thùng gỗ chứ không phải một container.',
-    '$[1].a', 'ISO 9001. Lưới sản xuất theo ASTM A478 và ISO 4783, mỗi thùng giao kèm chứng chỉ nhà máy ghi đường kính dây, độ bền kéo và mác hợp kim thực tế — 304 hoặc 316.',
-    '$[2].a', '7–15 ngày. 40HQ chứa khoảng 800 m², đóng trong thùng gỗ.',
-    '$[6].a', 'Thùng gỗ. Khổ rộng 1.0–1.5 m, cắt dài tới 6.0 m, nên đoạn dài không phải nối.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 10 ตร.ม. ต่อขนาด เป็นตาข่ายสแตนเลสที่ขายตามพื้นที่ ขั้นต่ำจึงเป็นหนึ่งลังไม้ ไม่ใช่หนึ่งตู้',
-    '$[1].a', 'ISO 9001 ตาข่ายผลิตตาม ASTM A478 และ ISO 4783 แต่ละลังส่งพร้อมใบรับรองโรงงานระบุขนาดลวด ค่าความต้านทานแรงดึง และเกรด alloy จริง — 304 หรือ 316',
-    '$[2].a', '7–15 วัน 40HQ บรรจุได้ราว 800 ตร.ม. บรรจุในลังไม้',
-    '$[6].a', 'ลังไม้ แผงกว้าง 1.0–1.5 ม. ตัดยาวได้ถึง 6.0 ม. แนวยาวจึงไม่ต้องต่อ'
-  ),
-  updated_at = CURRENT_TIMESTAMP
-WHERE slug = 'crimped-wire-mesh-10mm';
-
--- cattle-fence-150mm（牧场网按卷卖，50 卷 × 50 m）
-UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ 50 cuộn. Mỗi cuộn 50 m, nên đơn tối thiểu tương đương 2.5 km hàng rào ở cả bốn chiều cao.',
-    '$[1].a', 'ISO 9001 và CE. Dây thép đạt ASTM A116 và AS/NZS 2423, phiếu nhà máy ghi cấp kẽm — Class 1 (≥120 g/m²) hoặc Class 3 (≥230 g/m²).',
-    '$[2].a', '7–15 ngày. 40HQ chứa khoảng 640 cuộn.',
-    '$[6].a', 'Cuộn được đai lại, chuẩn 50 m. Cuộn 100 m và 200 m có theo yêu cầu.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 50 ม้วน ม้วนละ 50 ม. ยอดสั่งขั้นต่ำจึงเท่ากับแนวรั้ว 2.5 กม. ในทุกระดับความสูง',
-    '$[1].a', 'ISO 9001 และ CE ลวดได้มาตรฐาน ASTM A116 และ AS/NZS 2423 ใบรับรองโรงงานระบุชั้นสังกะสี — Class 1 (≥120 ก./ตร.ม.) หรือ Class 3 (≥230 ก./ตร.ม.)',
-    '$[2].a', '7–15 วัน 40HQ บรรจุได้ราว 640 ม้วน',
-    '$[6].a', 'ม้วนรัดด้วยแถบ มาตรฐาน 50 ม. มีขนาด 100 ม. และ 200 ม. ตามสั่ง'
-  ),
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ 50 cuộn. Mỗi cuộn 50 m, nên đơn tối thiểu tương đương 2.5 km hàng rào ở cả bốn chiều cao."},{"q":"Sản phẩm có những chứng nhận gì?","a":"ISO 9001 và CE. Dây thép đạt ASTM A116 và AS/NZS 2423, phiếu nhà máy ghi cấp kẽm — Class 1 (≥120 g/m²) hoặc Class 3 (≥230 g/m²)."},{"q":"Thời gian giao hàng là bao lâu?","a":"7–15 ngày. 40HQ chứa khoảng 640 cuộn."},{"q":"Bạn có cung cấp mẫu miễn phí không?","a":"Có, mẫu A4 miễn phí. Khách hàng chịu phí vận chuyển nhanh (30-50 USD qua DHL/FedEx)."},{"q":"Tuổi thọ hàng rào trong môi trường ven biển?","a":"Với mạ kẽm Cấp 3 (>=230g/m²), tuổi thọ 25-30+ năm. Khuyến nghị hợp kim Kẽm-Nhôm cho môi trường cực kỳ ăn mòn."},{"q":"Những ngành nào sử dụng sản phẩm?","a":"Nông nghiệp, chăn nuôi, bảo tồn động vật hoang dã, hạ tầng đường cao tốc và sân bay tại hơn 30 quốc gia."},{"q":"Bạn sử dụng bao bì đóng gói như thế nào?","a":"Cuộn được đai lại, chuẩn 50 m. Cuộn 100 m và 200 m có theo yêu cầu."},{"q":"Làm thế nào để nhận báo giá?","a":"Gửi quy cách (đường kính dây, mắt lưới, chiều cao, số lượng), cấp mạ kẽm và cảng. Phản hồi trong 24 giờ."}]',
+  faq_th = '[{"q":"จำนวนสั่งซื้อขั้นต่ำ (MOQ) คือเท่าใด?","a":"MOQ 50 ม้วน ม้วนละ 50 ม. ยอดสั่งขั้นต่ำจึงเท่ากับแนวรั้ว 2.5 กม. ในทุกระดับความสูง"},{"q":"ผลิตภัณฑ์มีการรับรองอะไรบ้าง?","a":"ISO 9001 และ CE ลวดได้มาตรฐาน ASTM A116 และ AS/NZS 2423 ใบรับรองโรงงานระบุชั้นสังกะสี — Class 1 (≥120 ก./ตร.ม.) หรือ Class 3 (≥230 ก./ตร.ม.)"},{"q":"ระยะเวลาจัดส่งนานเท่าใด?","a":"7–15 วัน 40HQ บรรจุได้ราว 640 ม้วน"},{"q":"มีตัวอย่างฟรีหรือไม่?","a":"มีตัวอย่าง A4 ฟรี ลูกค้ารับผิดชอบค่าจัดส่งด่วน (30-50 USD ทาง DHL/FedEx)"},{"q":"อายุการใช้งานในสภาพแวดล้อมชายฝั่ง?","a":"Class 3 (>=230 ก./ตร.ม.) อายุ 25-30+ ปี แนะนำสังกะสี-อะลูมิเนียมสำหรับสภาพแวดล้อมกัดกร่อนรุนแรง"},{"q":"อุตสาหกรรมใดใช้ผลิตภัณฑ์?","a":"เกษตรกรรม ปศุสัตว์ อนุรักษ์สัตว์ป่า โครงสร้างพื้นฐานทางหลวงและสนามบิน ในกว่า 30 ประเทศ"},{"q":"ใช้บรรจุภัณฑ์แบบใด?","a":"ม้วนรัดด้วยแถบ มาตรฐาน 50 ม. มีขนาด 100 ม. และ 200 ม. ตามสั่ง"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งข้อกำหนด (เส้นผ่านศูนย์กลางลวด ขนาดตา ความสูง ปริมาณ) ระดับการชุบ และท่าเรือ ตอบกลับภายใน 24 ชม."}]',
   updated_at = CURRENT_TIMESTAMP
 WHERE slug = 'cattle-fence-150mm';
 
--- stadium-fence-50mm（球场围网，实际 200 m² / 7–15 天，旧模板 1000 m² / 15–20 天）
 UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ 200 m², tương đương khoảng 67 m hàng rào cao 3 m. Đơn thử nhỏ hơn được báo giá theo bộ cuộn, cột và phụ kiện cố định.',
-    '$[1].a', 'ISO 9001. Lưới đạt ASTM A392 và EN 10223-2, chứng chỉ nhà máy ghi độ bền kéo thực tế của dây và khối lượng kẽm từng lô.',
-    '$[2].a', '7–15 ngày. 40HQ chứa khoảng 1.200 m².',
-    '$[6].a', 'Cuộn bọc màng HDPE, mỗi cuộn 10, 15 hoặc 25 m; cột và phụ kiện đóng thùng riêng trong cùng container.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 200 ตร.ม. ประมาณ 67 ม. ของรั้วสูง 3 ม. ออเดอร์ทดลองที่เล็กกว่านี้คิดราคาเป็นชุดม้วน เสา และอุปกรณ์ยึด',
-    '$[1].a', 'ISO 9001 ตาข่ายได้มาตรฐาน ASTM A392 และ EN 10223-2 ใบรับรองโรงงานระบุค่าความต้านทานแรงดึงจริงของลวดและน้ำหนักสังกะสีแต่ละล็อต',
-    '$[2].a', '7–15 วัน 40HQ บรรจุได้ราว 1,200 ตร.ม.',
-    '$[6].a', 'ม้วนห่อฟิล์ม HDPE ม้วนละ 10, 15 หรือ 25 ม. เสาและอุปกรณ์บรรจุลังไม้แยก ส่งในตู้เดียวกัน'
-  ),
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ là 10 m² mỗi quy cách. Đây là lưới thép không gỉ bán theo diện tích, nên mức tối thiểu là một thùng gỗ chứ không phải một container."},{"q":"Sản phẩm của bạn có những chứng nhận gì?","a":"ISO 9001. Lưới sản xuất theo ASTM A478 và ISO 4783, mỗi thùng giao kèm chứng chỉ nhà máy ghi đường kính dây, độ bền kéo và mác hợp kim thực tế — 304 hoặc 316."},{"q":"Thời gian giao hàng là bao lâu?","a":"7–15 ngày. 40HQ chứa khoảng 800 m², đóng trong thùng gỗ."},{"q":"Bạn có cung cấp mẫu miễn phí không?","a":"Có, chúng tôi cung cấp mẫu miễn phí kích thước A4. Khách hàng chịu phí vận chuyển nhanh (30-50 USD qua DHL/FedEx)."},{"q":"Sự khác biệt giữa SS304 và SS316 là gì?","a":"SS316 chứa molypden giúp chống ăn mòn clorua vượt trội, phù hợp cho môi trường biển và hóa chất. SS304 phù hợp cho hầu hết ứng dụng thông thường."},{"q":"Những ngành nào sử dụng sản phẩm của bạn?","a":"Sản phẩm phục vụ khai thác mỏ, chế biến thực phẩm, hóa dược, kiến trúc, xử lý nước và ô tô tại hơn 30 quốc gia."},{"q":"Bạn sử dụng bao bì đóng gói như thế nào?","a":"Thùng gỗ. Khổ rộng 1.0–1.5 m, cắt dài tới 6.0 m, nên đoạn dài không phải nối."},{"q":"Làm thế nào để nhận báo giá?","a":"Gửi quy cách yêu cầu (đường kính dây, mắt lưới, kích thước, số lượng), loại thép không gỉ và cảng giao hàng. Phản hồi trong 24 giờ."}]',
+  faq_th = '[{"q":"จำนวนสั่งซื้อขั้นต่ำ (MOQ) คือเท่าใด?","a":"MOQ 10 ตร.ม. ต่อขนาด เป็นตาข่ายสแตนเลสที่ขายตามพื้นที่ ขั้นต่ำจึงเป็นหนึ่งลังไม้ ไม่ใช่หนึ่งตู้"},{"q":"ผลิตภัณฑ์ของคุณมีการรับรองอะไรบ้าง?","a":"ISO 9001 ตาข่ายผลิตตาม ASTM A478 และ ISO 4783 แต่ละลังส่งพร้อมใบรับรองโรงงานระบุขนาดลวด ค่าความต้านทานแรงดึง และเกรด alloy จริง — 304 หรือ 316"},{"q":"ระยะเวลาจัดส่งนานเท่าใด?","a":"7–15 วัน 40HQ บรรจุได้ราว 800 ตร.ม. บรรจุในลังไม้"},{"q":"คุณมีตัวอย่างฟรีให้หรือไม่?","a":"มีตัวอย่างขนาด A4 ฟรี ลูกค้ารับผิดชอบค่าจัดส่งด่วน (30-50 USD ทาง DHL/FedEx)"},{"q":"SS304 กับ SS316 ต่างกันอย่างไร?","a":"SS316 มีโมลิบดีนัมที่ให้ความต้านทานการกัดกร่อนจากคลอไรด์เหนือกว่า เหมาะสำหรับสภาพแวดล้อมทางทะเลและเคมี SS304 เหมาะสำหรับการใช้งานทั่วไป"},{"q":"อุตสาหกรรมใดใช้ผลิตภัณฑ์ของคุณ?","a":"ผลิตภัณฑ์ให้บริการเหมืองแร่ แปรรูปอาหาร เคมีภัณฑ์ สถาปัตยกรรม บำบัดน้ำ และยานยนต์ ในกว่า 30 ประเทศ"},{"q":"คุณใช้บรรจุภัณฑ์แบบใด?","a":"ลังไม้ แผงกว้าง 1.0–1.5 ม. ตัดยาวได้ถึง 6.0 ม. แนวยาวจึงไม่ต้องต่อ"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งข้อกำหนด (เส้นผ่านศูนย์กลางลวด ขนาดตา ขนาด ปริมาณ) เกรดสแตนเลส และท่าเรือปลายทาง ตอบกลับภายใน 24 ชั่วโมง"}]',
   updated_at = CURRENT_TIMESTAMP
-WHERE slug = 'stadium-fence-50mm';
+WHERE slug = 'crimped-wire-mesh-10mm';
 
--- steel-barbed-wire-12x14（刺绳按卷卖，100 卷 × 200 m）
 UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ 100 cuộn. Mỗi cuộn 200 m, đơn tối thiểu là 20 km dây.',
-    '$[1].a', 'Dây đạt ASTM A121 và YB/T 4028, mạ kẽm nhúng nóng ≥80 g/m². Chứng chỉ nhà máy của lô ghi khối lượng kẽm và độ bền kéo.',
-    '$[2].a', '5–10 ngày. 40HQ chứa khoảng 1.000 cuộn.',
-    '$[6].a', 'Cuộn đai lại, mỗi cuộn 200 m, khoảng 25 kg/cuộn.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 100 ขด ขดละ 200 ม. ยอดสั่งขั้นต่ำคือลวด 20 กม.',
-    '$[1].a', 'ลวดได้มาตรฐาน ASTM A121 และ YB/T 4028 ชุบสังกะสีร้อน ≥80 ก./ตร.ม. ใบรับรองโรงงานของล็อตระบุน้ำหนักสังกะสีและค่าความต้านทานแรงดึง',
-    '$[2].a', '5–10 วัน 40HQ บรรจุได้ราว 1,000 ขด',
-    '$[6].a', 'ขดรัดด้วยแถบ ขดละ 200 ม. หนักราว 25 กก./ขด'
-  ),
-  updated_at = CURRENT_TIMESTAMP
-WHERE slug = 'steel-barbed-wire-12x14';
-
--- heavy-duty-blast-barrier-2.5m（20 延米 = 8 片，20–35 天）
-UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ 20 mét dài — tám tấm 2.5 m.',
-    '$[1].a', 'Tấm được thử theo ASTM F2781 và DOS SD-STD-02: chịu nổ 20 psi (138 kPa) và chịu va xe 1.500 kg ở 30 km/h.',
-    '$[2].a', '20–35 ngày. 40HQ chứa khoảng 90 tấm trong thùng gỗ khung thép.',
-    '$[6].a', 'Thùng gỗ khung thép; tấm, cột 100×80×4.0 mm và chân chống giao thành một bộ đồng bộ.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 20 เมตรยาว — แปดแผง 2.5 ม.',
-    '$[1].a', 'แผงทดสอบตาม ASTM F2781 และ DOS SD-STD-02: รับแรงระเบิด 20 psi (138 kPa) และแรงกระแทกรถ 1,500 กก. ที่ 30 กม./ชม.',
-    '$[2].a', '20–35 วัน 40HQ บรรจุได้ราว 90 แผง ในลังไม้โครงเหล็ก',
-    '$[6].a', 'ลังไม้โครงเหล็ก แผง เสา 100×80×4.0 มม. และขาค้ำส่งเป็นชุดเดียว'
-  ),
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ 20 mét dài — tám tấm 2.5 m."},{"q":"Sản phẩm của các bạn có chứng nhận gì?","a":"Tấm được thử theo ASTM F2781 và DOS SD-STD-02: chịu nổ 20 psi (138 kPa) và chịu va xe 1.500 kg ở 30 km/h."},{"q":"Thời gian giao hàng bao lâu?","a":"20–35 ngày. 40HQ chứa khoảng 90 tấm trong thùng gỗ khung thép."},{"q":"Các bạn có cung cấp mẫu miễn phí không?","a":"Có, chúng tôi cung cấp mẫu cỡ A4 miễn phí để đánh giá chất lượng. Khách hàng chịu chi phí chuyển phát nhanh (thường 30-50 USD qua DHL/FedEx). Chuẩn bị mẫu mất 2-3 ngày làm việc."},{"q":"Các bạn nhận điều kiện thanh toán nào?","a":"T/T (đặt cọc 30%, 70% khi có bản sao B/L) hoặc L/C trả ngay. Với đối tác lâu dài, chúng tôi áp dụng T/T trả sau 30 ngày. Western Union dùng được cho đơn mẫu dưới 1000 USD."},{"q":"Những ngành nào dùng sản phẩm của các bạn?","a":"Sản phẩm của chúng tôi phục vụ xây dựng, khai mỏ, nông nghiệp, hạ tầng đường cao tốc, thủy lợi, cảnh quan và công nghiệp tại hơn 30 quốc gia."},{"q":"Các bạn dùng loại đóng gói nào?","a":"Thùng gỗ khung thép; tấm, cột 100×80×4.0 mm và chân chống giao thành một bộ đồng bộ."},{"q":"Làm sao để nhận báo giá?","a":"Gửi cho chúng tôi quy cách cần thiết (đường kính dây, cỡ mắt lưới, kích thước, số lượng), xử lý bề mặt (mạ kẽm/PVC/inox) và cảng giao hàng. Chúng tôi phản hồi trong 24 giờ kèm báo giá FOB/CIF chi tiết."}]',
+  faq_th = '[{"q":"ปริมาณสั่งซื้อขั้นต่ำ (MOQ) เท่าไร?","a":"MOQ 20 เมตรยาว — แปดแผง 2.5 ม."},{"q":"ผลิตภัณฑ์มีการรับรองอะไรบ้าง?","a":"แผงทดสอบตาม ASTM F2781 และ DOS SD-STD-02: รับแรงระเบิด 20 psi (138 kPa) และแรงกระแทกรถ 1,500 กก. ที่ 30 กม./ชม."},{"q":"ระยะเวลาจัดส่งนานเท่าไร?","a":"20–35 วัน 40HQ บรรจุได้ราว 90 แผง ในลังไม้โครงเหล็ก"},{"q":"มีตัวอย่างฟรีให้หรือไม่?","a":"มี เราจัดหาตัวอย่างขนาด A4 ฟรีเพื่อประเมินคุณภาพ ลูกค้ารับผิดชอบค่าขนส่งด่วน (ปกติ 30-50 USD ทาง DHL/FedEx) การเตรียมตัวอย่างใช้เวลา 2-3 วันทำการ"},{"q":"รับเงื่อนไขการชำระเงินแบบใด?","a":"T/T (มัดจำ 30% ส่วนที่เหลือ 70% เทียบบัญชี B/L) หรือ L/C at sight สำหรับพันธมิตรระยะยาวเราให้เครดิต T/T 30 วัน Western Union ใช้ได้สำหรับคำสั่งซื้อตัวอย่างต่ำกว่า 1,000 USD"},{"q":"อุตสาหกรรมใดบ้างที่ใช้ผลิตภัณฑ์?","a":"ผลิตภัณฑ์ของเราให้บริการงานก่อสร้าง เหมืองแร่ เกษตรกรรม โครงสร้างพื้นฐานทางหลวง ชลประทาน ภูมิทัศน์ และอุตสาหกรรมในกว่า 30 ประเทศ"},{"q":"ใช้บรรจุภัณฑ์แบบใด?","a":"ลังไม้โครงเหล็ก แผง เสา 100×80×4.0 มม. และขาค้ำส่งเป็นชุดเดียว"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งสเปกที่ต้องการ (เส้นผ่านศูนย์กลางลวด ขนาดช่องตาข่าย ขนาด ปริมาณ) การเคลือบผิว (ชุบสังกะสี/PVC/สแตนเลส) และท่าเรือปลายทาง เราจะตอบกลับภายใน 24 ชั่วโมงพร้อมใบเสนอราคา FOB/CIF โดยละเอียด"}]',
   updated_at = CURRENT_TIMESTAMP
 WHERE slug = 'heavy-duty-blast-barrier-2.5m';
 
--- hexagonal-wire-mesh-25mm（50 卷 × 30 m × 1.0 m = 1,500 m²）
 UPDATE products SET
-  faq_vi = json_set(faq_vi,
-    '$[0].a', 'MOQ 50 cuộn. Cuộn tiêu chuẩn 30 m × 1.0 m, tức 1.500 m².',
-    '$[1].a', 'ISO 9001 và CE. Lưới đạt EN 10223-2 và ASTM A975; kẽm nhúng nóng sau khi dệt, tiêu chuẩn ≥80 g/m² hoặc dày ≥120 g/m².',
-    '$[2].a', '5–12 ngày. 40HQ chứa khoảng 2.000 cuộn.',
-    '$[6].a', 'Cuộn bọc màng HDPE, mỗi cuộn 30 m; cuộn 10 m và 50 m theo yêu cầu.'
-  ),
-  faq_th = json_set(faq_th,
-    '$[0].a', 'MOQ 50 ม้วน ม้วนมาตรฐาน 30 ม. × 1.0 ม. เท่ากับ 1,500 ตร.ม.',
-    '$[1].a', 'ISO 9001 และ CE ตาข่ายได้มาตรฐาน EN 10223-2 และ ASTM A975 ชุบสังกะสีร้อนหลังทอ มาตรฐาน ≥80 ก./ตร.ม. หรือหนา ≥120 ก./ตร.ม.',
-    '$[2].a', '5–12 วัน 40HQ บรรจุได้ราว 2,000 ม้วน',
-    '$[6].a', 'ม้วนห่อฟิล์ม HDPE ม้วนละ 30 ม. มีขนาด 10 ม. และ 50 ม. ตามสั่ง'
-  ),
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ 50 cuộn. Cuộn tiêu chuẩn 30 m × 1.0 m, tức 1.500 m²."},{"q":"Sản phẩm của quý công ty có những chứng nhận gì?","a":"ISO 9001 và CE. Lưới đạt EN 10223-2 và ASTM A975; kẽm nhúng nóng sau khi dệt, tiêu chuẩn ≥80 g/m² hoặc dày ≥120 g/m²."},{"q":"Thời gian giao hàng là bao lâu?","a":"5–12 ngày. 40HQ chứa khoảng 2.000 cuộn."},{"q":"Quý công ty có cung cấp mẫu miễn phí không?","a":"Có, chúng tôi cung cấp mẫu miễn phí kích thước A4 để đánh giá chất lượng. Khách hàng chịu phí vận chuyển chuyển phát nhanh (thường 30-50 USD qua DHL/FedEx). Chuẩn bị mẫu mất 2-3 ngày làm việc."},{"q":"Quý công ty chấp nhận phương thức thanh toán nào?","a":"T/T (đặt cọc 30%, thanh toán 70% khi nhận bản sao B/L) hoặc L/C trả ngay. Với đối tác lâu năm, chúng tôi cung cấp T/T 30 ngày. Western Union áp dụng cho đơn hàng mẫu dưới 1000 USD."},{"q":"Sản phẩm được sử dụng trong những ngành nào?","a":"Sản phẩm phục vụ các lĩnh vực xây dựng, khai khoáng, nông nghiệp, hạ tầng đường cao tốc, thủy lợi, cảnh quan và công nghiệp tại 30+ quốc gia."},{"q":"Quý công ty sử dụng bao bì gì?","a":"Cuộn bọc màng HDPE, mỗi cuộn 30 m; cuộn 10 m và 50 m theo yêu cầu."},{"q":"Làm thế nào để nhận báo giá?","a":"Vui lòng gửi cho chúng tôi quy cách yêu cầu (đường kính sợi, kích thước mắt lưới, kích thước, số lượng), xử lý bề mặt (mạ kẽm/PVC/thép không gỉ) và cảng đích. Chúng tôi sẽ phản hồi trong vòng 24 giờ với báo giá FOB/CIF chi tiết."}]',
+  faq_th = '[{"q":"ปริมาณการสั่งซื้อขั้นต่ำ (MOQ) คือเท่าไหร่?","a":"MOQ 50 ม้วน ม้วนมาตรฐาน 30 ม. × 1.0 ม. เท่ากับ 1,500 ตร.ม."},{"q":"ผลิตภัณฑ์ของคุณมีใบรับรองอะไรบ้าง?","a":"ISO 9001 และ CE ตาข่ายได้มาตรฐาน EN 10223-2 และ ASTM A975 ชุบสังกะสีร้อนหลังทอ มาตรฐาน ≥80 ก./ตร.ม. หรือหนา ≥120 ก./ตร.ม."},{"q":"ระยะเวลาจัดส่งนานเท่าไหร่?","a":"5–12 วัน 40HQ บรรจุได้ราว 2,000 ม้วน"},{"q":"คุณมีตัวอย่างฟรีให้หรือไม่?","a":"มี เราจัดหาตัวอย่างฟรีขนาด A4 สำหรับการประเมินคุณภาพ ลูกค้ารับผิดชอบค่าขนส่งด่วน (ปกติ 30-50 USD ผ่าน DHL/FedEx) การเตรียมตัวอย่างใช้เวลา 2-3 วันทำการ"},{"q":"คุณยอมรับเงื่อนไขการชำระเงินแบบใด?","a":"T/T (เงินมัดจำ 30% ชำระ 70% เมื่อได้รับสำเนา B/L) หรือ L/C at sight สำหรับพันธมิตรระยะยาว เรามี T/T 30 วัน Western Union สำหรับคำสั่งซื้อตัวอย่างต่ำกว่า 1000 USD"},{"q":"ผลิตภัณฑ์ของคุณใช้ในอุตสาหกรรมใดบ้าง?","a":"ผลิตภัณฑ์ของเราให้บริการด้านการก่อสร้าง เหมืองแร่ เกษตรกรรม โครงสร้างพื้นฐานทางหลวง ชลประทาน ภูมิทัศน์ และภาคอุตสาหกรรม ใน 30+ ประเทศ"},{"q":"คุณใช้บรรจุภัณฑ์แบบใด?","a":"ม้วนห่อฟิล์ม HDPE ม้วนละ 30 ม. มีขนาด 10 ม. และ 50 ม. ตามสั่ง"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งข้อกำหนดที่คุณต้องการ (เส้นผ่านศูนย์กลางลวด ขนาดตาข่าย ขนาด ปริมาณ) การเคลือบผิว (ชุบสังกะสี/PVC/สแตนเลส) และท่าเรือปลายทางให้เรา เราจะตอบกลับภายใน 24 ชั่วโมงพร้อมใบเสนอราคา FOB/CIF โดยละเอียด"}]',
   updated_at = CURRENT_TIMESTAMP
 WHERE slug = 'hexagonal-wire-mesh-25mm';
+
+UPDATE products SET
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ 200 m², tương đương khoảng 67 m hàng rào cao 3 m. Đơn thử nhỏ hơn được báo giá theo bộ cuộn, cột và phụ kiện cố định."},{"q":"Sản phẩm có những chứng nhận gì?","a":"ISO 9001. Lưới đạt ASTM A392 và EN 10223-2, chứng chỉ nhà máy ghi độ bền kéo thực tế của dây và khối lượng kẽm từng lô."},{"q":"Thời gian giao hàng?","a":"7–15 ngày. 40HQ chứa khoảng 1.200 m²."},{"q":"Có mẫu miễn phí không?","a":"Có, mẫu A4 miễn phí. Khách hàng chịu phí vận chuyển nhanh (30-50 USD)."},{"q":"Chiều cao nào phù hợp cho sân tennis?","a":"Chiều cao tiêu chuẩn cho sân tennis là 3.0m đến 4.0m. Cao hơn cho khu vực sau đường biên."},{"q":"Có tùy chọn phủ PVC không?","a":"Có, phủ PVC xanh lá, đen hoặc trắng. Tăng thẩm mỹ và chống ăn mòn bổ sung."},{"q":"Bao bì đóng gói như thế nào?","a":"Cuộn bọc màng HDPE, mỗi cuộn 10, 15 hoặc 25 m; cột và phụ kiện đóng thùng riêng trong cùng container."},{"q":"Làm sao để nhận báo giá?","a":"Gửi quy cách (chiều cao, chiều dài, màu sắc PVC), số lượng và cảng. Phản hồi trong 24 giờ."}]',
+  faq_th = '[{"q":"จำนวนสั่งซื้อขั้นต่ำ (MOQ) คือเท่าใด?","a":"MOQ 200 ตร.ม. ประมาณ 67 ม. ของรั้วสูง 3 ม. ออเดอร์ทดลองที่เล็กกว่านี้คิดราคาเป็นชุดม้วน เสา และอุปกรณ์ยึด"},{"q":"ผลิตภัณฑ์มีการรับรองอะไรบ้าง?","a":"ISO 9001 ตาข่ายได้มาตรฐาน ASTM A392 และ EN 10223-2 ใบรับรองโรงงานระบุค่าความต้านทานแรงดึงจริงของลวดและน้ำหนักสังกะสีแต่ละล็อต"},{"q":"ระยะเวลาจัดส่ง?","a":"7–15 วัน 40HQ บรรจุได้ราว 1,200 ตร.ม."},{"q":"มีตัวอย่างฟรีหรือไม่?","a":"มีตัวอย่าง A4 ฟรี ลูกค้ารับผิดชอบค่าจัดส่งด่วน (30-50 USD)"},{"q":"ความสูงเท่าใดเหมาะสำหรับสนามเทนนิส?","a":"ความสูงมาตรฐาน 3.0-4.0 ม. สูงกว่าสำหรับพื้นที่หลังเส้นหลัง"},{"q":"มีตัวเลือกเคลือบ PVC หรือไม่?","a":"มี PVC สีเขียว ดำ หรือขาว เพิ่มความสวยงามและป้องกันการกัดกร่อนเพิ่มเติม"},{"q":"ใช้บรรจุภัณฑ์แบบใด?","a":"ม้วนห่อฟิล์ม HDPE ม้วนละ 10, 15 หรือ 25 ม. เสาและอุปกรณ์บรรจุลังไม้แยก ส่งในตู้เดียวกัน"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งข้อกำหนด (ความสูง ความยาว สี PVC) ปริมาณ และท่าเรือ ตอบกลับภายใน 24 ชม."}]',
+  updated_at = CURRENT_TIMESTAMP
+WHERE slug = 'stadium-fence-50mm';
+
+UPDATE products SET
+  faq_vi = '[{"q":"Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?","a":"MOQ 100 cuộn. Mỗi cuộn 200 m, đơn tối thiểu là 20 km dây."},{"q":"Sản phẩm của quý công ty có những chứng nhận gì?","a":"Dây đạt ASTM A121 và YB/T 4028, mạ kẽm nhúng nóng ≥80 g/m². Chứng chỉ nhà máy của lô ghi khối lượng kẽm và độ bền kéo."},{"q":"Thời gian giao hàng là bao lâu?","a":"5–10 ngày. 40HQ chứa khoảng 1.000 cuộn."},{"q":"Quý công ty có cung cấp mẫu miễn phí không?","a":"Có, chúng tôi cung cấp mẫu miễn phí kích thước A4 để đánh giá chất lượng. Khách hàng chịu phí vận chuyển chuyển phát nhanh (thường 30-50 USD qua DHL/FedEx). Chuẩn bị mẫu mất 2-3 ngày làm việc."},{"q":"Quý công ty chấp nhận phương thức thanh toán nào?","a":"T/T (đặt cọc 30%, thanh toán 70% khi nhận bản sao B/L) hoặc L/C trả ngay. Với đối tác lâu năm, chúng tôi cung cấp T/T 30 ngày. Western Union áp dụng cho đơn hàng mẫu dưới 1000 USD."},{"q":"Sản phẩm được sử dụng trong những ngành nào?","a":"Sản phẩm phục vụ các lĩnh vực xây dựng, khai khoáng, nông nghiệp, hạ tầng đường cao tốc, thủy lợi, cảnh quan và công nghiệp tại 30+ quốc gia."},{"q":"Quý công ty sử dụng bao bì gì?","a":"Cuộn đai lại, mỗi cuộn 200 m, khoảng 25 kg/cuộn."},{"q":"Làm thế nào để nhận báo giá?","a":"Vui lòng gửi cho chúng tôi quy cách yêu cầu (đường kính sợi, kích thước mắt lưới, kích thước, số lượng), xử lý bề mặt (mạ kẽm/PVC/thép không gỉ) và cảng đích. Chúng tôi sẽ phản hồi trong vòng 24 giờ với báo giá FOB/CIF chi tiết."}]',
+  faq_th = '[{"q":"ปริมาณการสั่งซื้อขั้นต่ำ (MOQ) คือเท่าไหร่?","a":"MOQ 100 ขด ขดละ 200 ม. ยอดสั่งขั้นต่ำคือลวด 20 กม."},{"q":"ผลิตภัณฑ์ของคุณมีใบรับรองอะไรบ้าง?","a":"ลวดได้มาตรฐาน ASTM A121 และ YB/T 4028 ชุบสังกะสีร้อน ≥80 ก./ตร.ม. ใบรับรองโรงงานของล็อตระบุน้ำหนักสังกะสีและค่าความต้านทานแรงดึง"},{"q":"ระยะเวลาจัดส่งนานเท่าไหร่?","a":"5–10 วัน 40HQ บรรจุได้ราว 1,000 ขด"},{"q":"คุณมีตัวอย่างฟรีให้หรือไม่?","a":"มี เราจัดหาตัวอย่างฟรีขนาด A4 สำหรับการประเมินคุณภาพ ลูกค้ารับผิดชอบค่าขนส่งด่วน (ปกติ 30-50 USD ผ่าน DHL/FedEx) การเตรียมตัวอย่างใช้เวลา 2-3 วันทำการ"},{"q":"คุณยอมรับเงื่อนไขการชำระเงินแบบใด?","a":"T/T (เงินมัดจำ 30% ชำระ 70% เมื่อได้รับสำเนา B/L) หรือ L/C at sight สำหรับพันธมิตรระยะยาว เรามี T/T 30 วัน Western Union สำหรับคำสั่งซื้อตัวอย่างต่ำกว่า 1000 USD"},{"q":"ผลิตภัณฑ์ของคุณใช้ในอุตสาหกรรมใดบ้าง?","a":"ผลิตภัณฑ์ของเราให้บริการด้านการก่อสร้าง เหมืองแร่ เกษตรกรรม โครงสร้างพื้นฐานทางหลวง ชลประทาน ภูมิทัศน์ และภาคอุตสาหกรรม ใน 30+ ประเทศ"},{"q":"คุณใช้บรรจุภัณฑ์แบบใด?","a":"ขดรัดด้วยแถบ ขดละ 200 ม. หนักราว 25 กก./ขด"},{"q":"จะขอใบเสนอราคาได้อย่างไร?","a":"ส่งข้อกำหนดที่คุณต้องการ (เส้นผ่านศูนย์กลางลวด ขนาดตาข่าย ขนาด ปริมาณ) การเคลือบผิว (ชุบสังกะสี/PVC/สแตนเลส) และท่าเรือปลายทางให้เรา เราจะตอบกลับภายใน 24 ชั่วโมงพร้อมใบเสนอราคา FOB/CIF โดยละเอียด"}]',
+  updated_at = CURRENT_TIMESTAMP
+WHERE slug = 'steel-barbed-wire-12x14';
 
 COMMIT;
