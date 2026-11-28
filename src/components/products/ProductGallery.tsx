@@ -117,8 +117,10 @@ export default function ProductGallery({ images, name, alts }: ProductGalleryPro
               <button
                 key={i}
                 onClick={() => setActiveIndex(i)}
-                // 缩略图是装饰性的（主图已有 alt），可访问名称放在按钮上，
-                // 否则屏幕阅读器只会念出「按钮」，不知道是第几张图
+                // 可访问名称放在按钮上（aria-label），否则屏幕阅读器只会念「按钮」。
+                // 但按钮有 aria-label 时，其可访问名称就取自 aria-label，内部 img 的 alt
+                // 不参与命名、不会重复播报——所以这里可以放心写逐图 alt，
+                // 让图库里每一张图都有描述，而不是只有主图那一张能进图片搜索。
                 aria-label={`Show image ${i + 1} of ${images.length}`}
                 aria-current={i === activeIndex ? 'true' : undefined}
                 className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 bg-slate-50 transition-all ${
@@ -130,13 +132,13 @@ export default function ProductGallery({ images, name, alts }: ProductGalleryPro
                 {isLocalImage(img) ? (
                   <Image
                     src={img}
-                    alt=""
+                    alt={altAt(i)}
                     width={64}
                     height={64}
                     className="w-full h-full object-contain"
                   />
                 ) : (
-                  <img src={img} alt="" className="w-full h-full object-contain" loading="lazy" />
+                  <img src={img} alt={altAt(i)} className="w-full h-full object-contain" loading="lazy" />
                 )}
               </button>
             ))}
