@@ -93,6 +93,17 @@ export async function GET() {
   // 手维常量：只有静态页面的可见文案真的改了才动它。写成 new Date() 会让每次
   // 构建都刷新全部 lastmod，Google 会把这种「天天全站更新」当成噪音而忽略该字段。
   const SITE_LASTMOD = '2026-11-03';
+
+  // 按路径单独覆盖 lastmod。
+  // 有些页面的正文不在数据库里，而是写在代码里（声屏障 FAQ 在 src/lib/noiseBarrierFaq.ts，
+  // 分类页 meta 与 FAQ 在 src/lib/pillars.ts）。改这些文件不会更新任何 DB 行的 updated_at，
+  // 也就不会反映到 sitemap —— Google 读到 11-03 就认为「没变，不用回来」，改了等于白改。
+  // 所以每次动这两处内容，必须在这里补一条日期。
+  const PATH_LASTMOD: Record<string, string> = {
+    '/noise-barrier': '2026-11-28', // 补 2 条 FAQ（术语辨析、降噪量）
+    '/noise-barrier/products': '2026-11-28', // metaDesc 改写 + 补 FAQ
+  };
+
   const pages: [string, string, string][] = [
     ['', 'weekly', '1.0'],
     ['/products', 'daily', '0.9'],
@@ -119,7 +130,13 @@ export async function GET() {
   for (const locale of fullLocales) {
     // Static pages — all get site lastmod
     for (const [path, freq, pri] of pages) {
-      urls.push(urlBlock({ locale, path, changefreq: freq, priority: pri, lastmod: SITE_LASTMOD }));
+      urls.push(urlBlock({
+        locale,
+        path,
+        changefreq: freq,
+        priority: pri,
+        lastmod: PATH_LASTMOD[path] ?? SITE_LASTMOD,
+      }));
     }
     // Category filter pages (/products?category=xx) 不进 sitemap：
     // 这些页面的 canonical 指向 /products，提交它们与 canonical 自相矛盾且浪费抓取配额
