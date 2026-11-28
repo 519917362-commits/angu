@@ -85,6 +85,28 @@ function priceRange(price: number, remark?: string): {low: number; high: number}
   return {low: price, high: Math.max(price + 5, Math.round((price * 1.35) / 5) * 5)};
 }
 
+/**
+ * Offer.deliveryLeadTime 的交期区间。
+ * 库里 lead_time_days 形如 "7-15"（标准规格→定制规格）或 "20"，
+ * 数据来自产品正文的 Lead Time 行 / FAQ 的交期答案，逐款核对过。
+ * 没填的产品回退 20 天 —— 这是本站此前的统一口径，不能凭空给更短的数字。
+ */
+function leadTimeRange(raw?: string): {min: number; max: number} {
+  const s = (raw || '').trim();
+  const range = s.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+  if (range) {
+    const a = Number(range[1]);
+    const b = Number(range[2]);
+    return {min: Math.min(a, b), max: Math.max(a, b)};
+  }
+  const single = s.match(/^(\d+)$/);
+  if (single) {
+    const v = Number(single[1]);
+    return {min: v, max: v};
+  }
+  return {min: 20, max: 20};
+}
+
 const specLabels: Record<string, Record<string, string>> = {
   // Basic
   material: {zh: '材质', en: 'Material', vi: 'Vật liệu', th: 'วัสดุ'},
@@ -418,6 +440,10 @@ export async function generateMetadata({params}: ProductDetailPageProps): Promis
     description: desc,
     ...(keywords ? { keywords } : {}),
     image: product.images?.[0],
+    // 有逐图 alt 时用它描述首图（分享卡片与读屏都吃这个字段），否则回退标题
+    ...(product.imageAlts?.[locale]?.[0] || product.imageAlts?.en?.[0]
+      ? { imageAlt: product.imageAlts?.[locale]?.[0] || product.imageAlts?.en?.[0] }
+      : {}),
   });
 }
 
@@ -565,6 +591,7 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     const unit = priceUnit(product.priceRemark) || 'unit';
     // 区间口径：lowPrice 与页面可见挂牌价一致（起订配置），highPrice 见 priceRange 注释。
     const {low: priceLow, high: priceHigh} = priceRange(product.priceUsd, product.priceRemark);
+    const leadTime = leadTimeRange(product.leadTimeDays);
     productLD.offers = {
       '@type': 'AggregateOffer',
       priceCurrency: 'USD',
@@ -587,9 +614,15 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
       // 比 InStock 诚实，也不会让买家误以为立即发货。
       availability: 'https://schema.org/BackOrder',
       businessFunction: 'http://purl.org/goodrelations/v1#Sell',
-      // 交期口径：自定金到账起 20 天内（与全站文案一致）。
-      // 这里会进 Google 的 Product 富媒体结果，写错等于对外承诺另一个交期。
-      deliveryLeadTime: {'@type': 'QuantitativeValue', minValue: 20, maxValue: 20, unitCode: 'DAY'},
+      // 交期口径：自定金到账起算，取该产品正文/FAQ 里的标准→定制区间。
+      // 这段会进 Google 的 Product 富媒体结果，写错等于对外承诺另一个交期，
+      // 所以不能全站写死一个数字（此前是 20 天，与 5-10 / 20-35 天的产品全部打架）。
+      deliveryLeadTime: {
+        '@type': 'QuantitativeValue',
+        minValue: leadTime.min,
+        maxValue: leadTime.max,
+        unitCode: 'DAY',
+      },
       url: `${baseUrl}/${locale}/products/${product.slug}`,
       ...(product.moq
         ? {
@@ -680,7 +713,11 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
           {/* Left: Image + Description */}
           <div className="lg:col-span-2 space-y-6">
             {/* Image Gallery */}
-            <ProductGallery images={product.images} name={name} />
+            <ProductGallery
+              images={product.images}
+              name={name}
+              alts={product.imageAlts?.[locale] || product.imageAlts?.en}
+            />
 
             {/* Short Description */}
             <div className="bg-white rounded-2xl p-6 shadow-sm">

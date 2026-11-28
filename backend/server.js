@@ -1562,6 +1562,11 @@ app.get('/api/catalog/:slug', (req, res) => {
       shortDescriptions: { en: row.short_description_en || '', zh: row.short_description_zh || '', vi: row.short_description_vi || '', th: row.short_description_th || '' },
       fullDescriptions: { en: row.description_en || '', zh: row.description_zh || '', vi: row.description_vi || '', th: row.description_th || '' },
       images: safeJsonParse(row.images, []),
+      // 逐图 alt（键为语种）与生产交期：管理后台表单暂无这两个字段，
+      // 所以只在详情接口透出；admin 的 INSERT/UPDATE 语句不含这两列，
+      // 后台保存产品不会把它们清空。
+      imageAlts: safeJsonParse(row.image_alts, {}),
+      leadTimeDays: row.lead_time_days || '',
       specifications: safeJsonParse(row.specifications_en, {}),
       specifications_zh: safeJsonParse(row.specifications_zh, {}),
       specifications_vi: safeJsonParse(row.specifications_vi, {}),

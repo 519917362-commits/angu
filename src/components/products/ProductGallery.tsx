@@ -6,6 +6,10 @@ import Image from 'next/image';
 interface ProductGalleryProps {
   images: string[];
   name: string;
+  /** 与 images 同序的逐图 alt。没填的产品回退「产品名 - 序号」，
+   *  但那种 alt 对图片搜索等于没写：7 张图全是同一串"产品名 - 1/2/3"。
+   *  重点产品在 products.image_alts 里按语种存好，这里直接取。 */
+  alts?: string[];
 }
 
 /**
@@ -23,9 +27,12 @@ const isLocalImage = (src: string): boolean => src.startsWith('/');
  */
 const MAIN_SIZES = '(max-width: 1024px) 100vw, 800px';
 
-export default function ProductGallery({ images, name }: ProductGalleryProps) {
+export default function ProductGallery({ images, name, alts }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  // 单图 alt：优先用库里填的逐图文案，缺了才回退产品名 + 序号
+  const altAt = (i: number) => alts?.[i]?.trim() || `${name} - ${i + 1}`;
 
   if (!images.length) {
     return (
@@ -53,7 +60,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
             // 交给 next/image 后按 sizes 转 WebP，实际下发约 25–50KB。
             <Image
               src={images[activeIndex]}
-              alt={`${name} - ${activeIndex + 1}`}
+              alt={altAt(activeIndex)}
               fill
               sizes={MAIN_SIZES}
               preload
@@ -63,7 +70,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
           ) : (
             <img
               src={images[activeIndex]}
-              alt={`${name} - ${activeIndex + 1}`}
+              alt={altAt(activeIndex)}
               className="w-full h-full object-contain cursor-zoom-in"
               fetchPriority="high"
               width={800}
@@ -166,7 +173,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
           {/* Image */}
           <img
             src={images[activeIndex]}
-            alt={`${name} - ${activeIndex + 1}`}
+            alt={altAt(activeIndex)}
             className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl"
             onClick={e => e.stopPropagation()}
           />

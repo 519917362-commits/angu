@@ -79,6 +79,12 @@ export interface Product {
   applications_vi?: string[];
   applications_th?: string[];
   images: string[];
+  /** 与 images 同序的逐图 alt（键为语种）。缺省时前端回退「产品名 - 序号」，
+   *  图片搜索拿不到差异化信号，所以重点产品应尽量在库里填上。 */
+  imageAlts?: Record<string, string[]>;
+  /** 生产交期，形如 "7-15" 或 "20"（天）。JSON-LD Offer.deliveryLeadTime 用它，
+   *  缺省回退 20 天。口径来自产品正文的 Lead Time 行 / FAQ 交期答案。 */
+  leadTimeDays?: string;
   moq: number;
   priceUsd?: number;
   priceRemark?: string;

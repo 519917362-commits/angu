@@ -175,6 +175,12 @@ export async function generatePageMeta(
     description?: string;
     keywords?: string;
     image?: string;
+    /**
+     * og:image 的 alt。不传时回退页面标题。
+     * 产品页有逐图 alt 时应传入第一张图的描述，
+     * 「标题当图注」对读屏和卡片预览都不如真实画面描述准确。
+     */
+    imageAlt?: string;
     ogType?: 'website' | 'article';
     /**
      * 覆盖 hreflang 列表。默认声明四个全量翻译的语种；
@@ -244,7 +250,7 @@ export async function generatePageMeta(
               {
                 url: ogImageUrl,
                 // alt 同时喂给读屏与部分平台的卡片描述，缺省时用页面标题
-                alt: title,
+                alt: overrides?.imageAlt?.trim() || title,
                 ...(ogImageSize
                   ? {width: ogImageSize.width, height: ogImageSize.height}
                   : {}),
