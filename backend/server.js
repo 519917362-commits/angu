@@ -1506,6 +1506,10 @@ app.get('/api/catalog', (req, res) => {
         seoKeywords: { en: row.seo_keywords_en || '', zh: row.seo_keywords_zh || '', vi: row.seo_keywords_vi || '', th: row.seo_keywords_th || '' },
         seoDescription: { en: row.seo_description_en || '', zh: row.seo_description_zh || '', vi: row.seo_description_vi || '', th: row.seo_description_th || '' },
         faq: { en: safeJsonParse(row.faq_en, []), zh: safeJsonParse(row.faq_zh, []), vi: safeJsonParse(row.faq_vi, []), th: safeJsonParse(row.faq_th, []) },
+        // 逐图 alt：sitemap 的 image:title 直接取这里，与页面图库共用一份描述，
+        // 避免 sitemap 和页面各写一套、以后改一处忘一处。
+        // light 模式（首页列表）用不到，故只挂全量分支。
+        imageAlts: safeJsonParse(row.image_alts, {}),
       };
     });
 

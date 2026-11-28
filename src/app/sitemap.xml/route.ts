@@ -6,7 +6,15 @@ import { PILLAR_SLUGS } from '@/lib/pillars';
 const BACKEND = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 const BASE_URL = 'https://www.angumesh.com';
 
-interface Product { slug: string; createdAt?: string; updatedAt?: string }
+interface Product {
+  slug: string;
+  createdAt?: string;
+  updatedAt?: string;
+  images?: string[];
+  /** 与 images 同序的逐图 alt，键为语种 */
+  imageAlts?: Record<string, string[]>;
+  names?: Record<string, string>;
+}
 interface BlogPost {
   slug: string;
   updated_at?: string;
@@ -30,6 +38,27 @@ function xhtmlLink(rel: string, hreflang: string, href: string): string {
   return `    <xhtml:link rel="${rel}" hreflang="${hreflang}" href="${href}" />`;
 }
 
+// alt 里会出现 & < > 与引号，直接拼进 XML 会让整份 sitemap 解析失败，
+// 一旦解析失败 Google 会丢弃全部 URL，不只是这一条。
+function escXml(s: string): string {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// 图片扩展（sitemap-image）。GSC 里这个站的曝光大头是图片搜索词，
+// 但此前 sitemap 一个 image:image 都没有，图片只能靠页面抓取被动发现。
+function imageBlock(loc: string, title?: string): string {
+  const lines = [`    <image:image>`, `      <image:loc>${escXml(loc)}</image:loc>`];
+  // Google 建议 image:title 控制在 200 字符内
+  if (title) lines.push(`      <image:title>${escXml(title.slice(0, 200))}</image:title>`);
+  lines.push(`    </image:image>`);
+  return lines.join('\n');
+}
+
 function urlBlock(opts: {
   locale: string;
   path: string;
@@ -38,6 +67,8 @@ function urlBlock(opts: {
   lastmod?: string;
   /** hreflang 互指范围，默认四个全量语种 */
   altLocales?: readonly string[];
+  /** 图片扩展；loc 必须是绝对 URL */
+  images?: { loc: string; title?: string }[];
 }): string {
   const altLocales = opts.altLocales ?? fullLocales;
   const lines: string[] = [`  <url>`];
@@ -55,6 +86,9 @@ function urlBlock(opts: {
   lines.push(`    <priority>${opts.priority}</priority>`);
   if (opts.lastmod) {
     lines.push(`    <lastmod>${opts.lastmod}</lastmod>`);
+  }
+  if (opts.images?.length) {
+    for (const img of opts.images) lines.push(imageBlock(img.loc, img.title));
   }
   lines.push(`  </url>`);
   return lines.join('\n');
@@ -142,12 +176,24 @@ export async function GET() {
     // 这些页面的 canonical 指向 /products，提交它们与 canonical 自相矛盾且浪费抓取配额
     // Product detail pages — use updatedAt or createdAt
     for (const product of products) {
+      // 图片扩展：绝对 URL + 该语种的逐图 alt（缺省回退产品名）。
+      // alt 与页面图库同源，改图后不必再单独维护一份图片描述。
+      const alts = product.imageAlts?.[locale] || [];
+      const productName = product.names?.[locale] || '';
+      const imgs = (product.images || [])
+        .filter((src) => typeof src === 'string' && src.length > 0)
+        .slice(0, 12)
+        .map((src, i) => ({
+          loc: src.startsWith('http') ? src : `${BASE_URL}${src}`,
+          title: alts[i] || productName,
+        }));
       urls.push(urlBlock({
         locale,
         path: `/products/${product.slug}`,
         changefreq: 'weekly',
         priority: '0.7',
         lastmod: fmtDate(product.updatedAt || product.createdAt) || SITE_LASTMOD,
+        images: imgs,
       }));
     }
     // Blog detail pages — use updated_at or publish_time or created_at
@@ -171,6 +217,7 @@ export async function GET() {
   const ns = [
     'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
     'xmlns:xhtml="http://www.w3.org/1999/xhtml"',
+    'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
