@@ -7,6 +7,7 @@ import {generatePageMeta} from '@/lib/seo-utils';
 import {renderMarkdown, type ProductLinkContext} from '@/lib/markdown';
 import {availableBlogLocales, hasBlogTranslation} from '@/lib/blog-locales';
 import {getBlogProductLinks, MAX_INLINE_PRODUCT_LINKS, RELATED_PRODUCTS_LABEL} from '@/lib/blog-product-links';
+import GabionCostAppendix from '@/components/blog/GabionCostAppendix';
 import {localeHref} from '@/lib/routing';
 import type {Product} from '@/types/product';
 // 法人名统一从 company.ts 取，禁止在模板里再写一遍（详见 company.ts 文件头规则 1）。
@@ -229,6 +230,23 @@ const keywords = locale === 'zh' ? post.seo_keywords_zh : locale === 'vi' ? (pos
     .filter((p): p is Product => Boolean(p));
   const relatedProductsHeading = RELATED_PRODUCTS_LABEL[locale] || RELATED_PRODUCTS_LABEL.en;
 
+  // ── 石笼成本文章的换算附录 ──
+  // GSC 2026-11-28：这篇文章 305 次曝光、第 10.1 位，但 8 个 cost 变体排名 7–59，
+  // 缺的不是「成本构成」而是「单位换算」——每 m³ 怎么算、每延米怎么算。
+  // 附录里的表全部由基准价算出来，所以基准价在这里取一次真实挂牌价，
+  // 后台调价后表格自动跟着走，不会出现「文章写 45、产品页写 60」的分裂。
+  const GABION_COST_SLUG = 'gabion-retaining-wall-cost-2026';
+  const showCostAppendix = slug === GABION_COST_SLUG;
+  const gabionBoxPrice = catalogProducts.find((p) => p.slug === 'galvanized-gabion-box-2x1x1m')?.priceUsd;
+  // 附录要插在最后一个小节（四语种都是 FAQ）之前——
+  // 直接挂在正文末尾会落到「Ready to price a wall?」CTA 之后，
+  // 读者刚被引导去询价，又被塞三张表，顺序是反的。
+  // 找不到二级标题就整篇不动，附录仍然渲染在正文之后（不会丢内容）。
+  const contentRaw = content || '';
+  const appendixSplitAt = showCostAppendix ? contentRaw.lastIndexOf('\n## ') : -1;
+  const articleBody = appendixSplitAt > 0 ? contentRaw.slice(0, appendixSplitAt) : contentRaw;
+  const articleTail = appendixSplitAt > 0 ? contentRaw.slice(appendixSplitAt) : '';
+
   // ── JSON-LD Structured Data ──
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -342,8 +360,18 @@ const keywords = locale === 'zh' ? post.seo_keywords_zh : locale === 'vi' ? (pos
           {/* Content */}
           <div className="bg-white rounded-2xl shadow-sm p-8 sm:p-10">
             <div className="prose prose-slate max-w-none">
-              {renderMarkdown(content, productLinkCtx)}
+              {renderMarkdown(articleBody, productLinkCtx)}
             </div>
+            {showCostAppendix && (
+              <div className="mt-10 pt-8 border-t border-slate-200">
+                <GabionCostAppendix locale={locale} basePriceUsd={gabionBoxPrice} />
+              </div>
+            )}
+            {articleTail && (
+              <div className="prose prose-slate max-w-none mt-10 pt-8 border-t border-slate-200">
+                {renderMarkdown(articleTail, productLinkCtx)}
+              </div>
+            )}
           </div>
 
           {/* Related products —— 文章下的产品导流，同时建立 博客 → 产品 的内链 */}

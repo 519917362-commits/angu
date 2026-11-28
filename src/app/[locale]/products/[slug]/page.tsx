@@ -8,6 +8,7 @@ import {getProductRelatedPosts, RELATED_READING_LABEL} from '@/lib/blog-product-
 import {hasBlogTranslation} from '@/lib/blog-locales';
 import {InquiryButtonLarge} from '@/components/inquiry/InquiryButtonLarge';
 import {ProductQuoteForm} from '@/components/products/ProductQuoteForm';
+import GabionCostBlock from '@/components/gabion/GabionCostBlock';
 import {ProductCard} from '@/components/products/ProductCard';
 import ProductGallery from '@/components/products/ProductGallery';
 import type {Product} from '@/types/product';
@@ -853,6 +854,12 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
             </div>
           </div>
         </div>
+
+        {/* 石笼三款专属：把「按件报价」换算成「每 m³ / 每 m² 成本」。
+            GSC 里石笼相关的查询全部落在每立方、每平米上，而页面只有按件价，
+            访客拿不到换算就只能自己估。组件内部按 slug 白名单渲染，
+            其他品类不会出现空壳区块。 */}
+        <GabionCostBlock slug={product.slug} priceUsd={product.priceUsd} locale={locale} />
 
         {/* Product FAQ */}
         {productFaqs.length > 0 && (
