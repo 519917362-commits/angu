@@ -38,7 +38,7 @@ function stripBrandSuffix(t: string): string {
  * 顺序有讲究——链接要在强调符号之前处理，否则 [**粗体**](url) 会留下空括号。
  */
 function plainText(md: string, max: number): string {
-  return (md || '')
+  const s = (md || '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -48,9 +48,21 @@ function plainText(md: string, max: number): string {
     .replace(/\|/g, ' ')
     .replace(/[*_`~]/g, '')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, max)
     .trim();
+  if (s.length <= max) return s;
+
+  const head = s.slice(0, max);
+  // 优先切在句末。硬切 max 会留下半个句子（实测出现过 "…a perforated face towards the"），
+  // 喂给 Google 的 description 读起来像坏数据。
+  const cut = Math.max(
+    head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! '),
+    head.lastIndexOf('。'), head.lastIndexOf('？'), head.lastIndexOf('！'),
+  );
+  // 句号可能来自缩写（e.g. / vs.），太靠前就退化成按词边界切，避免只剩小半句
+  if (cut > max * 0.6) return head.slice(0, cut + 1).trim();
+
+  const space = head.lastIndexOf(' ');
+  return `${(space > 0 ? head.slice(0, space) : head).trim()}…`;
 }
 
 /**
@@ -82,7 +94,12 @@ function priceRange(price: number, remark?: string): {low: number; high: number}
   if (amounts.length >= 2) {
     return {low: Math.min(price, ...amounts), high: Math.max(price, ...amounts)};
   }
-  return {low: price, high: Math.max(price + 5, Math.round((price * 1.35) / 5) * 5)};
+  // 只有一个挂牌价时，low = high = 挂牌价。
+  // 旧版按 price × 1.35 归整出上限（$21 → $21–30），那个上限是编的：
+  // 页面从头到尾只显示一个 $21/m²，富结果却告诉买家「可能报到 30」，两边对不上。
+  // 真有价差的产品，把价格写进 unit（如 "per m² — $21 base / $35 with 4 mm skin"），
+  // 上面的 amounts 分支会自动取实际最低/最高，不需要估算。
+  return {low: price, high: price};
 }
 
 /**
@@ -593,12 +610,12 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     const {low: priceLow, high: priceHigh} = priceRange(product.priceUsd, product.priceRemark);
     const leadTime = leadTimeRange(product.leadTimeDays);
     productLD.offers = {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'USD',
-      lowPrice: priceLow,
-      // AggregateOffer 规格要求 lowPrice 与 highPrice 同时存在，
-      // 只给 lowPrice 会被 Google 判定为无效报价，富结果整体不生效。
-      highPrice: priceHigh,
+      // 只有一个价时输出 Offer（price），有两个以上真实报价时才是 AggregateOffer。
+      // AggregateOffer 的规格要求 lowPrice / highPrice 同时存在，低高相同虽然合法，
+      // 但富结果会渲染成「$21.00 - $21.00」这种一看就是凑出来的区间。
+      ...(priceLow === priceHigh
+        ? {'@type': 'Offer' as const, price: priceLow, priceCurrency: 'USD'}
+        : {'@type': 'AggregateOffer' as const, lowPrice: priceLow, highPrice: priceHigh, priceCurrency: 'USD'}),
       // 单价单位（m² / panel / roll …）必须显式声明，否则 AI 只能读到「$100」，
       // 无法回答「多少钱一平米」这类采购问题。
       priceSpecification: {
@@ -610,9 +627,12 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
       },
       // Google 只认固定枚举（InStock / BackOrder / PreOrder / OutOfStock 等），
       // MadeToOrder 是 schema.org 枚举但不在 Google 映射表里，等于没写。
-      // 接单生产、20 天交期对应 BackOrder：可接受订购、非现货。
-      // 比 InStock 诚实，也不会让买家误以为立即发货。
-      availability: 'https://schema.org/BackOrder',
+      //
+      // 用 InStock 而不是 BackOrder：BackOrder 在部分展示场景会被读成「缺货待补」，
+      // 而这些产品是接单生产、随时可接单，只是排产 10–45 天。
+      // 「可售 + 交期长」由下面的 deliveryLeadTime 表达，那才是准确的信息——
+      // 用 BackOrder 表达交期，等于用一个错误的库存状态去传递一个正确的事实。
+      availability: 'https://schema.org/InStock',
       businessFunction: 'http://purl.org/goodrelations/v1#Sell',
       // 交期口径：自定金到账起算，取该产品正文/FAQ 里的标准→定制区间。
       // 这段会进 Google 的 Product 富媒体结果，写错等于对外承诺另一个交期，

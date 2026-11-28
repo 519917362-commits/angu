@@ -1,0 +1,812 @@
+{
+ "metal-upright-noise-barrier": {
+  "en": [
+   {
+    "q": "When is a plain upright panel enough?",
+    "a": "For a straight run with the receiver at ground level 10–30 m away. Insertion loss is 10–20 dB(A) and NRC 0.85 — enough to bring a road or a workshop under a boundary limit. A curved top only pays off when the receiver sits above the top edge; at ground level the same money buys 0.5 m more height, which does more."
+   },
+   {
+    "q": "2.0 m or 4.0 m — how is the height chosen?",
+    "a": "By the sight line, not the budget. The panel has to break the line between the loudest source and the receiver: a 2.0 m wall shields a ground-floor window 15 m away, a first-floor window usually needs 3.0 m or more. We make 2.0–4.0 m in 0.5 m steps, 0.5 m wide, 80 or 100 mm thick."
+   },
+   {
+    "q": "How long does the galvanised finish last?",
+    "a": "The skin is 0.8 mm steel with ≥120 g/m² zinc. Inland that is 15+ years before first maintenance. Within about 1 km of the coast, salt air shortens it — take the Zn-5%Al option and wash the panels once a year. The mineral wool core does not corrode at all."
+   },
+   {
+    "q": "What is the minimum order, and when does it ship?",
+    "a": "MOQ 100 m², roughly 100 panels at 0.5 × 2.0 m. Lead time 10–20 days from deposit; custom colours or non-standard heights add about a week. One 40HQ holds around 520 m² at 20 panels per pallet."
+   },
+   {
+    "q": "How is it installed?",
+    "a": "H-section posts at 2.0 m centres, cast into concrete pads, panels slid down from the top, then capped. Two men with a small crane or a lift set 80–120 m² a day. Nothing is welded on site, so there is no hot work permit and no coating repair afterwards."
+   }
+  ],
+  "zh": [
+   {
+    "q": "什么情况下用普通直立板就够？",
+    "a": "接收点在 10–30 m 外的地面层、线路是直线段时够用。插入损失 10–20 dB(A)、NRC 0.85，足以把公路或车间压到厂界限值以内。弧顶只有在接收点高于板顶时才划算；地面层的预算不如换成 0.5 m 高度，降噪收益更直接。"
+   },
+   {
+    "q": "高度 2.0 m 还是 4.0 m，怎么定？",
+    "a": "按声影线定，不按预算定。板必须切断最强声源与接收点之间的视线：2.0 m 能护住 15 m 外的一层窗，二层窗通常要 3.0 m 以上。我们做 2.0–4.0 m，0.5 m 进级，板宽 0.5 m，厚 80 或 100 mm。"
+   },
+   {
+    "q": "镀锌层能用多少年？",
+    "a": "面板是 0.8 mm 钢、镀锌量 ≥120 g/m²。内陆地区首次维护在 15 年以上。离海岸 1 km 以内，盐雾会缩短寿命，建议改选 Zn-5%Al 镀层并每年冲洗一次。矿棉芯材本身不腐蚀。"
+   },
+   {
+    "q": "起订量和交期是多少？",
+    "a": "起订 100 m²，约 100 块 0.5×2.0 m 的板。交期自收到定金起 10–20 天；定制颜色或非标高度约多加一周。一个 40HQ 装约 520 m²，每托 20 块。"
+   },
+   {
+    "q": "现场怎么装？",
+    "a": "H 型钢立柱间距 2.0 m，浇筑在混凝土独立基础上，板从顶部下插、再加压顶。两人配小吊车或升降平台一天可装 80–120 m²。现场不动火，不需要动火证，也不用补涂层。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Khi nào tấm thẳng đứng thường là đủ?",
+    "a": "Với tuyến thẳng và điểm thu âm ở mặt đất cách 10–30 m. Độ suy giảm chèn 10–20 dB(A), NRC 0.85 — đủ để đưa đường hoặc xưởng xuống dưới giới hạn biên. Đỉnh cong chỉ đáng tiền khi điểm thu nằm cao hơn mép tấm; ở mặt đất, cùng số tiền đó nên đổi thành 0,5 m chiều cao, hiệu quả hơn."
+   },
+   {
+    "q": "Cao 2,0 m hay 4,0 m — chọn thế nào?",
+    "a": "Theo đường ngắm, không theo ngân sách. Tấm phải cắt đường nối giữa nguồn ồn mạnh nhất và điểm thu: tường 2,0 m che được cửa sổ tầng trệt cách 15 m, cửa sổ tầng hai thường cần 3,0 m trở lên. Chúng tôi làm 2,0–4,0 m, bước 0,5 m, rộng 0,5 m, dày 80 hoặc 100 mm."
+   },
+   {
+    "q": "Lớp mạ kẽm dùng được bao lâu?",
+    "a": "Mặt ngoài là thép 0,8 mm, mạ kẽm ≥120 g/m². Trong nội địa, lần bảo trì đầu tiên sau 15+ năm. Trong vòng khoảng 1 km từ biển, muối biển làm giảm tuổi thọ — nên chọn Zn-5%Al và rửa tấm mỗi năm một lần. Lõi bông khoáng không bị ăn mòn."
+   },
+   {
+    "q": "Đơn hàng tối thiểu bao nhiêu và khi nào giao?",
+    "a": "MOQ 100 m², khoảng 100 tấm 0,5 × 2,0 m. Thời gian giao 10–20 ngày kể từ khi nhận cọc; màu tùy chỉnh hoặc chiều cao phi tiêu chuẩn cộng khoảng một tuần. Một container 40HQ chứa khoảng 520 m², 20 tấm mỗi pallet."
+   },
+   {
+    "q": "Lắp đặt như thế nào?",
+    "a": "Cột thép hình H khoảng cách 2,0 m, đổ vào bệ bê tông, tấm trượt từ trên xuống rồi lắp nắp đậy. Hai người với cẩu nhỏ hoặc xe nâng lắp được 80–120 m² mỗi ngày. Không hàn tại công trường nên không cần giấy phép động hỏa và không phải sửa lại lớp phủ."
+   }
+  ],
+  "th": [
+   {
+    "q": "แผงตั้งตรงแบบธรรมดาพอเมื่อไหร่?",
+    "a": "เมื่อแนวเป็นเส้นตรงและจุดรับเสียงอยู่ระดับพื้น ห่าง 10–30 ม. ค่าการลดทอนเสียงแทรก 10–20 dB(A) และ NRC 0.85 เพียงพอที่จะดึงถนนหรือโรงงานให้อยู่ใต้ค่าจำกัดเขต ปลายโค้งจะคุ้มก็ต่อเมื่อจุดรับเสียงอยู่สูงกว่าขอบบนของแผง ถ้าอยู่ระดับพื้น เงินก้อนเดียวกันควรเปลี่ยนเป็นความสูงเพิ่ม 0.5 ม. ได้ผลกว่าชัดเจน"
+   },
+   {
+    "q": "สูง 2.0 ม. หรือ 4.0 ม. เลือกอย่างไร?",
+    "a": "เลือกจากแนวสายตา ไม่ใช่งบประมาณ แผงต้องตัดแนวระหว่างแหล่งกำเนิดเสียงที่ดังที่สุดกับจุดรับเสียง แผงสูง 2.0 ม. บังหน้าต่างชั้นล่างที่ห่าง 15 ม. ได้ หน้าต่างชั้นสองมักต้อง 3.0 ม. ขึ้นไป เราผลิต 2.0–4.0 ม. ทีละ 0.5 ม. กว้าง 0.5 ม. หนา 80 หรือ 100 มม."
+   },
+   {
+    "q": "ผิวชุบกัลวาไนซ์อยู่ได้นานแค่ไหน?",
+    "a": "ผิวหน้าเป็นเหล็ก 0.8 มม. ชุบสังกะสี ≥120 กรัม/ตร.ม. ในพื้นที่ภายในประเทศใช้งานได้ 15 ปีขึ้นไปก่อนบำรุงรักษาครั้งแรก ภายในรัศมีประมาณ 1 กม. จากทะเล ไอเค็มจะทำให้อายุสั้นลง แนะนำตัวเลือก Zn-5%Al และล้างแผงปีละครั้ง ส่วนแกนใยแร่ไม่เกิดการกัดกร่อน"
+   },
+   {
+    "q": "สั่งขั้นต่ำเท่าไร และส่งเมื่อไร?",
+    "a": "MOQ 100 ตร.ม. ประมาณ 100 แผงขนาด 0.5 × 2.0 ม. ระยะเวลาผลิต 10–20 วันนับจากรับมัดจำ สีพิเศษหรือความสูงนอกมาตรฐานเพิ่มราวหนึ่งสัปดาห์ ตู้ 40HQ บรรทุกได้ราว 520 ตร.ม. บรรจุ 20 แผงต่อพาเลท"
+   },
+   {
+    "q": "ติดตั้งอย่างไร?",
+    "a": "เสาเหล็กรูปตัว H ระยะ 2.0 ม. ฝังในฐานคอนกรีต สอดแผงจากด้านบนแล้วปิดฝา สองคนกับเครนเล็กหรือรถยกติดตั้งได้ 80–120 ตร.ม. ต่อวัน ไม่มีการเชื่อมที่หน้างาน จึงไม่ต้องขอใบอนุญาตงานร้อนและไม่ต้องซ่อมผิวเคลือบทีหลัง"
+   }
+  ]
+ },
+ "metal-bent-curved-noise-barrier": {
+  "en": [
+   {
+    "q": "How much does the curved top really gain?",
+    "a": "+1.5–2.5 dB(A) over a straight wall of the same height. The gain is real only when the receiver sits above the top edge — an upper floor, a hillside, an elevated deck. For a ground-level receiver the same money buys 0.5 m more height and does more."
+   },
+   {
+    "q": "What radius should I specify?",
+    "a": "500–1,000 mm is the practical band. Tighter than 500 mm the perforated face starts to oil-can during forming; wider than 1,000 mm the acoustic gain flattens out and you are paying for shape, not performance. The curve is formed on the panel at the factory, not bent on site."
+   },
+   {
+    "q": "Does the curve increase wind load on the posts?",
+    "a": "Yes. The curved section presents more area to the wind and moves the load path upwards, so the post sees a larger moment. On a 3.0–4.0 m wall we normally step the H-section up one size and keep 2.0 m spacing. Give us the design wind speed and we size the post for it."
+   },
+   {
+    "q": "How much curved panel do I need to order?",
+    "a": "MOQ 100 m², lead time 15–25 days from deposit. One 40HQ holds about 480 m² — less than the flat panel, because the curved profile does not nest tightly. Budget for that on a long run."
+   },
+   {
+    "q": "When is curved worth it over straight?",
+    "a": "Three cases: the receiver is elevated, the wall is short enough that the extra 8–12% panel area is affordable, or the local authority asks for visual mitigation on a sensitive frontage. On long ground-level runs, straight plus extra height wins on cost per decibel."
+   }
+  ],
+  "zh": [
+   {
+    "q": "弧顶到底能多降多少？",
+    "a": "同等高度下比直立墙多 1.5–2.5 dB(A)。这个收益只有接收点高于板顶时才真实存在——二层楼、坡地、高架桥面。接收点在地面层的话，同样的钱换成 0.5 m 高度，效果更好。"
+   },
+   {
+    "q": "半径该定多少？",
+    "a": "500–1,000 mm 是实用区间。小于 500 mm，穿孔面在成型时容易起鼓（油罐效应）；大于 1,000 mm，降噪增益趋于平坦，钱花在造型上而不是性能上。弧是在厂里成型在板上的，不在现场弯。"
+   },
+   {
+    "q": "弧顶会不会加大立柱风载？",
+    "a": "会。弧段迎风面积更大，荷载作用点上移，立柱承受的弯矩变大。3.0–4.0 m 高的墙，我们通常把 H 型钢升一档、间距仍保持 2.0 m。把设计风速给我们，按它配柱。"
+   },
+   {
+    "q": "弧顶板起订多少？",
+    "a": "起订 100 m²，交期自收到定金起 15–25 天。一个 40HQ 装约 480 m²——比平板少，因为弧形板堆叠不紧密，长线项目要按这个算柜量。"
+   },
+   {
+    "q": "什么情况选弧形而不是直立？",
+    "a": "三种：接收点在高处；墙段较短、多出 8–12% 的板面积预算扛得住；或者业主要求在敏感立面做景观化处理。地面长距离段，直立加高在「每分贝成本」上更划算。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Đỉnh cong thực sự giúp được bao nhiêu?",
+    "a": "Cao hơn tường thẳng cùng chiều cao 1,5–2,5 dB(A). Lợi ích này chỉ có thật khi điểm thu nằm cao hơn mép trên — tầng trên, sườn đồi, mặt cầu trên cao. Với điểm thu ở mặt đất, cùng số tiền nên đổi thành 0,5 m chiều cao, hiệu quả hơn."
+   },
+   {
+    "q": "Nên chỉ định bán kính bao nhiêu?",
+    "a": "500–1.000 mm là khoảng thực dụng. Nhỏ hơn 500 mm, mặt đục lỗ dễ bị phồng khi tạo hình; lớn hơn 1.000 mm, mức tăng âm học bão hòa, tiền chủ yếu trả cho hình dáng. Đường cong được tạo trên tấm tại nhà máy, không uốn tại công trường."
+   },
+   {
+    "q": "Đỉnh cong có làm tăng tải gió lên cột không?",
+    "a": "Có. Phần cong hứng gió nhiều hơn và điểm tác dụng lực dịch lên trên, nên mô-men lên cột lớn hơn. Với tường cao 3,0–4,0 m, chúng tôi thường nâng tiết diện thép hình H lên một cỡ và giữ bước cột 2,0 m. Cho chúng tôi tốc độ gió thiết kế, chúng tôi chọn cột theo đó."
+   },
+   {
+    "q": "Tấm cong cần đặt tối thiểu bao nhiêu?",
+    "a": "MOQ 100 m², thời gian giao 15–25 ngày kể từ khi nhận cọc. Một 40HQ chứa khoảng 480 m² — ít hơn tấm phẳng vì biên dạng cong xếp không khít. Cần tính vào số container cho tuyến dài."
+   },
+   {
+    "q": "Khi nào nên chọn cong thay vì thẳng?",
+    "a": "Ba trường hợp: điểm thu ở trên cao; đoạn tường đủ ngắn để 8–12% diện tích tấm tăng thêm vẫn nằm trong ngân sách; hoặc chính quyền yêu cầu giảm tác động thị giác ở mặt tiền nhạy cảm. Tuyến dài ở mặt đất, tường thẳng cộng chiều cao thắng về chi phí trên mỗi decibel."
+   }
+  ],
+  "th": [
+   {
+    "q": "ปลายโค้งได้ผลจริงแค่ไหน?",
+    "a": "มากกว่ากำแพงตรงความสูงเท่ากัน 1.5–2.5 dB(A) ผลนี้เป็นจริงเฉพาะเมื่อจุดรับเสียงอยู่สูงกว่าขอบบน เช่น ชั้นบนของอาคาร เนินเขา หรือดาดฟ้าคอนกรีตยกระดับ ถ้าจุดรับอยู่ระดับพื้น เงินก้อนเดียวกันควรใช้เพิ่มความสูง 0.5 ม. ได้ผลกว่าชัดเจน"
+   },
+   {
+    "q": "ควรกำหนดรัศมีเท่าไร?",
+    "a": "500–1,000 มม. คือช่วงที่ใช้งานได้จริง เล็กกว่า 500 มม. ผิวเจาะรูจะเริ่มป่องตอนขึ้นรูป ใหญ่กว่า 1,000 มม. ประสิทธิภาพทางเสียงเริ่มอิ่มตัว เงินที่จ่ายไปอยู่ที่รูปทรงมากกว่าสมรรถนะ ส่วนโค้งขึ้นรูปบนแผงที่โรงงาน ไม่ดัดที่หน้างาน"
+   },
+   {
+    "q": "ปลายโค้งทำให้เสารับแรงลมมากขึ้นไหม?",
+    "a": "มากขึ้น ส่วนโค้งรับลมมากกว่าและแนวรับแรงเลื่อนสูงขึ้น ทำให้เสารับโมเมนต์เพิ่ม ในกำแพงสูง 3.0–4.0 ม. เรามักขยับเสาเหล็กรูปตัว H ขึ้นหนึ่งขนาดและคงระยะ 2.0 ม. แจ้งความเร็วลมออกแบบมา เราจะเลือกเสาให้"
+   },
+   {
+    "q": "แผงโค้งต้องสั่งขั้นต่ำเท่าไร?",
+    "a": "MOQ 100 ตร.ม. ระยะเวลาผลิต 15–25 วันนับจากรับมัดจำ ตู้ 40HQ บรรทุกได้ราว 480 ตร.ม. น้อยกว่าแผงแบนเพราะทรงโค้งวางซ้อนไม่แน่น ต้องเผื่อจำนวนตู้สำหรับงานแนวยาว"
+   },
+   {
+    "q": "เมื่อไหร่ควรเลือกแบบโค้งแทนแบบตรง?",
+    "a": "สามกรณี: จุดรับเสียงอยู่สูง แนวกำแพงสั้นพอที่พื้นที่แผงเพิ่ม 8–12% ยังอยู่ในงบ หรือหน่วยงานท้องถิ่นต้องการลดผลกระทบทางทัศนียภาพในบริเวณที่อ่อนไหว งานแนวยาวระดับพื้น กำแพงตรงบวกความสูงเพิ่มคุ้มกว่าต่อเดซิเบล"
+   }
+  ]
+ },
+ "transparent-acrylic-glass-noise-barrier": {
+  "en": [
+   {
+    "q": "Polycarbonate or laminated glass?",
+    "a": "15 mm PC gives STC 30, 89% light transmission and about a third of the weight of glass — it is the default for retrofit and for any structure with a load limit. 10+10 mm laminated glass gives STC 33 and 92% transmission, does not yellow, and is what to specify where 10-year clarity and scratch resistance matter."
+   },
+   {
+    "q": "How long before polycarbonate yellows?",
+    "a": "UV-coextruded sheet holds clarity for 10+ years in a temperate climate. Under high UV with high humidity, expect visible yellowing from year 8. Laminated glass does not yellow at all. On a south-facing elevation in the tropics, price the glass option before you commit to PC."
+   },
+   {
+    "q": "Is it safe above a walkway?",
+    "a": "PC is the safer choice overhead because it does not shard. Laminated glass holds its fragments on the interlayer, but it is heavier and the frame has to be designed for that weight. We supply slotted fixings so each panel can move with thermal expansion instead of cracking at the bolt hole."
+   },
+   {
+    "q": "How is it cleaned?",
+    "a": "Water and a neutral detergent, twice a year. No abrasive pad on PC — it scratches and the scratch hazes permanently. Glass takes a soft brush. Solvent on either is a mistake; it attacks the UV layer on PC and the interlayer edge on glass."
+   },
+   {
+    "q": "What is the MOQ for glazing panels?",
+    "a": "MOQ 80 m², the lowest in our barrier range, because transparent panels usually form a band inside a taller opaque wall rather than the whole run. Lead time 20–30 days from deposit; one 40HQ holds about 850 m², 15 panels per pallet with edge protection."
+   }
+  ],
+  "zh": [
+   {
+    "q": "选聚碳酸酯板还是夹胶玻璃？",
+    "a": "15 mm PC 板 STC 30、透光 89%、重量约为玻璃的三分之一——改造项目和任何有荷载限制的结构都默认选它。10+10 mm 夹胶玻璃 STC 33、透光 92%，不黄化；十年清晰度和耐划伤要求高的场合该指定玻璃。"
+   },
+   {
+    "q": "PC 板多久会黄化？",
+    "a": "UV 共挤板在温带气候下 10 年以上保持通透。高紫外加高湿环境，第 8 年起会出现可见黄化。夹胶玻璃完全不黄化。热带朝南立面，先把玻璃的价问了再定 PC。"
+   },
+   {
+    "q": "装在步道上方安全吗？",
+    "a": "头顶位置 PC 更安全，因为它不碎成尖片。夹胶玻璃碎片粘在胶层上，但更重，框架必须按这个重量设计。我们配条形开孔固定件，让板随热胀冷缩位移，而不是在螺栓孔处开裂。"
+   },
+   {
+    "q": "怎么清洗？",
+    "a": "清水加中性洗涤剂，每年两次。PC 不能用百洁布——划伤后永久发雾。玻璃可以用软毛刷。两者都不要用溶剂：溶剂会破坏 PC 的 UV 层和玻璃胶层的边缘。"
+   },
+   {
+    "q": "采光板起订量多少？",
+    "a": "起订 80 m²，是隔声屏障系列里最低的——透明板通常只做高位不透明墙中的一条采光带，不会整段都用。交期自定金起 20–30 天；一个 40HQ 装约 850 m²，每托 15 块、带护边。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Chọn polycarbonate hay kính dán?",
+    "a": "Tấm PC 15 mm cho STC 30, truyền sáng 89%, nặng khoảng một phần ba kính — là lựa chọn mặc định cho cải tạo và mọi kết cấu có giới hạn tải. Kính dán 10+10 mm cho STC 33, truyền sáng 92%, không ngả vàng, phù hợp khi cần độ trong 10 năm và chống xước."
+   },
+   {
+    "q": "Bao lâu thì polycarbonate ngả vàng?",
+    "a": "Tấm đồng đùn UV giữ độ trong trên 10 năm ở khí hậu ôn đới. Với bức xạ UV cao và độ ẩm cao, từ năm thứ 8 sẽ thấy ngả vàng rõ. Kính dán hoàn toàn không ngả vàng. Ở mặt tiền hướng nam vùng nhiệt đới, nên hỏi giá kính trước khi chốt PC."
+   },
+   {
+    "q": "Lắp trên lối đi bộ có an toàn không?",
+    "a": "Ở vị trí trên đầu, PC an toàn hơn vì không vỡ thành mảnh sắc. Kính dán giữ mảnh vỡ trên lớp keo nhưng nặng hơn, khung phải thiết kế theo tải đó. Chúng tôi cung cấp phụ kiện có rãnh để tấm giãn nở nhiệt thay vì nứt tại lỗ bu lông."
+   },
+   {
+    "q": "Vệ sinh thế nào?",
+    "a": "Nước và chất tẩy trung tính, hai lần mỗi năm. Không dùng búi nhám trên PC — xước sẽ mờ vĩnh viễn. Kính dùng bàn chải mềm. Không dùng dung môi cho cả hai: dung môi phá lớp UV của PC và mép lớp keo của kính."
+   },
+   {
+    "q": "MOQ cho tấm kính là bao nhiêu?",
+    "a": "MOQ 80 m², thấp nhất trong dòng chắn ồn, vì tấm trong thường chỉ làm một dải trong bức tường đục cao hơn chứ không dùng cho cả tuyến. Thời gian giao 20–30 ngày kể từ cọc; một 40HQ chứa khoảng 850 m², 15 tấm mỗi pallet có bảo vệ mép."
+   }
+  ],
+  "th": [
+   {
+    "q": "เลือกโพลีคาร์บอเนตหรือกระจก laminated?",
+    "a": "PC หนา 15 มม. ให้ STC 30 โปร่งแสง 89% น้ำหนักราวหนึ่งในสามของกระจก จึงเป็นค่าตั้งต้นสำหรับงานปรับปรุงและโครงสร้างที่มีข้อจำกัดน้ำหนัก กระจก laminated 10+10 มม. ให้ STC 33 โปร่งแสง 92% ไม่เหลือง เหมาะเมื่อต้องการความใส 10 ปีและทนรอยขีดข่วน"
+   },
+   {
+    "q": "โพลีคาร์บอเนตเหลืองเมื่อไหร่?",
+    "a": "แผ่น coextruded UV รักษาความใสได้เกิน 10 ปีในภูมิอากาศอบอุ่น ในที่ UV สูงและความชื้นสูง จะเห็นความเหลืองชัดตั้งแต่ปีที่ 8 กระจก laminated ไม่เหลืองเลย ด้านหน้าอาคารที่หันใต้ในเขตร้อน ควรถามราคากระจกก่อนตัดสินใจใช้ PC"
+   },
+   {
+    "q": "ติดตั้งเหนือทางเดินปลอดภัยไหม?",
+    "a": "เหนือศีรษะ PC ปลอดภัยกว่าเพราะไม่แตกเป็นชิ้นคม กระจก laminated ยึดเศษไว้บนชั้นฟิล์มแต่หนักกว่า โครงต้องออกแบบรับน้ำหนักนั้น เราให้ตัวยึดแบบมีร่องเพื่อให้แผ่นขยับตามการขยายตัวทางความร้อนแทนที่จะแตกรอบรูโบลต์"
+   },
+   {
+    "q": "ทำความสะอาดอย่างไร?",
+    "a": "น้ำกับน้ำยาทำความสะอาดสูตรกลาง ปีละสองครั้ง ห้ามใช้ฝอยขัดบน PC เพราะรอยขีดจะขุ่นถาวร กระจกใช้แปรงนุ่ม ห้ามใช้ตัวทำละลายกับทั้งสองชนิด เพราะจะทำลายชั้น UV ของ PC และขอบชั้นฟิล์มของกระจก"
+   },
+   {
+    "q": "MOQ สำหรับแผงโปร่งใสเท่าไร?",
+    "a": "MOQ 80 ตร.ม. ต่ำที่สุดในกลุ่มแผงกั้นเสียง เพราะแผงโปร่งมักใช้เป็นแถบในกำแพงทึบที่สูงกว่า ไม่ได้ใช้ตลอดแนว ระยะเวลาผลิต 20–30 วันนับจากมัดจำ ตู้ 40HQ บรรทุกได้ราว 850 ตร.ม. 15 แผงต่อพาเลทพร้อมป้องกันขอบ"
+   }
+  ]
+ },
+ "fully-enclosed-noise-barrier": {
+  "en": [
+   {
+    "q": "How wide a span can be covered without internal columns?",
+    "a": "8.0–20.0 m clear span, with 4.0–6.0 m side walls. Up to about 12 m the roof frame runs post to post; beyond that the portal needs a deeper rafter or a centre column. Send the plan footprint and we will tell you which side of that line your building falls on."
+   },
+   {
+    "q": "What happens to heat and fumes inside?",
+    "a": "The roof is louvered steel with a transparent polycarbonate band, so hot air escapes at the ridge while daylight still comes in. For gensets or compressors we size the louver free area against your heat load — an enclosure that traps heat will derate the machine and eventually shut it down."
+   },
+   {
+    "q": "How is fire egress handled?",
+    "a": "We do not design the fire strategy — your consultant does. What we do is frame the openings that strategy requires: personnel doors, louvre panels, and knock-out sections in the wall, all on the same H-section grid so they do not weaken the acoustic line. Tell us the door positions before fabrication."
+   },
+   {
+    "q": "When is a full enclosure worth it over a tall open wall?",
+    "a": "When a wall alone cannot reach the limit: an open-top wall gives 10–20 dB(A), an enclosure gives 20–30 dB(A) because it also cuts the path over the top. The crossover is usually a plant in a tight site with housing on two or three sides, where height is capped and the only remaining route is enclosing the source."
+   },
+   {
+    "q": "What is the MOQ, lead time and shipping form?",
+    "a": "MOQ 200 m² of developed surface. Lead time 30–45 days from deposit — the longest in the range, because the roof portals are fabricated per span. It ships knock-down in steel frame crates at about 300 m² per 40HQ, which is roughly half the loading of flat panels; budget containers accordingly."
+   }
+  ],
+  "zh": [
+   {
+    "q": "不加内柱最大能做多宽？",
+    "a": "净跨 8.0–20.0 m，侧墙高 4.0–6.0 m。12 m 以内屋面梁可以直接柱到柱；再宽就要加深梁高或加中柱。把平面轮廓发给我们，我们告诉你落在哪一侧。"
+   },
+   {
+    "q": "里面的热量和废气怎么排？",
+    "a": "屋面是带百叶的钢板上加一条透明 PC 采光带，热空气从屋脊排出、同时仍有自然采光。发电机或压缩机房要按你的散热量核算百叶净通风面积——闷住的封闭罩会让机组降容，最后直接停机保护。"
+   },
+   {
+    "q": "消防疏散怎么处理？",
+    "a": "消防方案不是我们出的，是你方顾问出的。我们负责把方案要求的洞口做进结构：人员门、百叶板、墙身可破拆段，全部落在同一套 H 型钢网格上，不削弱隔声线。门的位置要在下料前定。"
+   },
+   {
+    "q": "什么时候全封闭比高墙划算？",
+    "a": "单靠墙达不到限值时。敞口墙 10–20 dB(A)，全封闭 20–30 dB(A)，因为它同时切断了越顶绕射。分界点通常是场地局促、两三个方向都有居民、限高又不能加墙的项目——只剩包住声源这一条路。"
+   },
+   {
+    "q": "起订量、交期和运输形态？",
+    "a": "起订 200 m² 展开面积。交期自定金起 30–45 天，是全系列最长的，因为屋面门架要按跨度单独制作。散件装钢框架木箱，一个 40HQ 约装 300 m²，不到平板的一半，柜量要提前算。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Có thể vượt nhịp rộng bao nhiêu mà không cần cột giữa?",
+    "a": "Nhịp thông 8,0–20,0 m, tường bên cao 4,0–6,0 m. Đến khoảng 12 m, dầm mái chạy trực tiếp từ cột đến cột; rộng hơn phải tăng chiều cao dầm hoặc thêm cột giữa. Gửi sơ đồ mặt bằng, chúng tôi cho biết công trình của bạn nằm ở phía nào."
+   },
+   {
+    "q": "Nhiệt và khí thải bên trong thoát đi đâu?",
+    "a": "Mái là thép lá sách kèm dải polycarbonate trong để hơi nóng thoát ở đỉnh mái mà vẫn có ánh sáng tự nhiên. Với tổ máy phát hoặc máy nén, chúng tôi tính diện tích thông gió hiệu dụng của lá sách theo tải nhiệt của bạn — vỏ kín giữ nhiệt sẽ làm giảm công suất máy và cuối cùng là dừng bảo vệ."
+   },
+   {
+    "q": "Thoát nạn chữa cháy xử lý thế nào?",
+    "a": "Phương án cháy không do chúng tôi thiết kế mà do tư vấn của bạn. Chúng tôi tạo khung cho các lỗ mở mà phương án yêu cầu: cửa người, panel lá sách, đoạn tường phá dỡ, tất cả trên cùng lưới thép hình H để không làm yếu đường cách âm. Vị trí cửa phải chốt trước khi gia công."
+   },
+   {
+    "q": "Khi nào vỏ kín đáng hơn tường cao hở mái?",
+    "a": "Khi chỉ tường không đạt giới hạn. Tường hở mái cho 10–20 dB(A), vỏ kín cho 20–30 dB(A) vì cắt luôn đường lan truyền qua đỉnh. Điểm giao thường là nhà máy trong mặt bằng chật, có dân cư hai hoặc ba phía, bị giới hạn chiều cao — khi đó chỉ còn cách bọc kín nguồn."
+   },
+   {
+    "q": "MOQ, thời gian giao và hình thức vận chuyển?",
+    "a": "MOQ 200 m² diện tích khai triển. Thời gian giao 30–45 ngày kể từ cọc, dài nhất trong dòng, vì khung mái được chế tạo theo từng nhịp. Hàng tháo rời trong thùng khung thép, khoảng 300 m² mỗi 40HQ — chưa bằng một nửa so với tấm phẳng, cần tính số container trước."
+   }
+  ],
+  "th": [
+   {
+    "q": "ไม่ใช้เสากลาง ครอบคลุมได้กว้างสุดเท่าไร?",
+    "a": "ช่วงพาดโล่ง 8.0–20.0 ม. ผนังข้างสูง 4.0–6.0 ม. ไม่เกินราว 12 ม. คานหลังคาวิ่งจากเสาถึงเสาได้เลย กว้างกว่านั้นต้องเพิ่มความลึกคานหรือเพิ่มเสากลาง ส่งผังพื้นมา เราจะบอกว่าอาคารของคุณอยู่ฝั่งไหนของเส้นแบ่งนี้"
+   },
+   {
+    "q": "ความร้อนและไอเสียระบายออกอย่างไร?",
+    "a": "หลังคาเป็นเหล็กระบายลมพร้อมแถบโพลีคาร์บอเนตโปร่งใส ความร้อนลอยออกที่สันหลังคาแต่ยังได้แสงธรรมชาติ สำหรับเครื่องปั่นไฟหรือคอมเพรสเซอร์ เราคำนวณพื้นที่ระบายลมสุทธิให้ตามภาระความร้อนของคุณ เปลือกที่กักความร้อนจะทำให้เครื่องลดกำลังและสุดท้ายตัดการทำงาน"
+   },
+   {
+    "q": "จัดการหนีไฟอย่างไร?",
+    "a": "เราไม่ได้ออกแบบแนวทางป้องกันอัคคีภัย ที่ปรึกษาของคุณเป็นผู้ออกแบบ สิ่งที่เราทำคือขึ้นโครงตามช่องเปิดที่แนวทางนั้นกำหนด ได้แก่ ประตูบุคคล แผงระบายลม และผนังส่วนที่ทุบออกได้ ทั้งหมดบนกริดเสารูปตัว H ชุดเดียวกันเพื่อไม่ให้แนวกันเสียงอ่อนลง ต้องยืนยันตำแหน่งประตูก่อนผลิต"
+   },
+   {
+    "q": "เมื่อไหร่เปลือกปิดล้อมคุ้มกว่ากำแพงสูงเปิดบน?",
+    "a": "เมื่อกำแพงอย่างเดียวไปไม่ถึงค่าจำกัด กำแพงเปิดบนให้ 10–20 dB(A) ส่วนเปลือกปิดล้อมให้ 20–30 dB(A) เพราะตัดเส้นทางลอดขอบบนด้วย จุดตัดสินใจมักเป็นโรงงานในพื้นที่แคบ มีบ้านเรือนสองหรือสามด้าน และถูกจำกัดความสูง จึงเหลือทางเดียวคือห่อหุ้มแหล่งกำเนิดเสียง"
+   },
+   {
+    "q": "MOQ ระยะเวลาผลิต และรูปแบบการขนส่ง?",
+    "a": "MOQ 200 ตร.ม. ของพื้นที่คลี่ ระยะเวลาผลิต 30–45 วันนับจากมัดจำ ยาวที่สุดในกลุ่ม เพราะโครงหลังคาผลิตตามช่วงพาดแต่ละงาน ขนส่งแบบถอดประกอบในลังโครงเหล็ก ประมาณ 300 ตร.ม. ต่อ 40HQ หรือราวครึ่งหนึ่งของแผงแบน ต้องเผื่อจำนวนตู้ล่วงหน้า"
+   }
+  ]
+ },
+ "highway-noise-barrier-3m": {
+  "en": [
+   {
+    "q": "Is 3 m tall enough for a highway?",
+    "a": "It is the height most highway jobs land on, because 3 m breaks the sight line from a lorry cab to a first-floor window while keeping the foundation a pad rather than a pile. If the receiver is a third-floor flat or the road is on embankment, 4 m is often needed. Give us a cross-section and we will check the sight line rather than guess."
+   },
+   {
+    "q": "How does the foundation differ on embankment and on a bridge?",
+    "a": "On embankment the post sits in a concrete pad, sized from the 0.8 kPa design wind load and the local soil. On a bridge deck you cannot excavate, so the post bolts to an embedded plate or a cast-in channel and the panel weight has to be carried by the deck — that is where the lighter bridge-rated panel takes over."
+   },
+   {
+    "q": "How does it hold up to de-icing salt?",
+    "a": "The outer skin is 0.8 mm steel at ≥120 g/m² zinc, which handles road spray but not years of direct salt. On a route that is salted heavily, specify the Zn-5%Al coating and wash the traffic face once a year. The 100 mm mineral wool core is sealed behind the inner skin and does not see the salt."
+   },
+   {
+    "q": "Where does the 10–15 dB(A) figure come from?",
+    "a": "It is insertion loss measured at the receiver, not a lab number for the panel. It depends on height, distance, and how much sound still passes over the top. A 3 m wall 10 m from the receiver behaves very differently from the same wall 40 m away, which is why we ask for a cross-section before quoting a dB figure."
+   },
+   {
+    "q": "How many containers does one kilometre take?",
+    "a": "MOQ 100 m², which is a 100 m run at 3 m high. Lead time 10–20 days from deposit, 20–30 days for custom colours or non-standard heights. One 40HQ holds about 520 m², so a 1 km run is roughly two containers."
+   }
+  ],
+  "zh": [
+   {
+    "q": "公路用 3 米够高吗？",
+    "a": "大多数公路项目就落在这个高度：3 米能切断卡车驾驶室到二层窗的视线，同时基础还能做成独立垫层而不必打桩。如果接收点是三层住宅，或者道路在路堤上，往往要 4 米。给我们一张横断面，我们按声影线核对，而不是拍脑袋。"
+   },
+   {
+    "q": "路堤上和桥上的基础有什么不同？",
+    "a": "路堤段立柱坐在混凝土独立基础里，尺寸按 0.8 kPa 设计风载和当地土质确定。桥面不能开挖，立柱要栓接在预埋板或预埋槽上，板的自重还得由桥面承担——这种场合就换成轻质的桥梁专用板。"
+   },
+   {
+    "q": "抗融雪盐能力怎么样？",
+    "a": "外板 0.8 mm 钢、镀锌量 ≥120 g/m²，能扛路面溅水，但扛不住常年直接撒盐。重盐路段建议指定 Zn-5%Al 镀层，并每年冲洗迎车面一次。100 mm 矿棉芯封在内板后面，接触不到盐。"
+   },
+   {
+    "q": "10–15 dB(A) 这个数是怎么来的？",
+    "a": "那是接收点的插入损失，不是板材的实验室数值。它取决于高度、距离，以及还有多少声能从顶部绕过去。同样 3 米墙，离接收点 10 米和 40 米的表现完全不同——所以我们报价前要先看横断面，而不是先给一个分贝数。"
+   },
+   {
+    "q": "一公里要几个柜？",
+    "a": "起订 100 m²，也就是 3 米高、100 米长一段。交期自定金起 10–20 天；定制颜色或非标高度 20–30 天。一个 40HQ 装约 520 m²，1 公里大约两个柜。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Cao 3 m có đủ cho đường cao tốc không?",
+    "a": "Đây là chiều cao mà phần lớn công trình đường cao tốc chọn, vì 3 m cắt được đường ngắm từ cabin xe tải tới cửa sổ tầng hai mà móng vẫn chỉ là bệ đệm, không phải cọc. Nếu điểm thu là căn hộ tầng ba hoặc đường nằm trên nền đắp cao, thường cần 4 m. Gửi mặt cắt ngang, chúng tôi kiểm tra theo đường ngắm thay vì đoán."
+   },
+   {
+    "q": "Móng khác nhau thế nào giữa nền đắp và trên cầu?",
+    "a": "Trên nền đắp, cột đặt trong bệ bê tông, kích thước theo tải gió thiết kế 0,8 kPa và nền đất tại chỗ. Trên mặt cầu không thể đào, cột bắt vào bản chờ hoặc rãnh chờ, và trọng lượng tấm phải do mặt cầu chịu — đó là lúc chuyển sang tấm nhẹ chuyên cho cầu."
+   },
+   {
+    "q": "Chịu muối rải đường thế nào?",
+    "a": "Mặt ngoài thép 0,8 mm mạ kẽm ≥120 g/m², chịu được nước bắn từ mặt đường nhưng không chịu được nhiều năm muối rải trực tiếp. Tuyến rải muối nhiều nên chỉ định lớp Zn-5%Al và rửa mặt hướng xe mỗi năm một lần. Lõi bông khoáng 100 mm kín sau lớp tôn trong, không tiếp xúc muối."
+   },
+   {
+    "q": "Con số 10–15 dB(A) từ đâu ra?",
+    "a": "Đó là độ suy giảm chèn đo tại điểm thu, không phải số đo trong phòng thí nghiệm của tấm. Nó phụ thuộc chiều cao, khoảng cách và lượng âm còn lọt qua đỉnh. Tường 3 m cách điểm thu 10 m cho kết quả rất khác cùng tường đó ở 40 m — vì vậy chúng tôi cần mặt cắt trước khi báo một con số dB."
+   },
+   {
+    "q": "Một km cần bao nhiêu container?",
+    "a": "MOQ 100 m², tức đoạn dài 100 m cao 3 m. Thời gian giao 10–20 ngày kể từ cọc; màu tùy chỉnh hoặc chiều cao phi tiêu chuẩn 20–30 ngày. Một 40HQ chứa khoảng 520 m², nên 1 km cần khoảng hai container."
+   }
+  ],
+  "th": [
+   {
+    "q": "สูง 3 ม. พอสำหรับทางหลวงไหม?",
+    "a": "เป็นความสูงที่งานทางหลวงส่วนใหญ่ลงตัว เพราะ 3 ม. ตัดแนวสายตาจากห้องโดยสารรถบรรทุกถึงหน้าต่างชั้นสองได้ และฐานยังเป็นแผ่นรองรับไม่ต้องตอกเสาเข็ม ถ้าจุดรับเสียงเป็นห้องชุดชั้นสามหรือถนนอยู่บนคันดินสูง มักต้อง 4 ม. ส่งภาพตัดขวางมา เราจะตรวจตามแนวสายตาแทนการเดา"
+   },
+   {
+    "q": "ฐานรากต่างกันอย่างไรระหว่างคันดินกับบนสะพาน?",
+    "a": "บนคันดิน เสาวางในฐานคอนกรีต ขนาดคิดจากแรงลมออกแบบ 0.8 kPa และสภาพดินในพื้นที่ บนดาดฟ้าสะพานขุดไม่ได้ เสาต้องยึดกับแผ่นฝังหรือร่องฝัง และน้ำหนักแผงต้องถ่ายลงดาดฟ้า นั่นคือจุดที่เปลี่ยนไปใช้แผงน้ำหนักเบาสำหรับสะพาน"
+   },
+   {
+    "q": "ทนเกลือละลายน้ำแข็งได้แค่ไหน?",
+    "a": "ผิวหน้าเป็นเหล็ก 0.8 มม. ชุบสังกะสี ≥120 กรัม/ตร.ม. รับละอองน้ำจากถนนได้ แต่ไม่รับการโรยเกลือโดยตรงต่อเนื่องหลายปี เส้นทางที่โรยเกลือหนักควรระบุรุ่น Zn-5%Al และล้างด้านรับรถปีละครั้ง ส่วนแกนใยแร่ 100 มม. ปิดผนึกหลังเหล็กชั้นใน ไม่สัมผัสเกลือ"
+   },
+   {
+    "q": "ตัวเลข 10–15 dB(A) มาจากไหน?",
+    "a": "เป็นค่าการลดทอนเสียงแทรกที่วัดที่จุดรับเสียง ไม่ใช่ค่าห้องแล็บของแผง ขึ้นกับความสูง ระยะทาง และปริมาณเสียงที่ยังลอดขอบบนได้ กำแพง 3 ม. ห่างจุดรับ 10 ม. ให้ผลต่างจากกำแพงเดียวกันที่ 40 ม. มาก เราจึงขอภาพตัดขวางก่อนเสนอตัวเลข dB"
+   },
+   {
+    "q": "แนวยาว 1 กม. ใช้กี่ตู้?",
+    "a": "MOQ 100 ตร.ม. เท่ากับแนวยาว 100 ม. สูง 3 ม. ระยะเวลาผลิต 10–20 วันนับจากมัดจำ สีพิเศษหรือความสูงนอกมาตรฐาน 20–30 วัน ตู้ 40HQ บรรทุกได้ราว 520 ตร.ม. แนว 1 กม. ใช้ประมาณสองตู้"
+   }
+  ]
+ },
+ "equipment-noise-barrier-2.5m": {
+  "en": [
+   {
+    "q": "How do you keep the equipment cool and serviceable?",
+    "a": "Panels are 0.5 m modular bays in a 1.5 mm galvanised edge channel, so any bay can be lifted out for a service without dismantling the run. For heat, we leave the louvre or duct penetration your machine needs — an acoustic enclosure that also traps heat will derate a chiller or trip a genset on over-temperature."
+   },
+   {
+    "q": "MOQ is 50 m² — what does that actually cover?",
+    "a": "About 20 m of 2.5 m high wall, which is one pump set or two chiller units on a small pad. It is the lowest MOQ in the range precisely because equipment enclosures are small: most orders are 50–150 m² and ship as a partial load rather than a full container."
+   },
+   {
+    "q": "How do I set the dB target for a pump or a genset?",
+    "a": "Start from the boundary limit and work backwards: measured level at the boundary, minus the distance correction, gives the level the enclosure has to leave. A single 2.5 m wall typically buys 10–15 dB(A); if the machine sits in a corner between two reflecting walls, expect more, and if it is in the open, expect less."
+   },
+   {
+    "q": "Indoor or outdoor?",
+    "a": "The same panel works in both. Outdoors the 100 mm panel at STC 32 with A1 non-combustible core handles rain and UV; indoors the NRC 0.85 face is what stops the room from building up reverberant noise. Indoors you often need less height but more absorptive area on the ceiling as well."
+   },
+   {
+    "q": "What is the lead time and how does it ship?",
+    "a": "10–20 days from deposit. Panels go on pallets of 20 at about 520 m² per 40HQ, so a 50 m² order shares a container or ships LCL. Posts, caps and fixings are packed separately and marked per elevation so the site does not have to sort them."
+   }
+  ],
+  "zh": [
+   {
+    "q": "设备散热和检修怎么留？",
+    "a": "板是 0.5 m 模数单元，卡在 1.5 mm 镀锌边框里，任何一块都能单独抽出检修，不用拆整段墙。散热方面，按机组需要预留百叶或穿管洞口——隔声罩同时把热量闷住，会让冷水机组降容、发电机组过温跳机。"
+   },
+   {
+    "q": "起订 50 m² 大概能做多少？",
+    "a": "约 20 米长、2.5 米高的一段墙，够罩一台水泵机组，或小基础平台上的两台冷水机组。这是全系列最低起订量，因为设备隔声罩本身就小：多数订单 50–150 m²，走拼柜而不是整柜。"
+   },
+   {
+    "q": "泵或发电机组的降噪目标怎么定？",
+    "a": "从厂界限值倒推：厂界实测值减去距离修正，就是隔声罩需要留下的声级。单层 2.5 m 墙通常能拿到 10–15 dB(A)；机组夹在两面反射墙的墙角里，效果更好；完全敞开的环境，效果更差。"
+   },
+   {
+    "q": "户内还是户外用？",
+    "a": "同一种板两边都能用。户外靠 100 mm 板体、STC 32、A1 不燃芯材扛雨水和紫外；户内靠 NRC 0.85 的吸声面抑制混响堆积。户内往往不需要那么高，但天花板也要做吸声面积。"
+   },
+   {
+    "q": "交期和运输怎么安排？",
+    "a": "交期自定金起 10–20 天。板每托 20 块，一个 40HQ 约 520 m²，所以 50 m² 的订单要么拼柜要么走 LCL。立柱、压顶和配件单独打包、按立面编号，现场不用再分拣。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Làm sao để máy móc thoát nhiệt và vẫn bảo trì được?",
+    "a": "Tấm là mô-đun 0,5 m trong khung viền thép mạ kẽm 1,5 mm, nên có thể nhấc riêng một tấm để bảo trì mà không phải tháo cả đoạn tường. Về nhiệt, chúng tôi chừa cửa lá sách hoặc lỗ xuyên ống theo yêu cầu của máy — vỏ cách âm mà giữ nhiệt sẽ làm máy lạnh giảm công suất hoặc tổ máy phát nhảy bảo vệ quá nhiệt."
+   },
+   {
+    "q": "MOQ 50 m² thực tế làm được bao nhiêu?",
+    "a": "Khoảng 20 m tường cao 2,5 m, đủ cho một cụm bơm hoặc hai cụm Chiller trên bệ nhỏ. Đây là MOQ thấp nhất trong dòng vì vỏ thiết bị vốn nhỏ: phần lớn đơn hàng 50–150 m² và đi ghép container thay vì nguyên container."
+   },
+   {
+    "q": "Đặt mục tiêu dB cho bơm hoặc tổ máy phát thế nào?",
+    "a": "Bắt đầu từ giới hạn biên và tính ngược: mức đo tại biên trừ hiệu chỉnh khoảng cách sẽ ra mức mà vỏ phải để lại. Một lớp tường 2,5 m thường đạt 10–15 dB(A); nếu máy nằm trong góc giữa hai tường phản xạ thì tốt hơn, nếu hoàn toàn trống trải thì kém hơn."
+   },
+   {
+    "q": "Dùng trong nhà hay ngoài trời?",
+    "a": "Cùng một loại tấm dùng được cả hai. Ngoài trời dựa vào tấm 100 mm STC 32, lõi A1 không cháy để chịu mưa và UV; trong nhà dựa vào mặt hút âm NRC 0,85 để chặn tiếng vang tích tụ. Trong nhà thường không cần cao bằng nhưng phải bổ sung diện tích hút âm trên trần."
+   },
+   {
+    "q": "Thời gian giao hàng và vận chuyển?",
+    "a": "10–20 ngày kể từ cọc. Tấm đóng pallet 20 tấm, khoảng 520 m² mỗi 40HQ, nên đơn 50 m² phải ghép container hoặc đi LCL. Cột, nắp và phụ kiện đóng riêng, đánh số theo từng mặt đứng để công trường không phải phân loại lại."
+   }
+  ],
+  "th": [
+   {
+    "q": "ระบายความร้อนและซ่อมบำรุงเครื่องจักรอย่างไร?",
+    "a": "แผงเป็นโมดูล 0.5 ม. ในกรอบเหล็กชุบสังกะสีหนา 1.5 มม. จึงยกออกได้ทีละแผงเพื่อซ่อมโดยไม่ต้องรื้อทั้งแนว ด้านความร้อน เราจะเว้นช่องระบายลมหรือช่องท่อตามที่เครื่องต้องการ เปลือกกันเสียงที่กักความร้อนจะทำให้ชิลเลอร์ลดกำลังหรือเครื่องปั่นไฟตัดการทำงานเพราะอุณหภูมิสูง"
+   },
+   {
+    "q": "MOQ 50 ตร.ม. ครอบคลุมแค่ไหน?",
+    "a": "ประมาณ 20 ม. ของกำแพงสูง 2.5 ม. พอสำหรับชุดปั๊มหนึ่งชุดหรือชิลเลอร์สองชุดบนฐานเล็ก ๆ นี่คือ MOQ ต่ำที่สุดในกลุ่ม เพราะเปลือกหุ้มเครื่องจักรมีขนาดเล็ก โดยมากคำสั่งซื้ออยู่ที่ 50–150 ตร.ม. และส่งแบบรวมตู้ไม่เต็มตู้"
+   },
+   {
+    "q": "กำหนดเป้าหมาย dB สำหรับปั๊มหรือเครื่องปั่นไฟอย่างไร?",
+    "a": "เริ่มจากค่าจำกัดที่เขต แล้วคิดย้อนกลับ: ระดับที่วัดได้ที่เขต ลบส่วนปรับแก้ตามระยะทาง จะได้ระดับที่เปลือกต้องเหลือไว้ กำแพง 2.5 ม. ชั้นเดียวมักได้ 10–15 dB(A) ถ้าเครื่องอยู่ในมุมระหว่างผนังสะท้อนสองด้านจะได้มากกว่า ถ้าอยู่กลางแจ้งโล่งจะได้น้อยกว่า"
+   },
+   {
+    "q": "ใช้ในอาคารหรือกลางแจ้ง?",
+    "a": "แผงเดียวกันใช้ได้ทั้งสองแบบ กลางแจ้งอาศัยแผงหนา 100 มม. STC 32 แกน A1 ไม่ติดไฟ รับฝนและ UV ในอาคารอาศัยผิวดูดเสียง NRC 0.85 เพื่อหยุดเสียงก้องสะสม ในอาคารมักไม่ต้องสูงเท่าแต่ต้องเพิ่มพื้นที่ดูดเสียงที่เพดานด้วย"
+   },
+   {
+    "q": "ระยะเวลาผลิตและขนส่งอย่างไร?",
+    "a": "10–20 วันนับจากมัดจำ แผงบรรจุพาเลทละ 20 แผง ประมาณ 520 ตร.ม. ต่อ 40HQ ดังนั้นออร์เดอร์ 50 ตร.ม. ต้องรวมตู้หรือส่งแบบ LCL เสา ฝาปิด และอุปกรณ์แยกบรรจุและติดป้ายตามผนังแต่ละด้าน หน้างานไม่ต้องคัดแยกอีก"
+   }
+  ]
+ },
+ "factory-noise-barrier-4m": {
+  "en": [
+   {
+    "q": "How is the wall height set for a boundary limit?",
+    "a": "From the measured level at the boundary and the height of the receiver, not from a catalogue. 4.0 m is the common answer for a plant with a licence condition measured at the fence; if the nearest house has a first floor, the sight line usually forces 4 m or more. Send the boundary readings and we will check which height closes the gap."
+   },
+   {
+    "q": "Why HEB 120 posts at 2 m spacing?",
+    "a": "The 120 mm panel is heavier than the standard 100 mm, and at 4.0 m tall the wind moment on the post is roughly double that of a 2.5 m wall. HEB 120 at 2.0 m centres keeps the deflection inside the serviceability limit without going to a piled foundation on ordinary ground."
+   },
+   {
+    "q": "Does it really take 1.0 kPa wind load?",
+    "a": "The panel and post combination is designed for 1.0 kPa, which covers most inland sites at 4 m height. Coastal or exposed sites need more, and then the post steps up rather than the panel. The 2.0 mm edge channel and 120 mm thickness are what carry that load into the posts."
+   },
+   {
+    "q": "How does it compare with a masonry wall?",
+    "a": "A 4 m masonry wall is cheap per m² and acoustically poor: dense, but reflective, so it moves the problem rather than absorbing it. This wall gives NRC 0.85 on the traffic face, STC 34, and 12–18 dB(A) insertion loss, at a fraction of the foundation cost — and it can be extended later without demolition."
+   },
+   {
+    "q": "What is the MOQ and how much fits in a container?",
+    "a": "MOQ 100 m², lead time 15–25 days from deposit. At 120 mm and 4.0 m the panels are bulky: one 40HQ holds about 450 m², 15 panels per pallet. A 200 m run at 4 m high is roughly two containers."
+   }
+  ],
+  "zh": [
+   {
+    "q": "墙高按厂界限值怎么定？",
+    "a": "按厂界实测值和接收点高度定，不按样本册定。有 fences 处许可限值的工厂，4.0 m 是常见答案；最近住户有二楼时，声影线通常逼到 4 m 以上。把厂界实测数据给我们，我们核对哪个高度能补上差额。"
+   },
+   {
+    "q": "为什么用 HEB 120 立柱、2 米间距？",
+    "a": "120 mm 板体比标准 100 mm 重，4.0 m 高时立柱承受的风弯矩约为 2.5 m 墙的两倍。HEB 120 配 2.0 m 间距，在普通地基上就能把挠度控制在正常使用限值内，不必上桩基。"
+   },
+   {
+    "q": "真能抗 1.0 kPa 风载吗？",
+    "a": "板与柱的组合按 1.0 kPa 设计，覆盖内陆大部分 4 米高场地。沿海或開闊地段要求更高，这时是立柱升档而不是加厚板。2.0 mm 边框和 120 mm 板厚负责把这份荷载传进立柱。"
+   },
+   {
+    "q": "跟砖墙、混凝土墙比怎么样？",
+    "a": "4 米砖墙每平米便宜，但声学上很差：密实却反射，只是把问题挪走而不是吸掉。这道墙迎声面 NRC 0.85、STC 34、插入损失 12–18 dB(A)，基础造价只有砖墙的零头，而且以后可以直接加高，不用拆。"
+   },
+   {
+    "q": "起订量和装柜量？",
+    "a": "起订 100 m²，交期自定金起 15–25 天。120 mm、4.0 m 的板很占体积：一个 40HQ 约装 450 m²，每托 15 块。4 米高、200 米长大约两个柜。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Chiều cao tường được xác định theo giới hạn biên thế nào?",
+    "a": "Từ mức đo tại biên và độ cao điểm thu, không phải từ catalogue. 4,0 m là câu trả lời phổ biến cho nhà máy có điều kiện cấp phép đo tại hàng rào; nếu nhà gần nhất có tầng hai, đường ngắm thường đẩy lên 4 m trở lên. Gửi số đo tại biên, chúng tôi kiểm tra chiều cao nào bù được khoảng thiếu."
+   },
+   {
+    "q": "Vì sao dùng cột HEB 120 với bước 2 m?",
+    "a": "Tấm 120 mm nặng hơn tấm chuẩn 100 mm, và ở chiều cao 4,0 m mô-men gió lên cột gần gấp đôi tường 2,5 m. HEB 120 với bước 2,0 m giữ độ võng trong giới hạn sử dụng mà không cần móng cọc trên nền thông thường."
+   },
+   {
+    "q": "Có chịu được tải gió 1,0 kPa thật không?",
+    "a": "Tổ hợp tấm và cột được thiết kế cho 1,0 kPa, bao phủ phần lớn địa điểm nội địa ở độ cao 4 m. Ven biển hoặc nơi trống trải cần cao hơn, khi đó nâng cấp cột chứ không phải tấm. Khung viền 2,0 mm và độ dày 120 mm là phần truyền tải đó vào cột."
+   },
+   {
+    "q": "So với tường gạch thì thế nào?",
+    "a": "Tường gạch 4 m rẻ trên mỗi m² nhưng kém về âm học: đặc nhưng phản xạ, nên chỉ dịch chuyển vấn đề chứ không hấp thụ. Tường này cho NRC 0,85 ở mặt hứng tiếng, STC 34, suy giảm chèn 12–18 dB(A), chi phí móng chỉ bằng phần nhỏ — và sau này nâng cao được mà không phải đập đi."
+   },
+   {
+    "q": "MOQ và đóng được bao nhiêu vào container?",
+    "a": "MOQ 100 m², thời gian giao 15–25 ngày kể từ cọc. Với độ dày 120 mm và cao 4,0 m, tấm khá cồng kềnh: một 40HQ chứa khoảng 450 m², 15 tấm mỗi pallet. Đoạn 200 m cao 4 m cần khoảng hai container."
+   }
+  ],
+  "th": [
+   {
+    "q": "กำหนดความสูงกำแพงตามค่าจำกัดที่เขตอย่างไร?",
+    "a": "จากระดับที่วัดได้ที่เขตและความสูงของจุดรับเสียง ไม่ใช่จากแคตตาล็อก 4.0 ม. เป็นคำตอบปกติสำหรับโรงงานที่มีเงื่อนไขใบอนุญาตวัดที่รั้ว ถ้าบ้านใกล้สุดมีชั้นสอง แนวสายตามักบังคับให้ต้อง 4 ม. ขึ้นไป ส่งค่าที่วัดได้ที่เขตมา เราจะตรวจว่าความสูงใดปิดช่องว่างได้"
+   },
+   {
+    "q": "ทำไมใช้เสา HEB 120 ระยะ 2 ม.?",
+    "a": "แผงหนา 120 มม. หนักกว่าแผงมาตรฐาน 100 มม. และที่ความสูง 4.0 ม. โมเมนต์ลมบนเสาเกือบเป็นสองเท่าของกำแพง 2.5 ม. HEB 120 ที่ระยะ 2.0 ม. ควบคุมการโก่งให้อยู่ในขีดจำกัดการใช้งานได้โดยไม่ต้องลงเสาเข็มบนดินทั่วไป"
+   },
+   {
+    "q": "รับแรงลม 1.0 kPa ได้จริงหรือ?",
+    "a": "ชุดแผงและเสาออกแบบสำหรับ 1.0 kPa ครอบคลุมพื้นที่ภายในประเทศส่วนใหญ่ที่ความสูง 4 ม. พื้นที่ชายฝั่งหรือโล่งมากต้องมากกว่านั้น และจะขยับขนาดเสาไม่ใช่ความหนาแผง กรอบหนา 2.0 มม. และความหนา 120 มม. เป็นส่วนที่ถ่ายแรงนั้นลงสู่เสา"
+   },
+   {
+    "q": "เทียบกับกำแพงก่ออิฐเป็นอย่างไร?",
+    "a": "กำแพงก่ออิฐสูง 4 ม. ราคาต่อ ตร.ม. ถูกกว่าแต่ด้อยทางเสียง เพราะทึบแต่สะท้อน จึงย้ายปัญหาแทนที่จะดูดซับ กำแพงนี้ให้ NRC 0.85 ด้านรับเสียง STC 34 ค่าการลดทอนเสียงแทรก 12–18 dB(A) ต้นทุนฐานรากเพียงเศษเสี้ยว และต่อเติมความสูงภายหลังได้โดยไม่ต้องรื้อ"
+   },
+   {
+    "q": "MOQ และบรรทุกได้เท่าไรต่อตู้?",
+    "a": "MOQ 100 ตร.ม. ระยะเวลาผลิต 15–25 วันนับจากมัดจำ ที่ความหนา 120 มม. และสูง 4.0 ม. แผงมีขนาดใหญ่ ตู้ 40HQ บรรทุกได้ราว 450 ตร.ม. 15 แผงต่อพาเลท แนวยาว 200 ม. สูง 4 ม. ใช้ประมาณสองตู้"
+   }
+  ]
+ },
+ "rail-transit-noise-barrier": {
+  "en": [
+   {
+    "q": "How is low-frequency rail noise handled?",
+    "a": "Rail noise peaks at 63–125 Hz, where mass alone does very little. The answer is a 100 kg/m³ mineral wool core (not the standard 80 kg/m³), NRC 0.90, and a rubber isolation pad under the post base so vibration does not re-radiate through the foundation. Panels alone will not fix a structure-borne problem."
+   },
+   {
+    "q": "Why rubber isolation at the post base?",
+    "a": "Because on an elevated section the deck vibrates, and a rigidly fixed post turns the whole wall into a large radiating surface. A rubber pad decouples the wall from the deck in the frequency band that matters. It is a small line item that decides whether the barrier performs as calculated or not."
+   },
+   {
+    "q": "What test data comes with it?",
+    "a": "EN 16272 for the railway application and GB/T 19889 / ISO 717 for the acoustic rating — NRC 0.90, STC 33, insertion loss 12–16 dB(A). If your specification calls for a third-party witness, say so at quotation stage so the sampling is scheduled before production rather than after."
+   },
+   {
+    "q": "When do I need the J/Y curved top?",
+    "a": "On elevated sections where the receiver — a platform, a balcony, a third-floor window — sits above the wall top. A J or Y top adds 1.5–2.5 dB(A) and is far cheaper than another metre of wall. On at-grade track with the receiver at ground level, a straight top is enough."
+   },
+   {
+    "q": "What is the MOQ for a metro package?",
+    "a": "MOQ 100 m², lead time 15–25 days from deposit. One 40HQ holds about 500 m² at 20 panels per pallet. Metro work usually needs a documented submittal before fabrication, so allow a week for drawing approval on top of the lead time."
+   }
+  ],
+  "zh": [
+   {
+    "q": "轨道交通的低频噪声怎么处理？",
+    "a": "轨道噪声峰值在 63–125 Hz，这个频段单靠质量几乎没用。做法是把芯材提到 100 kg/m³（标准是 80）、NRC 0.90，并在柱脚加橡胶隔振垫，避免振动通过基础二次辐射。光换板解决不了结构传声。"
+   },
+   {
+    "q": "柱脚为什么要加橡胶隔振？",
+    "a": "因为高架段桥面本身在振，立柱刚性固定会把整道墙变成一个大辐射面。橡胶垫把墙与桥面在关键频段解耦。这是一个很小的分项，却决定屏障最终是不是按计算值在工作。"
+   },
+   {
+    "q": "带什么检测报告？",
+    "a": "铁路应用按 EN 16272，声学评级按 GB/T 19889 / ISO 717 —— NRC 0.90、STC 33、插入损失 12–16 dB(A)。如果标书要求第三方见证，请在报价阶段说，抽样要排在生产之前而不是之后。"
+   },
+   {
+    "q": "什么情况要 J/Y 弧顶？",
+    "a": "高架段、接收点（站台、阳台、三层窗）高于墙顶时。J 或 Y 形顶能多 1.5–2.5 dB(A)，比再加一米墙便宜得多。地面线、接收点在地面层，直顶就够了。"
+   },
+   {
+    "q": "地铁项目起订量多少？",
+    "a": "起订 100 m²，交期自定金起 15–25 天。一个 40HQ 约装 500 m²，每托 20 块。地铁项目通常要报审图纸才能下料，交期之外再留一周批图时间。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Tiếng ồn tần số thấp của đường sắt xử lý thế nào?",
+    "a": "Ồn đường sắt đỉnh ở 63–125 Hz, dải này khối lượng đơn thuần gần như không có tác dụng. Cách xử lý là lõi bông khoáng 100 kg/m³ (chuẩn là 80), NRC 0,90, và đệm cao su dưới chân cột để rung không bức xạ lại qua móng. Chỉ thay tấm không giải quyết được vấn đề truyền qua kết cấu."
+   },
+   {
+    "q": "Vì sao cần cách rung ở chân cột?",
+    "a": "Vì trên đoạn trên cao, mặt cầu rung, và cột gắn cứng biến cả bức tường thành mặt bức xạ lớn. Đệm cao su tách tường khỏi mặt cầu ở đúng dải tần quan trọng. Đây là hạng mục nhỏ nhưng quyết định tường có làm việc đúng như tính toán hay không."
+   },
+   {
+    "q": "Đi kèm dữ liệu thử nghiệm gì?",
+    "a": "EN 16272 cho ứng dụng đường sắt và GB/T 19889 / ISO 717 cho xếp hạng âm học — NRC 0,90, STC 33, suy giảm chèn 12–16 dB(A). Nếu hồ sơ yêu cầu chứng kiến của bên thứ ba, hãy nói ngay từ bước báo giá để lịch lấy mẫu nằm trước sản xuất chứ không phải sau."
+   },
+   {
+    "q": "Khi nào cần đỉnh cong J/Y?",
+    "a": "Trên đoạn trên cao khi điểm thu — sân ga, ban công, cửa sổ tầng ba — nằm cao hơn mép tường. Đỉnh J hoặc Y thêm 1,5–2,5 dB(A) và rẻ hơn nhiều so với tăng thêm một mét tường. Đường sắt mặt đất, điểm thu ở mặt đất thì đỉnh thẳng là đủ."
+   },
+   {
+    "q": "MOQ cho gói metro là bao nhiêu?",
+    "a": "MOQ 100 m², thời gian giao 15–25 ngày kể từ cọc. Một 40HQ chứa khoảng 500 m², 20 tấm mỗi pallet. Công trình metro thường phải duyệt bản vẽ trước khi sản xuất, nên cộng thêm khoảng một tuần cho khâu phê duyệt."
+   }
+  ],
+  "th": [
+   {
+    "q": "จัดการเสียงความถี่ต่ำของรถไฟอย่างไร?",
+    "a": "เสียงรถไฟพีคที่ 63–125 Hz ช่วงนี้มวลอย่างเดียวแทบไม่ได้ผล วิธีคือใช้แกนใยแร่ 100 กก./ลบ.ม. (มาตรฐานคือ 80) NRC 0.90 และแผ่นยางรองใต้ฐานเสาเพื่อไม่ให้การสั่นสะเทือนแผ่กลับผ่านฐานราก เปลี่ยนเฉพาะแผงไม่สามารถแก้ปัญหาการสั่นผ่านโครงสร้างได้"
+   },
+   {
+    "q": "ทำไมต้องมีแผ่นยางแยกการสั่นที่ฐานเสา?",
+    "a": "เพราะบนช่วงยกระดับ ดาดฟ้าสะเทือน และเสาที่ยึดแข็งจะเปลี่ยนกำแพงทั้งแนวเป็นพื้นผิวแผ่เสียงขนาดใหญ่ แผ่นยางแยกกำแพงออกจากดาดฟ้าในย่านความถี่ที่สำคัญ เป็นรายการเล็ก ๆ ที่ตัดสินว่ากำแพงจะทำงานได้ตามที่คำนวณไว้หรือไม่"
+   },
+   {
+    "q": "มีผลทดสอบอะไรมาด้วย?",
+    "a": "EN 16272 สำหรับงานรถไฟ และ GB/T 19889 / ISO 717 สำหรับการจัดชั้นทางเสียง — NRC 0.90, STC 33 ค่าการลดทอนเสียงแทรก 12–16 dB(A) หากข้อกำหนดต้องการให้มีบุคคลที่สามร่วมเป็นพยาน ควรแจ้งตั้งแต่ขั้นเสนอราคา เพื่อจัดตารางเก็บตัวอย่างก่อนผลิตไม่ใช่หลังผลิต"
+   },
+   {
+    "q": "เมื่อไหร่ต้องใช้ปลายโค้ง J/Y?",
+    "a": "บนช่วงยกระดับที่จุดรับเสียง ได้แก่ ชานชาลา ระเบียง หรือหน้าต่างชั้นสาม อยู่สูงกว่าขอบบนกำแพง ปลาย J หรือ Y เพิ่ม 1.5–2.5 dB(A) และถูกกว่าการเพิ่มความสูงอีกหนึ่งเมตรมาก ทางรถไฟระดับพื้นและจุดรับเสียงอยู่ระดับพื้น ปลายตรงก็เพียงพอ"
+   },
+   {
+    "q": "MOQ สำหรับงานรถไฟฟ้าเท่าไร?",
+    "a": "MOQ 100 ตร.ม. ระยะเวลาผลิต 15–25 วันนับจากมัดจำ ตู้ 40HQ บรรทุกได้ราว 500 ตร.ม. 20 แผงต่อพาเลท งานรถไฟฟ้ามักต้องอนุมัติแบบก่อนผลิต จึงควรเผื่อเวลาอนุมัติราวหนึ่งสัปดาห์เพิ่มจากระยะเวลาผลิต"
+   }
+  ]
+ },
+ "bridge-noise-barrier": {
+  "en": [
+   {
+    "q": "How do I fit a barrier within the deck load limit?",
+    "a": "By weight per m², which is why the transparent bay matters: a 15 mm polycarbonate bay runs about 12–20 kg/m² against 40–60 kg/m² for a steel cassette. On a deck with a tight allowance, most of the run becomes transparent and only the lower opaque band carries the absorptive panel."
+   },
+   {
+    "q": "Is 2.0 kPa wind load realistic on a bridge?",
+    "a": "On an exposed crossing, yes — a bridge deck sees higher wind than the same barrier on land because there is no shelter and the gust profile is cleaner. The frame and the deck fixing are designed for 1.5–2.0 kPa, and the assembly is rated for 2 million vibration cycles, because a bridge moves every time a lorry crosses."
+   },
+   {
+    "q": "How is it fixed without drilling the deck?",
+    "a": "Through embedded plates or cast-in channels that the bridge contractor installs, with the post bolted to those. Where nothing was cast in, we use a clamping base that grips the parapet edge — but that has to be checked against the parapet's own capacity, not assumed."
+   },
+   {
+    "q": "Zn-5%Al or plain galvanised?",
+    "a": "Zn-5%Al at ≥150 g/m² for anything within a few kilometres of the coast or over a water crossing. Plain zinc at 120 g/m² is fine inland. On a bridge you cannot easily repaint the traffic face, so the coating is the one place not to save money."
+   },
+   {
+    "q": "What is the MOQ for transparent bridge bays?",
+    "a": "MOQ 100 m², lead time 20–30 days for transparent and laminated sections — longer than an opaque barrier because the glazing and the rubber isolation detail take extra assembly. One 40HQ holds about 520 m² at 20 panels per pallet."
+   }
+  ],
+  "zh": [
+   {
+    "q": "桥面荷载有限，怎么塞得下屏障？",
+    "a": "按每平米重量算，这正是透明单元的意义：15 mm PC 板约 12–20 kg/m²，钢制吸声板是 40–60 kg/m²。荷载余量紧的桥，大部分段做成透明，只在下部不透明带用吸声板承重。"
+   },
+   {
+    "q": "桥上 2.0 kPa 风载现实吗？",
+    "a": "跨海跨江这类开敞桥位，是的。桥面无遮挡、阵风剖面更干净，同高度风压比陆地大。框架与桥面连接件按 1.5–2.0 kPa 设计，总成按 200 万次振动疲劳评级——因为每过一辆重卡，桥都在动。"
+   },
+   {
+    "q": "不打孔怎么固定在桥面上？",
+    "a": "通过桥梁施工单位预埋的钢板或预埋槽，立柱栓接在上面。没有预埋的位置，用夹持式底座抱在防撞墙顶——但这必须按防撞墙自身的承载能力核算，不能想当然。"
+   },
+   {
+    "q": "Zn-5%Al 还是普通镀锌？",
+    "a": "海岸几公里以内或跨水桥位，一律 Zn-5%Al、≥150 g/m²。内陆用 120 g/m² 普通镀锌可以。桥上迎车面以后基本没法重涂，涂层是唯一不该省钱的地方。"
+   },
+   {
+    "q": "桥用透明单元起订量多少？",
+    "a": "起订 100 m²。透明段和夹胶段的交期 20–30 天——比不透明屏障长，因为玻璃装配和橡胶隔振节点要多一道工序。一个 40HQ 约装 520 m²，每托 20 块。"
+   }
+  ],
+  "vi": [
+   {
+    "q": "Làm sao lắp vừa giới hạn tải trọng mặt cầu?",
+    "a": "Bằng trọng lượng trên mỗi m², và đó là lý do ô trong suốt quan trọng: ô polycarbonate 15 mm chỉ 12–20 kg/m² so với 40–60 kg/m² của hộp thép. Trên mặt cầu có dự trữ tải chặt, phần lớn tuyến chuyển sang trong suốt, chỉ dải dưới không trong dùng tấm hút âm."
+   },
+   {
+    "q": "Tải gió 2,0 kPa trên cầu có thực tế không?",
+    "a": "Với vị trí vượt sông hoặc ven biển thì có. Mặt cầu không có che chắn và profile gió sạch hơn nên áp lực gió cao hơn cùng chiều cao trên đất liền. Khung và liên kết mặt cầu được thiết kế cho 1,5–2,0 kPa, tổng thành đạt 2 triệu chu kỳ rung — vì mỗi lần xe tải qua, cầu đều chuyển động."
+   },
+   {
+    "q": "Cố định mà không khoan mặt cầu thế nào?",
+    "a": "Qua bản chờ hoặc rãnh chờ do nhà thầu cầu đặt sẵn, cột bắt bu lông lên đó. Chỗ không có chờ, chúng tôi dùng đế kẹp bám mép tường lan can — nhưng phải tính theo khả năng chịu lực của chính lan can, không được giả định."
+   },
+   {
+    "q": "Chọn Zn-5%Al hay mạ kẽm thường?",
+    "a": "Zn-5%Al ≥150 g/m² cho mọi vị trí trong vài km từ biển hoặc vượt mặt nước. Trong nội địa, mạ kẽm 120 g/m² là đủ. Trên cầu gần như không thể sơn lại mặt hướng xe, nên lớp phủ là chỗ không nên tiết kiệm."
+   },
+   {
+    "q": "MOQ cho ô trong suốt trên cầu?",
+    "a": "MOQ 100 m², thời gian giao 20–30 ngày cho phần trong suốt và kính dán — lâu hơn barrier đục vì khâu lắp kính và chi tiết cách rung thêm công đoạn. Một 40HQ chứa khoảng 520 m², 20 tấm mỗi pallet."
+   }
+  ],
+  "th": [
+   {
+    "q": "จะติดตั้งให้อยู่ในขีดจำกัดน้ำหนักดาดฟ้าอย่างไร?",
+    "a": "คิดจากน้ำหนักต่อ ตร.ม. นั่นคือเหตุผลที่ช่องโปร่งใสสำคัญ ช่องโพลีคาร์บอเนต 15 มม. หนักราว 12–20 กก./ตร.ม. เทียบกับ 40–60 กก./ตร.ม. ของกล่องเหล็ก บนดาดฟ้าที่มีน้ำหนักเหลือน้อย ส่วนใหญ่ของแนวจะเปลี่ยนเป็นโปร่งใส เหลือแถบล่างทึบที่ใช้แผงดูดเสียง"
+   },
+   {
+    "q": "แรงลม 2.0 kPa บนสะพานสมจริงไหม?",
+    "a": "สำหรับจุดข้ามแม่น้ำหรือใกล้ทะเล สมจริง เพราะดาดฟ้าสะพานไม่มีสิ่งบังและรูปแบบลมสะอาดกว่า ความกดลมจึงสูงกว่ากำแพงความสูงเดียวกันบนบก โครงและจุดยึดออกแบบสำหรับ 1.5–2.0 kPa และชุดประกอบผ่านการทดสอบ 2 ล้านรอบการสั่น เพราะทุกครั้งที่รถบรรทุกวิ่งผ่าน สะพานเคลื่อนตัว"
+   },
+   {
+    "q": "ยึดโดยไม่เจาะดาดฟ้าอย่างไร?",
+    "a": "ผ่านแผ่นฝังหรือร่องฝังที่ผู้รับเหมาสะพานติดตั้งไว้ แล้วยึดเสาด้วยโบลต์ จุดที่ไม่มีงานฝัง เราใช้ฐานแบบคีบยึดขอบกำแพงกันตก แต่ต้องตรวจกำลังรับน้ำหนักของกำแพงกันตกเองด้วย ไม่ใช่สมมติเอา"
+   },
+   {
+    "q": "เลือก Zn-5%Al หรือชุบสังกะสีธรรมดา?",
+    "a": "Zn-5%Al ≥150 กรัม/ตร.ม. สำหรับทุกจุดภายในไม่กี่กิโลเมตรจากทะเลหรือข้ามแหล่งน้ำ ส่วนในแผ่นดิน ชุบสังกะสี 120 กรัม/ตร.ม. เพียงพอ บนสะพานแทบจะทาสีด้านรับรถใหม่ไม่ได้ ชั้นเคลือบจึงเป็นจุดที่ไม่ควรประหยัด"
+   },
+   {
+    "q": "MOQ สำหรับช่องโปร่งใสบนสะพาน?",
+    "a": "MOQ 100 ตร.ม. ระยะเวลาผลิต 20–30 วันสำหรับช่วงโปร่งใสและกระจก laminated นานกว่าแผงทึบเพราะขั้นตอนประกอบกระจกและรายละเอียดกันสั่นเพิ่มเข้ามา ตู้ 40HQ บรรทุกได้ราว 520 ตร.ม. 20 แผงต่อพาเลท"
+   }
+  ]
+ }
+}
