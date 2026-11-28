@@ -64,8 +64,7 @@ interface AppendixCopy {
   colHeight: string;
   colBase: string;
   colVolumePerM: string;
-  colAtLow: string;
-  colAtHigh: string;
+  colPerMetre: string;
   colFace: string;
   metreNote: string;
   h3SquareMetres: string;
@@ -121,8 +120,7 @@ const COPY: Record<string, AppendixCopy> = {
     colHeight: 'Wall height',
     colBase: 'Base width',
     colVolumePerM: 'm³ per m',
-    colAtLow: `$/m at $${REFERENCE_INSTALLED_LOW}/m³`,
-    colAtHigh: `$/m at $${REFERENCE_INSTALLED_HIGH}/m³`,
+    colPerMetre: `$ per m (at ${REFERENCE_INSTALLED_LOW}–${REFERENCE_INSTALLED_HIGH}/m³)`,
     colFace: `$/m² face at $${REFERENCE_INSTALLED_LOW}`,
     metreNote:
       'Base width is taken as 0.55 × height — a 1:6 face batter with a toe key, typical for a 2–6 m retaining wall on normal ground. Your engineer’s section governs: a wall carrying a surcharge, or built on soft ground, will be wider and dearer per metre.',
@@ -205,8 +203,7 @@ const COPY: Record<string, AppendixCopy> = {
     colHeight: '墙高',
     colBase: '底宽',
     colVolumePerM: '每米立方数',
-    colAtLow: `按 ${REFERENCE_INSTALLED_LOW} 美元/m³`,
-    colAtHigh: `按 ${REFERENCE_INSTALLED_HIGH} 美元/m³`,
+    colPerMetre: `每米造价（按 ${REFERENCE_INSTALLED_LOW}–${REFERENCE_INSTALLED_HIGH} 美元/m³）`,
     colFace: `每 m² 墙面（按 ${REFERENCE_INSTALLED_LOW}）`,
     metreNote:
       '底宽按墙高的 0.55 倍取——1:6 墙面坡加趾部键槽，是 2–6m 挡墙的常见断面。实际断面以工程师的为准：墙后有超载、或地基偏软，断面要加宽，每米造价随之上升。',
@@ -276,8 +273,7 @@ const COPY: Record<string, AppendixCopy> = {
     colHeight: 'Chiều cao',
     colBase: 'Rộng đáy',
     colVolumePerM: 'm³ mỗi m',
-    colAtLow: `USD/m tại ${REFERENCE_INSTALLED_LOW}/m³`,
-    colAtHigh: `USD/m tại ${REFERENCE_INSTALLED_HIGH}/m³`,
+    colPerMetre: `USD mỗi m (tại ${REFERENCE_INSTALLED_LOW}–${REFERENCE_INSTALLED_HIGH}/m³)`,
     colFace: `USD/m² mặt tại ${REFERENCE_INSTALLED_LOW}`,
     metreNote:
       'Chiều rộng đáy lấy bằng 0,55 × chiều cao — mái dốc 1:6 kèm chân khóa, mặt cắt thường gặp cho tường chắn 2–6 m trên nền bình thường. Mặt cắt của kỹ sư là chuẩn: tường chịu tải phụ hoặc nền yếu sẽ rộng hơn và đắt hơn mỗi mét.',
@@ -347,8 +343,7 @@ const COPY: Record<string, AppendixCopy> = {
     colHeight: 'ความสูง',
     colBase: 'กว้างฐาน',
     colVolumePerM: 'm³ ต่อ m',
-    colAtLow: `USD/m ที่ ${REFERENCE_INSTALLED_LOW}/m³`,
-    colAtHigh: `USD/m ที่ ${REFERENCE_INSTALLED_HIGH}/m³`,
+    colPerMetre: `USD ต่อ m (ที่ ${REFERENCE_INSTALLED_LOW}–${REFERENCE_INSTALLED_HIGH}/m³)`,
     colFace: `USD/m² ผนัง ที่ ${REFERENCE_INSTALLED_LOW}`,
     metreNote:
       'ความกว้างฐานใช้ 0.55 × ความสูง — ผิวลาด 1:6 พร้อมฐานล็อก ซึ่งเป็นหน้าตัดปกติของกำแพงกันดินสูง 2–6 m บนดินปกติ หน้าตัดของวิศวกรเป็นตัวกำหนด: กำแพงที่รับน้ำหนักเพิ่มหรืออยู่บนดินอ่อนจะกว้างและแพงขึ้นต่อเมตร',
@@ -385,24 +380,28 @@ function Table({
   rows,
   foot,
   align,
+  hideMobile,
 }: {
   head: string[];
   rows: (string | number)[][];
   foot?: (string | number)[][];
   /** 每列对齐方式，缺省为首列左、其余右 */
   align?: ('left' | 'right')[];
+  /** 移动端隐藏的列（390px 下六列表格只能横向滚，次要列直接收起） */
+  hideMobile?: number[];
 }) {
   const alignOf = (i: number) => align?.[i] || (i === 0 ? 'left' : 'right');
+  const cellOf = (i: number) => (hideMobile?.includes(i) ? 'hidden sm:table-cell' : '');
   return (
     <div className="overflow-x-auto -mx-1 px-1">
-      <table className="w-full text-sm min-w-[520px]">
+      <table className="w-full text-sm sm:min-w-[560px]">
         <thead>
           <tr className="border-b border-slate-200">
             {head.map((h, i) => (
               <th
                 key={i}
                 scope="col"
-                className={`py-2 font-medium text-slate-500 ${alignOf(i) === 'left' ? 'text-left' : 'text-right'}`}
+                className={`py-2 font-medium text-slate-500 ${alignOf(i) === 'left' ? 'text-left' : 'text-right'} ${cellOf(i)}`}
               >
                 {h}
               </th>
@@ -415,7 +414,7 @@ function Table({
               {r.map((c, ci) => (
                 <td
                   key={ci}
-                  className={`py-2.5 ${alignOf(ci) === 'left' ? 'text-slate-600' : 'text-right tabular-nums text-slate-900'}`}
+                  className={`py-2.5 ${alignOf(ci) === 'left' ? 'text-slate-600' : 'text-right tabular-nums text-slate-900'} ${cellOf(ci)}`}
                 >
                   {c}
                 </td>
@@ -427,7 +426,7 @@ function Table({
               {r.map((c, ci) => (
                 <td
                   key={ci}
-                  className={`py-2.5 font-semibold text-slate-900 ${alignOf(ci) === 'left' ? 'text-left' : 'text-right tabular-nums'}`}
+                  className={`py-2.5 font-semibold text-slate-900 ${alignOf(ci) === 'left' ? 'text-left' : 'text-right tabular-nums'} ${cellOf(ci)}`}
                 >
                   {c}
                 </td>
@@ -504,7 +503,8 @@ export default function GabionCostAppendix({
         {copy.metreFormula}
       </p>
       <Table
-        head={[copy.colHeight, copy.colBase, copy.colVolumePerM, copy.colAtLow, copy.colAtHigh, copy.colFace]}
+        head={[copy.colHeight, copy.colBase, copy.colVolumePerM, copy.colPerMetre, copy.colFace]}
+        hideMobile={[4]}
         rows={PER_METRE_ROWS.map((r) => {
           const vol = r.height * r.base;
           const atLow = vol * REFERENCE_INSTALLED_LOW;
@@ -513,8 +513,7 @@ export default function GabionCostAppendix({
             `${r.height} m`,
             `${r.base} m`,
             fmt(vol, 2),
-            `$${fmt(atLow, 0)}`,
-            `$${fmt(atHigh, 0)}`,
+            `$${fmt(atLow, 0)}–${fmt(atHigh, 0)}`,
             `$${fmt(atLow / r.height, 0)}`,
           ];
         })}
