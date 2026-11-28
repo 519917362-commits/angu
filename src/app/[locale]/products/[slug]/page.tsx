@@ -68,6 +68,23 @@ function priceUnit(remark?: string): string {
   return map[m[1]] || '';
 }
 
+/**
+ * AggregateOffer 的价格区间。
+ * 常规款按 1.35 倍、归整到 5 美元档估算上限；但同一 SKU 有多个材质/规格版本时，
+ * priceRemark 会直接写两个价（如「steel $35 / aluminum $65」），此时必须以实际报价为准。
+ * 否则富结果会显示 $35–$45，而页面铝制款标价 $65 —— 结构化数据与页面自相矛盾。
+ */
+function priceRange(price: number, remark?: string): {low: number; high: number} {
+  const quoted = (remark || '').match(/\$\s*\d+(?:\.\d+)?/g) || [];
+  const amounts = quoted
+    .map(s => Number(s.replace(/[^\d.]/g, '')))
+    .filter(n => Number.isFinite(n) && n > 0);
+  if (amounts.length >= 2) {
+    return {low: Math.min(price, ...amounts), high: Math.max(price, ...amounts)};
+  }
+  return {low: price, high: Math.max(price + 5, Math.round((price * 1.35) / 5) * 5)};
+}
+
 const specLabels: Record<string, Record<string, string>> = {
   // Basic
   material: {zh: '材质', en: 'Material', vi: 'Vật liệu', th: 'วัสดุ'},
@@ -546,11 +563,8 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
   // 有公开指导价才输出 Offer；无价则整体省略（Product 本身依然有效）
   if (typeof product.priceUsd === 'number' && product.priceUsd > 0) {
     const unit = priceUnit(product.priceRemark) || 'unit';
-    // 区间口径：页面上显示的挂牌价 = 区间下限（起订配置），
-    // 上限取 1.35 倍并归整到 5 美元档，代表同款在「板高 / 镀层 / 框架」上的常规价差。
-    // 这样 structured data 的 lowPrice 与页面可见价完全一致，不会出现「标注价与页面价不符」。
-    const priceLow = product.priceUsd;
-    const priceHigh = Math.max(priceLow + 5, Math.round((priceLow * 1.35) / 5) * 5);
+    // 区间口径：lowPrice 与页面可见挂牌价一致（起订配置），highPrice 见 priceRange 注释。
+    const {low: priceLow, high: priceHigh} = priceRange(product.priceUsd, product.priceRemark);
     productLD.offers = {
       '@type': 'AggregateOffer',
       priceCurrency: 'USD',
