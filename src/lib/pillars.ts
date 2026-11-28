@@ -734,7 +734,7 @@ export const PILLARS: Record<CategoryCopySlug, Record<string, PillarCopy>> = {
     en: {
       metaTitle: 'Noise Barrier Panels — 9 Models, 2.0 to 4.0 m | Angu',
       metaDesc:
-        'Nine noise barrier systems: highway, factory boundary, equipment enclosure, rail transit, bridge, upright, curved, transparent acrylic and fully enclosed tunnel. STC 32–34, NRC 0.85, hot-dip galvanised, MOQ from 50 m².',
+        'Noise barrier panels & sound walls — highway, factory, rail, bridge, transparent, enclosed. MOQ from 50 m², STC 32–34, NRC 0.85, hot-dip galvanised.',
       h1: 'Noise Barrier Panels & Sound Walls',
       intro:
         'The panel decides how much noise you actually stop — not the post. Every system below is a 100 mm galvanised steel cassette with a mineral-wool core, built to the insertion loss your site has to meet. Choose the height and the face: perforated steel where the noise is broadband, transparent acrylic where the view has to stay open, a fully enclosed tunnel where the source has to disappear.',
@@ -766,7 +766,7 @@ export const PILLARS: Record<CategoryCopySlug, Record<string, PillarCopy>> = {
     zh: {
       metaTitle: '声屏障产品 — 9 款型号，2.0 至 4.0 米 | 安固丝网',
       metaDesc:
-        '9 款声屏障系统：公路、厂界、设备隔声罩、轨道交通、桥梁、直立式、弧形、透明亚克力与全封闭隧道。STC 32–34，NRC 0.85，热镀锌，50 m² 起订。',
+        '9 款声屏障：公路、厂界、轨交、桥梁、直立、弧形、透明与全封闭。50 m² 起订，STC 32–34，NRC 0.85，热镀锌。',
       h1: '声屏障板与隔音墙',
       intro:
         '决定降噪效果的是板，不是立柱。下面每一款都是 100 mm 厚的镀锌钢制盒式板，内填岩棉芯，按你现场需要达到的插入损失来做。选高度，再选面层：宽频噪声用穿孔钢板，需要保留视野用透明亚克力，声源必须彻底隔离就上全封闭隧道式。',
@@ -798,7 +798,7 @@ export const PILLARS: Record<CategoryCopySlug, Record<string, PillarCopy>> = {
     vi: {
       metaTitle: 'Tấm chắn âm & tường chắn âm — 9 mẫu | Angu',
       metaDesc:
-        '9 hệ tấm chắn âm: đường cao tốc, hàng rào nhà máy, vỏ bọc thiết bị, đường sắt, cầu, kiểu đứng, kiểu cong, acrylic trong và đường hầm kín. STC 32–34, NRC 0.85, mạ kẽm nhúng nóng, MOQ từ 50 m².',
+        '9 hệ tấm chắn âm: đường cao tốc, nhà máy, đường sắt, cầu, kiểu cong, acrylic trong, hầm kín. MOQ từ 50 m², STC 32–34, NRC 0.85, mạ kẽm nhúng nóng.',
       h1: 'Tấm chắn âm và tường chắn âm',
       intro:
         'Tấm panel quyết định mức giảm ồn thực tế, không phải cột trụ. Mỗi hệ dưới đây là một hộp thép mạ kẽm dày 100 mm với lõi bông khoáng, chế tạo theo độ suy giảm mà công trình của bạn phải đạt. Chọn chiều cao rồi chọn bề mặt: thép đục lỗ cho tiếng ồn dải rộng, acrylic trong cho nơi phải giữ tầm nhìn, kiểu đường hầm kín khi nguồn ồn cần che hoàn toàn.',
@@ -830,7 +830,7 @@ export const PILLARS: Record<CategoryCopySlug, Record<string, PillarCopy>> = {
     th: {
       metaTitle: 'แผงกั้นเสียง & กำแพงกันเสียง — 9 รุ่น | Angu',
       metaDesc:
-        'แผงกั้นเสียง 9 ระบบ: ทางหลวง แนวเขตโรงงาน เปลือกหุ้มเครื่องจักร รถไฟฟ้า สะพาน ชนิดตั้งตรง ชนิดโค้ง อะคริลิกใส และอุโมงค์ปิดล้อม STC 32–34, NRC 0.85 ชุบกัลวาไนซ์ร้อน MOQ ตั้งแต่ 50 ตร.ม.',
+        'แผงกั้นเสียง 9 ระบบ: ทางหลวง โรงงาน รถไฟฟ้า สะพาน โค้ง อะคริลิกใส อุโมงค์ปิด. MOQ ตั้งแต่ 50 ตร.ม., STC 32–34, NRC 0.85, ชุบกัลวาไนซ์ร้อน.',
       h1: 'แผงกั้นเสียงและกำแพงกันเสียง',
       intro:
         'แผงเป็นตัวตัดสินว่าลดเสียงได้จริงแค่ไหน ไม่ใช่เสา ทุกระบบด้านล่างเป็นกล่องเหล็กชุบกัลวาไนซ์หนา 100 มม. ไส้ขนแร่ ผลิตตามค่าการลดเสียงที่หน้างานของคุณต้องทำให้ได้ เลือกความสูงแล้วเลือกผิวหน้า: เหล็กเจาะรูสำหรับเสียงย่านกว้าง อะคริลิกใสสำหรับจุดที่ต้องคงทัศนวิสัย และแบบอุโมงค์ปิดล้อมเมื่อต้องกลบแหล่งกำเนิดเสียงทั้งหมด',

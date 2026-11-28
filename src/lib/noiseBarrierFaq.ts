@@ -17,6 +17,14 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
       a: '10–20 days production + 7–14 days sea freight to Ho Chi Minh, Hai Phong, Bangkok, or Laem Chabang. Total lead time approximately 20–30 days counted from the date the deposit is received.',
     },
     {
+      // 英文页此前只用 noise barrier 一种说法（全文 28 次），sound barrier /
+      // acoustic barrier / noise wall 各 0 次，而 meta description 里却在写
+      // "highway sound walls, industrial acoustic barriers" —— 富结果承诺的词，
+      // 落地页一个都没有。这一条同时解决「买家分不清三个词」和同义词覆盖。
+      q: 'Is a noise barrier the same as a sound barrier or an acoustic barrier?',
+      a: 'Yes — noise barrier, sound barrier, acoustic barrier and noise wall all describe the same wall: a barrier built between a noise source and the people who hear it. The words split by trade, not by product. Highway authorities say sound wall for the long roadside runs, consultants write acoustic barrier in tender documents, and buyers in the US and the Middle East usually ask for a sound barrier. What actually changes the result is the panel build-up — absorptive face towards the source, mass and cavity depth set by the insertion loss you have to meet. Whichever term you use, we quote the same system.',
+    },
+    {
       q: 'Do you provide CAD drawings and structural calculations?',
       a: 'Yes. We provide free CAD drawings, wind load calculations, and structural analysis for your project. Acoustic test reports for our panels are available on request from our sales manager. Just send us your project specifications.',
     },
@@ -37,6 +45,13 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
       a: 'Yes. Panel dimensions customizable: 2.0m / 2.5m / 3.0m / 4.0m. Colors per RAL chart, polyester or PVDF powder coating available.',
     },
     {
+      // 正文规格表里有 Insertion Loss 10–15 dB(A)，但 FAQ 里一条都没有，
+      // 而「how many decibels does a noise barrier reduce」是这一行的核心长尾。
+      // 顺带把「插入损失不是板子的固定参数」讲清楚，避免买家拿 10 dB 当承诺值。
+      q: 'How many decibels does a noise barrier actually cut?',
+      a: 'Our standard 100 mm steel cassette measures 10–15 dB(A) insertion loss; a fully enclosed tunnel that closes over the source reaches 20–30 dB(A). Insertion loss is not a fixed number for the panel — it depends on the frequency of the noise, the height of the wall relative to both source and receiver, and how far the barrier runs past the last receiver. A wall that stops 150 m short of the property line delivers almost nothing at the far end. Send us the source level and the boundary limit you have to meet, and we will size the height and the run.',
+    },
+    {
       q: 'How can I reach your team quickly?',
       a: 'WhatsApp and email are our primary channels. WhatsApp +86 188 0318 9797 (answered during working hours, Mon–Fri 8:30–18:00 and Sat 9:00–13:00 UTC+8) or email annie@angumesh.com, which we reply to within 24 hours. The quote form on this page reaches the same inbox.',
     },
@@ -45,6 +60,12 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     {
       q: '发货到越南/泰国需要多长时间？',
       a: '生产 10–20 天 + 海运 7–14 天到胡志明、海防、曼谷或林查班港。自定金到账起约 20–30 天到货。',
+    },
+    {
+      // 中文市场的叫法更乱：声屏障 / 隔音墙 / 隔声屏障 / 隔音屏 混用。
+      // 与英文条同位置，四语 FAQ 结构保持一致（vi/th 早就有这条）。
+      q: '声屏障、隔音墙、隔声屏障是一回事吗？',
+      a: '是一回事。声屏障、隔音墙、隔声屏障、隔音屏、声屏障板，行业里混着用，指的都是立在噪声源和受声点之间那道墙。叫法按行业分：公路与铁路系统习惯叫声屏障或隔音墙，设计院在招标文件里写隔声屏障，市政项目有时写隔音屏。真正决定效果的不是名字，是板体构造——朝向声源一侧做吸声面，面密度和空腔深度按你要满足的插入损失定。不管您说声屏障还是隔音墙，我们报的是同一套系统。',
     },
     {
       q: '提供 CAD 图纸和结构计算吗？',
@@ -65,6 +86,10 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     {
       q: '可以定制颜色和尺寸吗？',
       a: '可以。面板尺寸可选 2.0m / 2.5m / 3.0m / 4.0m。颜色按 RAL 色卡，聚酯或氟碳粉末喷涂。',
+    },
+    {
+      q: '声屏障实际能降多少分贝？',
+      a: '标准 100mm 钢制板体插入损失 10–15 dB(A)；全封闭隧道因顶部封住声源，可达 20–30 dB(A)。插入损失不是板子的固定参数——它取决于噪声频率、墙体相对声源与受声点的高度，以及屏障在最后一个受声点之外还延伸了多远。离厂界还差 150 米就收尾的墙，尾端几乎不起作用。把声源声级和你要满足的厂界限值发给我们，我们按此定高度和长度。',
     },
     {
       q: '怎样最快联系到你们？',
@@ -103,6 +128,12 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
       a: 'Có. Kích thước tấm chắn âm tùy chỉnh 2.0m / 2.5m / 3.0m / 4.0m. Màu sắc theo bảng RAL, sơn tĩnh điện polyester hoặc PVDF.',
     },
     {
+      // 越南买家问得最多的是「能降多少 dB」，正文规格表里有 insertion loss
+      // 但问答里没有，补一条把 10–15 dB(A) 与前提条件一起讲清。
+      q: 'Tường chắn âm giảm được bao nhiêu decibel?',
+      a: 'Tấm panel thép tiêu chuẩn dày 100 mm có độ suy giảm chèn (insertion loss) 10–15 dB(A); với đường hầm kín che phủ nguồn ồn, mức này đạt 20–30 dB(A). Độ suy giảm không phải hằng số của tấm panel — nó phụ thuộc tần số nguồn ồn, chiều cao tường so với nguồn và điểm thu, và việc tường có kéo dài vượt qua điểm thu cuối cùng hay không. Một bức tường dừng sớm 150 m trước ranh giới gần như mất tác dụng ở đoạn cuối. Hãy gửi mức ồn nguồn và giới hạn cho phép tại ranh giới, chúng tôi sẽ tính chiều cao và chiều dài.',
+    },
+    {
       q: 'Làm sao để liên hệ nhanh nhất với quý công ty?',
       a: 'WhatsApp và email là hai kênh chính của chúng tôi. WhatsApp: +86 188 0318 9797 (trả lời trong giờ làm việc, thứ Hai–thứ Sáu 8:30–18:00, thứ Bảy 9:00–13:00, UTC+8). Email: annie@angumesh.com, phản hồi trong 24 giờ. Biểu mẫu báo giá trên trang này cũng gửi về cùng hộp thư đó.',
     },
@@ -137,6 +168,10 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     {
       q: 'สามารถสั่งสีและขนาดแผงพิเศษได้ไหม?',
       a: 'ได้ ขนาดแผงกั้นเสียงปรับได้ 2.0 / 2.5 / 3.0 / 4.0 ม. สีตาม RAL เคลือบสีฝุ่น polyester หรือ PVDF',
+    },
+    {
+      q: 'กำแพงกันเสียงลดเสียงได้กี่เดซิเบล?',
+      a: 'แผงเหล็กมาตรฐานหนา 100 มม. มีค่าการสูญเสียจากการแทรก (insertion loss) 10–15 dB(A) ส่วนอุโมงค์ปิดล้อมที่คลุมแหล่งกำเนิดเสียงได้จะอยู่ที่ 20–30 dB(A) ค่านี้ไม่ใช่ค่าคงที่ของแผง แต่ขึ้นกับความถี่ของเสียง ความสูงของกำแพงเทียบกับแหล่งกำเนิดและจุดรับ และระยะที่กำแพงยื่นเลยจุดรับสุดท้าย กำแพงที่หยุดก่อนแนวเขต 150 เมตรจะแทบไม่ช่วยอะไรในช่วงท้าย ส่งระดับเสียงต้นทางและค่าจำกัดที่แนวเขตมาให้เรา เราจะคำนวณความสูงและความยาวให้',
     },
     {
       q: 'ติดต่อทีมงานได้เร็วที่สุดทางไหน?',
