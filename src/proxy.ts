@@ -52,8 +52,10 @@ const RETIRED_PRODUCT: Record<string, string> = {
   // isolation-fence-50mm 与澳洲款同为 2.1×2.4 m、AS 4687，属重复 SKU。
   'explosion-proof-guardrail': 'heavy-duty-blast-barrier-2.5m',
   'isolation-fence-50mm': 'temporary-fence-au-2100x2400',
-  // 2026-11-13 演唱会护栏收敛为一款：钢制 1.1×2.0m（300 kg/m）留下，
-  // 铝制 1.0m 款（150 kg/m，室内展览用）下线，属同用途轻量档重复 SKU。
+  // 2026-11-13 把演唱会护栏收敛为一款，铝制 1.2m 款（150 kg/m，室内展览用）下线，
+  // 当时判断是同用途轻量档重复 SKU。2026-11-28 修正：铝制参数并回 concert-crowd-barrier，
+  // 作为同一商品的第二个材质版本（钢 300 kg/m / 铝 150 kg/m，同钩型可混排），
+  // 所以这条 301 现在不是「弃用」，而是把旧独立 URL 汇到合并后的主 SKU。
   'stage-barrier-1.2m-aluminum': 'concert-crowd-barrier',
 };
 

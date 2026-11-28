@@ -123,6 +123,10 @@ const specLabels: Record<string, Record<string, string>> = {
   railType: {zh: '横梁类型', en: 'Rail Type', vi: 'Loại ray', th: 'ประเภทราง'},
   railSize: {zh: '横梁尺寸', en: 'Rail Size', vi: 'Kích thước ray', th: 'ขนาดราง'},
   model: {zh: '型号', en: 'Model', vi: 'Mẫu', th: 'รุ่น'},
+  // Stage / crowd barrier：一个 SKU 挂两个材质版本（2026-11-28 铝制并入钢制主 SKU）
+  materialOptions: {zh: '材质选项', en: 'Material Options', vi: 'Tùy chọn vật liệu', th: 'ตัวเลือกวัสดุ'},
+  steelVersion: {zh: '钢制款', en: 'Steel Version', vi: 'Bản thép', th: 'รุ่นเหล็ก'},
+  aluminumVersion: {zh: '铝制款', en: 'Aluminum Version', vi: 'Bản nhôm', th: 'รุ่นอะลูมิเนียม'},
   transparentOption: {zh: '透明选项', en: 'Transparent Option', vi: 'Tùy chọn trong suốt', th: 'ตัวเลือกโปร่งใส'},
   // Noise barrier
   noiseReduce: {zh: '降噪量', en: 'Noise Reduction', vi: 'Giảm tiếng ồn', th: 'การลดเสียง'},
