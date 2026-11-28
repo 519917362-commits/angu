@@ -11,6 +11,11 @@
 --      比自述的最低价还低，属早期草稿残留。
 -- 本次只改口径，不改结论与结构；价格区间一律加宽到能覆盖标准与重型两档。
 --
+-- 4. 网箱占比与产品页对齐：15–45% → 13–41%
+--    产品页「每立方米成品墙成本」区块由挂牌价动态算占比：
+--    $22.5/m³ ÷ 55–180/m³ = 13–41%。文章写 15–45% 时两页对不上，
+--    而 13–41% 恰好是这两张表能直接算出来的数。
+--
 -- 幂等：REPLACE 找不到旧串时为空操作，可重复执行。
 -- 执行：cd backend && node -e "const{DatabaseSync}=require('node:sqlite');const db=new DatabaseSync('inquiries.db');db.exec(require('fs').readFileSync('migrations/2026-11-28-gabion-cost-article.sql','utf8'));console.log('ok')"
 
@@ -64,6 +69,14 @@ UPDATE blog_posts SET
   content_th = REPLACE(content_th,
     'เฉพาะกล่องที่ส่ง FOB จีนอยู่ที่ราว 250–420 USD',
     'เฉพาะกล่องตามราคาป้ายปัจจุบันอยู่ที่ราว 450–620 USD'),
+  updated_at = CURRENT_TIMESTAMP
+WHERE slug = 'gabion-retaining-wall-cost-2026';
+
+UPDATE blog_posts SET
+  content_en = REPLACE(content_en, 'roughly 15–45% of the finished wall cost', 'roughly 13–41% of the finished wall cost'),
+  content_zh = REPLACE(content_zh, '只占成品墙造价的 15–45%', '只占成品墙造价的 13–41%'),
+  content_vi = REPLACE(content_vi, 'tức khoảng 15–45% chi phí', 'tức khoảng 13–41% chi phí'),
+  content_th = REPLACE(content_th, 'หรือราว 15–45% ของต้นทุน', 'หรือราว 13–41% ของต้นทุน'),
   updated_at = CURRENT_TIMESTAMP
 WHERE slug = 'gabion-retaining-wall-cost-2026';
 
