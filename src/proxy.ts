@@ -57,6 +57,29 @@ const RETIRED_PRODUCT: Record<string, string> = {
   // 作为同一商品的第二个材质版本（钢 300 kg/m / 铝 150 kg/m，同钩型可混排），
   // 所以这条 301 现在不是「弃用」，而是把旧独立 URL 汇到合并后的主 SKU。
   'stage-barrier-1.2m-aluminum': 'concert-crowd-barrier',
+  // 加强型石笼箱（双绞加粗）与普通镀锌款同为 2×1×1 m、同一套绞合结构，
+  // 后台只保留一个 SKU，旧地址汇到在售款。
+  'reinforced-gabion-box-2x1x1m': 'galvanized-gabion-box-2x1x1m',
+};
+
+/**
+ * 下线且站内没有同款可承接的产品，301 到所属一级品类页。
+ *
+ * 为什么不直接让它 404：这些 slug 进过 sitemap、也积累过外链，404 会让它们
+ * 一直挂在 GSC「未找到」里反复被抓，同时白白丢掉已有的权重。落到品类页
+ * 至少相关性成立（同属一类产品），不会像落到首页那样被判软 404。
+ *
+ * 值必须是一级品类 slug（/en/fence、/en/wire-mesh 这类真实存在的页面）。
+ */
+const RETIRED_TO_CATEGORY: Record<string, string> = {
+  // 波形梁公路护栏：站内没有 W 型梁产品，同属护栏类
+  'highway-guardrail-w-beam': 'fence',
+  // 不锈钢绳网两款（2mm/60mm、3mm/100mm，含动物园用途）：站内没有绳网类产品
+  'stainless-steel-rope-net-2mm-60mm': 'wire-mesh',
+  'zoo-stainless-rope-net-3mm-100mm': 'wire-mesh',
+  // 防护网两款（反坦克、反无人机）：均为不锈钢丝网，站内无对应 SKU
+  'anti-tank-wire-mesh-4mm': 'wire-mesh',
+  'anti-drone-wire-mesh-1-5mm': 'wire-mesh',
 };
 
 export function proxy(request: NextRequest) {
@@ -73,6 +96,18 @@ export function proxy(request: NextRequest) {
   ) {
     const url = request.nextUrl.clone();
     url.pathname = `/${seg[0]}/products/${RETIRED_PRODUCT[seg[2]]}`;
+    return NextResponse.redirect(url, 301);
+  }
+
+  // ── 下线且无同款承接：301 到一级品类页 ──
+  if (
+    seg.length === 3 &&
+    (locales as readonly string[]).includes(seg[0]) &&
+    seg[1] === 'products' &&
+    RETIRED_TO_CATEGORY[seg[2]]
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${seg[0]}/${RETIRED_TO_CATEGORY[seg[2]]}`;
     return NextResponse.redirect(url, 301);
   }
 
