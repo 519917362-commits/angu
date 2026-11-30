@@ -5,6 +5,7 @@ import {notFound} from 'next/navigation';
 import {getProduct, getCatalog, getBlogPosts} from '@/lib/api';
 import {generatePageMeta} from '@/lib/seo-utils';
 import {getProductRelatedPosts, RELATED_READING_LABEL} from '@/lib/blog-product-links';
+import {pickRelatedProducts} from '@/lib/related-products';
 import {hasBlogTranslation} from '@/lib/blog-locales';
 import {InquiryButtonLarge} from '@/components/inquiry/InquiryButtonLarge';
 import {ProductQuoteForm} from '@/components/products/ProductQuoteForm';
@@ -499,12 +500,12 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
   const appIntro = applicationIntros[product.categorySlug];
   const appIntroText = appIntro ? appIntro[locale] || appIntro.en : '';
 
-  // Fetch related products from same category（只渲染 ProductCard，轻字段够用）
+  // 相关产品：按采购场景配对（规则见 lib/related-products.ts），
+  // 不再是「同品类按 sort_weight 取前 4」——那样声屏障 9 款互相推的永远是同一批。
+  // 只渲染 ProductCard，轻字段够用。
   const catalog = await getCatalog({ light: true });
   const allProducts = catalog.products;
-  const relatedProducts = allProducts
-    .filter((p) => p.categorySlug === product.categorySlug && p.slug !== product.slug)
-    .slice(0, 4);
+  const relatedProducts = pickRelatedProducts(product, allProducts);
 
   // Find category name for breadcrumb
   // 后端 categories 只返回一级品类，二级在 children 里，必须摊平后再查，
