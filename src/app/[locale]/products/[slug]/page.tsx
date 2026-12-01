@@ -342,6 +342,9 @@ const specLabels: Record<string, Record<string, string>> = {
   '面板强度': {zh: '面板强度', en: 'Panel Strength', vi: 'Độ bền tấm', th: 'ความแข็งแรงแผง'},
 };
 
+// 采购信息字段：不进技术规格表，改由侧栏 Ordering 区块单独呈现
+const ORDER_KEYS = ['leadTime', 'loadingQty', 'packaging'];
+
 // 应用场景导语：说清这类场地对产品的共同技术要求，
 // 否则「应用领域」只是一排地名标签，对选型没有帮助。
 // 只写中英两版，vi/th 回退英文——这几段是技术判断，翻译失准比不翻更糟。
@@ -522,8 +525,10 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     return '';
   })();
   // 交期与右栏 Ordering 同源（specs.leadTime），保证两处不会打架。
-  // 原文是 "20-30 days"，卡片里去掉英文单位按语种重拼，中文页显示「20-30 天」。
-  const leadDigits = (specRecord.leadTime || '').replace(/\s*days?\b/i, '').trim();
+  // 原文单位随语种变（en "20-30 days" / zh "20-30 天" / vi-th 沿用英文），
+  // 卡片按当前语种重拼单位，所以这里只抠数字区间，别直接字符串去单位——
+  // 否则中文页会变成「10-20 天 天」。
+  const leadDigits = (specRecord.leadTime || '').match(/\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?/)?.[0] || '';
   const metricLead = leadDigits ? (locale === 'zh' ? `${leadDigits} 天` : `${leadDigits} days`) : '';
   const metricMoq = product.moq ? `${product.moq} m²` : '';
   const keyMetrics = [
@@ -532,6 +537,15 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     {label: 'MOQ', value: metricMoq},
     {label: locale === 'zh' ? '交期' : locale === 'vi' ? 'Thời gian giao' : locale === 'th' ? 'ระยะเวลาส่งมอบ' : 'Lead time', value: metricLead},
   ].filter((m) => m.value);
+
+  // 只对声屏障启用「顶部指标卡 + 正文一处完整表」：
+  // 声屏障 specs 有 panelHeight / nrc / stc，四张卡都能填满；
+  // 丝网、围栏、石笼用的是 meshAperture / dimensions / panelSize，
+  // 套同一套字段只能填出「MOQ + 交期」两张卡，反而比原右栏表信息更少。
+  // 其余品类保留原来的右栏规格表，等各自的关键字段定下来再切。
+  const useKeyMetrics = product.categorySlug === 'noise-barrier' && keyMetrics.length >= 3;
+  // 非指标卡模式下仍需要规格表，采购信息字段不进表（交给 Ordering 区块）
+  const techSpecs = Object.entries(specRecord).filter(([k]) => !ORDER_KEYS.includes(k));
 
   const appIntro = applicationIntros[product.categorySlug];
   const appIntroText = appIntro ? appIntro[locale] || appIntro.en : '';
@@ -767,8 +781,9 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
         </div>
 
         {/* Key metrics — 四个决定询盘的数：高度、声学、起订量、交期。
-            完整工程参数在正文「Product Description」里的 Specification 表，这里不重复。 */}
-        {keyMetrics.length > 0 && (
+            完整工程参数在正文「Product Description」里的 Specification 表，这里不重复。
+            只对声屏障启用（见 useKeyMetrics 注释），其他品类走右栏规格表。 */}
+        {useKeyMetrics && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
             {keyMetrics.map((m) => (
               <div key={m.label} className="bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm">
@@ -837,15 +852,38 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
                 <h2 className="text-lg font-bold text-slate-900 leading-snug" title={name}>{name}</h2>
               </div>
 
-              <p className="text-slate-600 text-sm leading-relaxed">
+              <p className={`text-slate-600 text-sm leading-relaxed${useKeyMetrics ? '' : ' border-b pb-6'}`}>
                 {shortDesc}
               </p>
 
-              {/* 短描述下方原来是那张 6 项简表，与正文完整参数表重复（两个 H2 只差一个 s、
-                  同一零件两种叫法），已改为页面顶部的 4 个指标卡。
-                  这里只留双材质 SKU 的挂牌价说明（priceRemark 里带两个 $，如 steel $35 /
-                  aluminum $65）——单价产品的计价单位在下方价格块已有，重复一遍是噪音。 */}
-              {product.priceRemark && (product.priceRemark.match(/\$/g) || []).length >= 2 && (
+              {/* 声屏障之外仍走原来的右栏规格表：它们的 specs 没有 nrc/stc，
+                  套指标卡只剩「MOQ + 交期」两项，信息量反而不如这张表。
+                  声屏障那张已换成页面顶部的 4 个指标卡（避免与正文完整参数表撞车）。 */}
+              {!useKeyMetrics && (
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900 mb-3">{locale === 'zh' ? '技术规格' : locale === 'vi' ? 'Thông số kỹ thuật' : locale === 'th' ? 'ข้อมูลจำเพาะ' : 'Specifications'}</h2>
+                  <table className="w-full text-sm table-fixed">
+                    <caption className="sr-only">{locale === 'zh' ? `${name} 技术规格参数表` : locale === 'vi' ? `${name} Bảng thông số kỹ thuật` : locale === 'th' ? `${name} ตารางข้อมูลจำเพาะทางเทคนิค` : `${name} Technical Specifications`}</caption>
+                    <tbody>
+                      {techSpecs.map(([key, value]) => (
+                        <tr key={key} className="border-b border-slate-50 last:border-0">
+                          <th scope="row" className="py-2.5 font-medium text-slate-500 whitespace-nowrap text-left">
+                            {specLabels[key]?.[locale] || specLabels[key]?.en || specLabels[zhKeyToEnKey[key]]?.[locale] || specLabels[zhKeyToEnKey[key]]?.en || key.replace(/([A-Z])/g, ' $1').replace(/^./, (s: string) => s.toUpperCase()).trim()}
+                          </th>
+                          <td className="py-2.5 text-slate-900 text-end font-medium">{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {product.priceRemark && (
+                    <p className="text-xs text-slate-400 mt-2">{product.priceRemark}</p>
+                  )}
+                </div>
+              )}
+
+              {/* 双材质 SKU 的挂牌价说明（priceRemark 里带两个 $，如 steel $35 / aluminum $65）。
+                  声屏障这类单价产品不显示——价格块里已有计价单位，重复一遍是噪音。 */}
+              {useKeyMetrics && product.priceRemark && (product.priceRemark.match(/\$/g) || []).length >= 2 && (
                 <p className="text-xs text-slate-500">{product.priceRemark}</p>
               )}
 
