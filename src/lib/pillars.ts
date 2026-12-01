@@ -86,15 +86,34 @@ export function categoryMap(categories: Category[]): Record<string, Category> {
  * noise-barrier 是特例：分类入口指向它的**产品分类页** /noise-barrier/products
  * （与其他品类同一套模板），落地页 /noise-barrier 是另一张页面，
  * 由分类页与站内其它位置单独链接，两者不互相顶替。
+ *
+ * fence（护栏网）自 2026-12-01 起同构：/fence 是 Google Ads 落地页，
+ * 分类页在 /fence/products。站内分类入口一律指向分类页，落地页只承接广告流量。
  */
 export const CATEGORY_LANDING = {
   'natural-disaster-protection': 'natural-disaster-protection',
   'slope-protection': 'slope-protection',
   gabion: 'gabion',
-  fence: 'fence',
+  fence: 'fence/products',
   'wire-mesh': 'wire-mesh',
   'noise-barrier': 'noise-barrier/products',
 } as const;
+
+/**
+ * 某个品类是否另有「广告落地页」，有则返回它的路径（不含语种前缀）。
+ *
+ * 判断依据是 CATEGORY_LANDING 的值带不带子路径：
+ * noise-barrier → 'noise-barrier/products'，落地页是 /noise-barrier；
+ * fence        → 'fence/products'，          落地页是 /fence；
+ * gabion       → 'gabion'（值等于 slug），没有单独落地页 → null。
+ *
+ * 分类页用它决定要不要渲染「回落地页」的区块，避免每个品类都硬编码一次。
+ */
+export function landingPagePath(slug: string): string | null {
+  const landing = (CATEGORY_LANDING as Record<string, string>)[slug];
+  if (!landing || !landing.includes('/')) return null;
+  return `/${landing.split('/')[0]}`;
+}
 
 /** 品类链接：有落地页走落地页，没有则回落参数页（后端新增品类时不会 404）。 */
 export function categoryHref(locale: string, slug: string): string {

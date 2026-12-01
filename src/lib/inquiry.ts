@@ -17,6 +17,8 @@ export type InquiryLeadSource =
   | 'contact_page'
   | 'exit_popup'
   | 'google_ads_noise_barrier'
+  /** 护栏网广告落地页 /{locale}/fence */
+  | 'google_ads_fence'
   /** 移动端底部联系条的「报价」入口（任意页面，打开弹窗） */
   | 'mobile_contact_bar';
 

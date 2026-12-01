@@ -35,13 +35,26 @@ export const routing = {
 };
 
 /**
- * 当前路径是不是声屏障「定制落地页」本身。
+ * 有独立「广告落地页」的品类。落地页自身挂在 /{locale}/{slug}，
+ * 对应的产品分类页在 /{locale}/{slug}/products。
+ *
+ * 加新品类只要在这里追加一项：页头页脚会自动切成极简模式，
+ * 站内分类入口通过 CATEGORY_LANDING 指向分类页。
+ */
+export const LANDING_PAGE_SLUGS = ['noise-barrier', 'fence'] as const;
+
+/**
+ * 当前路径是不是某个「定制落地页」本身。
  *
  * 不能用 `includes('/noise-barrier')` —— 分类页 /en/noise-barrier/products
  * 也含这段字符串，会被误判成落地页，套上那套极简页头页脚（无导航、无分类菜单）。
- * 落地页只有 /{locale}/noise-barrier 一个地址，严格整串匹配。
+ * 落地页只有 /{locale}/{slug} 一个地址，严格整串匹配。
  */
-export function isNoiseBarrierLanding(pathname: string | null | undefined): boolean {
+export function isLandingPage(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
-  return /^\/(en|zh|vi|th|ms|ar)\/noise-barrier\/?$/.test(pathname);
+  const slugs = LANDING_PAGE_SLUGS.join('|');
+  return new RegExp(`^/(en|zh|vi|th|ms|ar)/(${slugs})/?$`).test(pathname);
 }
+
+/** @deprecated 用 isLandingPage；保留别名避免一次性改爆所有调用点。 */
+export const isNoiseBarrierLanding = isLandingPage;

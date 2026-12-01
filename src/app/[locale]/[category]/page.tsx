@@ -1,14 +1,15 @@
-import { routing } from '@/lib/routing';
+import { routing, LANDING_PAGE_SLUGS } from '@/lib/routing';
 import { PILLAR_SLUGS, type PillarSlug } from '@/lib/pillars';
 import { buildCategoryMetadata, CategoryPageView } from '@/components/category/CategoryPageView';
 
 /**
- * 品类支柱页：/en/gabion、/en/fence、/en/wire-mesh、/en/slope-protection、
+ * 品类支柱页：/en/gabion、/en/wire-mesh、/en/slope-protection、
  * /en/natural-disaster-protection（× 四语）。
  *
- * 声屏障不在这里：它在 /noise-barrier 有定制落地页（静态段优先于本动态段），
- * 产品分类页单独放在 app/[locale]/noise-barrier/products。
- * 模板本体在 components/category/CategoryPageView，两处共用同一套结构与文案表。
+ * 有独立定制落地页的品类不在这里：noise-barrier 在 /noise-barrier，
+ * fence 在 /fence（静态段优先于本动态段），产品分类页各自放在
+ * app/[locale]/{slug}/products。generateStaticParams 必须把它们滤掉，
+ * 否则会去生成一个永远被静态页面遮蔽的路径。
  */
 
 // 页面级 revalidate：与 fetch 级的 REVALIDATE_SECONDS 保持一致。
@@ -19,8 +20,11 @@ export const revalidate = 300;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  const routed = PILLAR_SLUGS.filter(
+    (s) => !(LANDING_PAGE_SLUGS as readonly string[]).includes(s)
+  );
   return routing.locales.flatMap((locale) =>
-    PILLAR_SLUGS.map((category) => ({ locale, category }))
+    routed.map((category) => ({ locale, category }))
   );
 }
 

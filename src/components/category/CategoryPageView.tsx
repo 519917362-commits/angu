@@ -9,7 +9,8 @@ import {
   CATEGORY_PARENT,
   CATEGORY_CHILDREN,
   TOP_LEVEL_PILLAR_SLUGS,
-  NOISE_BARRIER_SLUG,
+  CATEGORY_LANDING,
+  landingPagePath,
   categoryHref,
   type CategoryCopySlug,
 } from '@/lib/pillars';
@@ -40,26 +41,44 @@ const LABEL = {
   // 父级枢纽页专用
   productTypes: { en: 'Product types', zh: '产品类型', vi: 'Loại sản phẩm', th: 'ประเภทสินค้า' },
   viewType: { en: 'View products', zh: '查看该类产品', vi: 'Xem sản phẩm', th: 'ดูสินค้า' },
-  // 声屏障专用：分类页 → 落地页的入口
-  overviewTitle: {
-    en: 'How we build and deliver them',
-    zh: '我们怎么生产和交付',
-    vi: 'Chúng tôi sản xuất và giao hàng thế nào',
-    th: 'เราผลิตและส่งมอบอย่างไร',
-  },
-  overviewDesc: {
-    en: 'Factory photos, delivered project cases, the full acoustic spec sheet and the quote form are on the solutions page.',
-    zh: '工厂实拍、已交付的项目案例、完整声学参数表与报价表单，都在方案页里。',
-    vi: 'Ảnh nhà máy, dự án đã bàn giao, bảng thông số âm học đầy đủ và form báo giá nằm ở trang giải pháp.',
-    th: 'ภาพโรงงาน โครงการที่ส่งมอบแล้ว ตารางสเปกเสียงเต็ม และแบบฟอร์มขอใบเสนอราคา อยู่ในหน้าของโซลูชัน',
-  },
-  overviewCta: {
-    en: 'Open the noise barrier overview',
-    zh: '查看声屏障方案页',
-    vi: 'Xem trang giải pháp chắn âm',
-    th: 'ดูหน้าภาพรวมกำแพงกันเสียง',
-  },
 } as const;
+
+/**
+ * 分类页 → 落地页的回链文案，按品类分开。
+ *
+ * 不能共用一套：声屏障的落地页讲的是声学参数表，围栏讲的是 358 网片与周界项目，
+ * 一句话糊过去就会在 /fence/products 上出现「完整声学参数表」这种错文案。
+ */
+const LANDING_OVERVIEW: Record<string, Record<string, string>> = {
+  'noise-barrier': {
+    title_en: 'How we build and deliver them',
+    title_zh: '我们怎么生产和交付',
+    title_vi: 'Chúng tôi sản xuất và giao hàng thế nào',
+    title_th: 'เราผลิตและส่งมอบอย่างไร',
+    desc_en: 'Factory photos, delivered project cases, the full acoustic spec sheet and the quote form are on the solutions page.',
+    desc_zh: '工厂实拍、已交付的项目案例、完整声学参数表与报价表单，都在方案页里。',
+    desc_vi: 'Ảnh nhà máy, dự án đã bàn giao, bảng thông số âm học đầy đủ và form báo giá nằm ở trang giải pháp.',
+    desc_th: 'ภาพโรงงาน โครงการที่ส่งมอบแล้ว ตารางสเปกเสียงเต็ม และแบบฟอร์มขอใบเสนอราคา อยู่ในหน้าของโซลูชัน',
+    cta_en: 'Open the noise barrier overview',
+    cta_zh: '查看声屏障方案页',
+    cta_vi: 'Xem trang giải pháp chắn âm',
+    cta_th: 'ดูหน้าภาพรวมกำแพงกันเสียง',
+  },
+  fence: {
+    title_en: 'Panel build, coating and delivered perimeter projects',
+    title_zh: '网片工艺、涂层与已交付周界项目',
+    title_vi: 'Kết cấu tấm, lớp phủ và các dự án vành đai đã bàn giao',
+    title_th: 'โครงสร้างแผง การเคลือบผิว และโครงการแนวรั้วที่ส่งมอบแล้ว',
+    desc_en: 'See how the 358 panel is welded and coated, the full specification table, delivered airport and substation perimeters, and a quote form that answers within 24 hours.',
+    desc_zh: '看 358 网片怎么焊接与涂层、完整规格表、已交付的机场与变电站周界项目，以及 24 小时内回复的报价表单。',
+    desc_vi: 'Xem tấm 358 được hàn và phủ ra sao, bảng thông số đầy đủ, các dự án vành đai sân bay và trạm biến áp đã bàn giao, cùng form báo giá phản hồi trong 24 giờ.',
+    desc_th: 'ดูวิธีเชื่อมและเคลือบแผง 358 ตารางสเปกเต็ม โครงการแนวรั้วสนามบินและสถานีไฟฟ้าที่ส่งมอบแล้ว พร้อมแบบฟอร์มขอใบเสนอราคาที่ตอบกลับภายใน 24 ชั่วโมง',
+    cta_en: 'Open the fencing overview',
+    cta_zh: '查看护栏网方案页',
+    cta_vi: 'Xem trang tổng quan hàng rào',
+    cta_th: 'ดูหน้าภาพรวมรั้ว',
+  },
+};
 
 const CATEGORY_NAME: Record<string, Record<string, string>> = {
   'natural-disaster-protection': { en: 'Natural Disaster Protection', zh: '自然灾害防护网', vi: 'Phòng chống thiên tai', th: 'ป้องกันภัยพิบัติ' },
@@ -84,8 +103,10 @@ export function buildCategoryMetadata(slug: CategoryCopySlug, locale: string): M
   const copy = PILLARS[slug]?.[locale] ?? PILLARS[slug]?.en;
   if (!copy) return {};
 
-  // 声屏障分类页挂在 /noise-barrier/products 下，不能直接用 `/${slug}`
-  const path = slug === NOISE_BARRIER_SLUG ? '/noise-barrier/products' : `/${slug}`;
+  // 分类页的实际路径从 CATEGORY_LANDING 取：noise-barrier 与 fence 都挂在
+  // 各自落地页下面（/noise-barrier/products、/fence/products），
+  // 写死 `/${slug}` 会把 canonical 指到落地页本身。
+  const path = `/${(CATEGORY_LANDING as Record<string, string>)[slug] || slug}`;
   const img = PILLAR_OG_IMAGE[slug];
   const ogImage = img ? ogImageEntry(img, copy.metaTitle) : undefined;
 
@@ -134,6 +155,9 @@ export async function CategoryPageView({
   const children = CATEGORY_CHILDREN[slug] || [];
   const isParent = children.length > 0;
   const parentSlug = CATEGORY_PARENT[slug];
+  // 该品类若另有广告落地页（noise-barrier / fence），分类页底部回链它。
+  const landing = landingPagePath(slug);
+  const overview = landing ? LANDING_OVERVIEW[slug] : null;
 
   // 父级枢纽页汇总全部子类的产品；叶级页只展示本类产品。
   // 同一个产品在树上只有一条路径，父级页只是聚合视图，不产生第二个归属。
@@ -324,21 +348,25 @@ export async function CategoryPageView({
         )}
       </section>
 
-      {/* 声屏障专属：分类页只解决「选型」，工厂/案例/报价在落地页。
+      {/* 有独立落地页的品类：分类页只解决「选型」，工厂/案例/报价在落地页。
           落地页此前唯一的入口是分类菜单，菜单改指分类页后会丢掉内链，
           所以这里必须显式回链。 */}
-      {slug === NOISE_BARRIER_SLUG && (
+      {landing && overview && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
           <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
             <div className="flex-1">
-              <h2 className="text-lg font-bold text-slate-900">{t('overviewTitle', locale)}</h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">{t('overviewDesc', locale)}</p>
+              <h2 className="text-lg font-bold text-slate-900">
+                {overview[`title_${locale}`] || overview.title_en}
+              </h2>
+              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                {overview[`desc_${locale}`] || overview.desc_en}
+              </p>
             </div>
             <Link
-              href={`/${locale}/noise-barrier`}
+              href={`/${locale}${landing}`}
               className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors"
             >
-              {t('overviewCta', locale)}
+              {overview[`cta_${locale}`] || overview.cta_en}
               <span aria-hidden="true">→</span>
             </Link>
           </div>

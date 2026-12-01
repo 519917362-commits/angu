@@ -145,9 +145,14 @@ export function MobileContactBar({locale}: {locale: string}) {
 
   // 营销页自己就有表单，直接滚到表单比跳去 /contact 少一步（少一步就少一次流失）
   const isLanding = isNoiseBarrierLanding(pathname);
-  const waText = isLanding
-    ? 'Hello, I would like a quotation for noise barriers.'
-    : 'Hello, I would like a quotation for your wire mesh products.';
+  // 围栏落地页与声屏障落地页共用这个底栏，来源必须分开记：
+  // 混成一个 source 后，Ads 里两个品类的线索成本就再也拆不开了。
+  const isFenceLanding = /^\/(en|zh|vi|th|ms|ar)\/fence\/?$/.test(pathname || '');
+  const waText = isFenceLanding
+    ? 'Hello, I would like a quotation for 358 anti-climb fence panels.'
+    : isLanding
+      ? 'Hello, I would like a quotation for noise barriers.'
+      : 'Hello, I would like a quotation for your wire mesh products.';
 
   // 报价格直接开弹窗，不再跳转。
   // 落地页的表单在 y≈10000（第 12 屏），锚点跳过去等于让用户凭空消失十几屏；
@@ -156,7 +161,11 @@ export function MobileContactBar({locale}: {locale: string}) {
     trackLead({source: 'contact_click', method: 'mobile_bar_quote'});
     setQuoteOpen(true);
   };
-  const quoteSource = isLanding ? 'google_ads_noise_barrier' : 'mobile_contact_bar';
+  const quoteSource = isFenceLanding
+    ? 'google_ads_fence'
+    : isLanding
+      ? 'google_ads_noise_barrier'
+      : 'mobile_contact_bar';
 
   const cell =
     'flex flex-col items-center justify-center gap-0.5 h-11 rounded-lg font-medium text-[11px] leading-none whitespace-nowrap';
@@ -219,7 +228,7 @@ export function MobileContactBar({locale}: {locale: string}) {
         onClose={() => setQuoteOpen(false)}
         locale={locale}
         source={quoteSource}
-        categorySlug={isLanding ? 'noise-barrier' : undefined}
+        categorySlug={isFenceLanding ? 'fence' : isLanding ? 'noise-barrier' : undefined}
       />
     </div>
   );

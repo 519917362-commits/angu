@@ -4,6 +4,7 @@ import {localeHref} from '@/lib/routing';
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface SocialChannel {
   key: string;
@@ -25,6 +26,24 @@ interface Props {
 
 export function HeaderLanding({ locale, logoUrl, email, phone, ctaText, socials }: Props) {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const pathname = usePathname();
+
+  // 落地页副标题按品类区分：这个页头被 /noise-barrier 与 /fence 共用，
+  // 写死「声屏障」会让围栏广告的访客一进站就看到不相干的品类名。
+  const isFence = /^\/(en|zh|vi|th|ms|ar)\/fence\/?$/.test(pathname || '');
+  const subtitle = isFence
+    ? {
+        en: 'Factory-Direct Security Fencing',
+        zh: '工厂直供护栏网',
+        vi: 'Hàng rào an ninh giá xuất xưởng',
+        th: 'รั้วความปลอดภัยราคาโรงงาน',
+        ms: 'Pagar Keselamatan Terus Kilang',
+        ar: 'أسوار أمنية مباشرة من المصنع',
+      }[locale] || 'Factory-Direct Security Fencing'
+    : {
+        en: 'Factory-Direct Noise Barriers',
+        zh: '工厂直供声屏障',
+      }[locale] || 'Factory-Direct Noise Barriers';
 
   const tel = phone.replace(/[^0-9+]/g, '');
 
@@ -51,7 +70,7 @@ export function HeaderLanding({ locale, logoUrl, email, phone, ctaText, socials 
                 Angu Wire Mesh
               </Link>
               <div className="hidden sm:block text-[11px] text-slate-400 leading-tight truncate">
-                {locale === 'ms' ? 'Penghadang Bunyi Terus Kilang' : locale === 'ar' ? 'حواجز صوتية مباشرة من المصنع' : 'Factory-Direct Noise Barriers'}
+                {subtitle}
               </div>
               {/* 移动端联系方式 */}
               <div className="sm:hidden mt-[3px] space-y-[1px]">

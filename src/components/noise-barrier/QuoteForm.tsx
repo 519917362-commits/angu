@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronDown, Mail, MessageCircle } from 'lucide-react';
-import { submitInquiryLead } from '@/lib/inquiry';
+import { submitInquiryLead, type InquiryLeadSource } from '@/lib/inquiry';
 import { WHATSAPP_NUMBER, CONTACT_EMAIL } from '@/lib/contact';
 
 /**
@@ -164,10 +164,29 @@ export function QuoteForm({
   locale,
   whatsapp = WHATSAPP_NUMBER,
   email = CONTACT_EMAIL,
+  source = 'google_ads_noise_barrier',
+  productInterest = 'Noise Barrier',
+  productSlug = '',
+  categorySlug = '',
+  waText = 'Hello, I would like a quotation for noise barriers.',
 }: {
   locale: string;
   whatsapp?: string;
   email?: string;
+  /** 线索来源：进后台线索库 + Ads 转化归因，不同落地页必须分开 */
+  source?: InquiryLeadSource;
+  /** 默认意向产品，用户没填 product_interest 时使用 */
+  productInterest?: string;
+  /**
+   * 主推产品 slug：后端据此查产品名，写进 inquiries.product_slug 与通知邮件。
+   * 不传则保持原行为（后台只看到自由文本意向），落地页建议传，
+   * 否则销售在后台看到的是「无线索产品」的一条询盘。
+   */
+  productSlug?: string;
+  /** 品类 slug，同上，方便后台按品类筛选 */
+  categorySlug?: string;
+  /** WhatsApp 预填文案，按落地页产品改写 */
+  waText?: string;
 }) {
   const c = formContent[locale] || formContent.en;
   const router = useRouter();
@@ -198,8 +217,8 @@ export function QuoteForm({
               const honeypotHit = String(data.get('website') || '').trim() !== '';
               try {
                 const result = await submitInquiryLead(Object.fromEntries(data.entries()), {
-                  source: 'google_ads_noise_barrier',
-                  productInterest: 'Noise Barrier',
+                  source,
+                  productInterest,
                   locale,
                 });
                 setStatus(result.success ? 'success' : 'error');
@@ -262,9 +281,13 @@ export function QuoteForm({
               </div>
             </div>
 
-            <input type="hidden" name="source" value="google_ads_noise_barrier" />
+            <input type="hidden" name="source" value={source} />
             <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="product_interest" value="Noise Barrier" />
+            <input type="hidden" name="product_interest" value={productInterest} />
+            {/* 后端按 productSlug 查产品名写库并进通知邮件；
+                没有这行，落地页询盘在后台是「产品未知」 */}
+            {productSlug ? <input type="hidden" name="productSlug" value={productSlug} /> : null}
+            {categorySlug ? <input type="hidden" name="categorySlug" value={categorySlug} /> : null}
 
             {status === 'success' ? (
               <div className="w-full py-3.5 bg-green-50 border border-green-200 text-green-700 font-semibold rounded-lg text-center text-sm">
@@ -289,7 +312,7 @@ export function QuoteForm({
               <p className="text-xs text-slate-500 mt-3">{c.directLabel}</p>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
                 <a
-                  href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello, I would like a quotation for noise barriers.')}`}
+                  href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(waText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-medium text-[#128C7E] hover:underline"
