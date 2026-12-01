@@ -342,9 +342,6 @@ const specLabels: Record<string, Record<string, string>> = {
   '面板强度': {zh: '面板强度', en: 'Panel Strength', vi: 'Độ bền tấm', th: 'ความแข็งแรงแผง'},
 };
 
-// 采购信息字段：不进技术规格表，改由侧栏 Ordering 区块单独呈现
-const ORDER_KEYS = ['leadTime', 'loadingQty', 'packaging'];
-
 // 应用场景导语：说清这类场地对产品的共同技术要求，
 // 否则「应用领域」只是一排地名标签，对选型没有帮助。
 // 只写中英两版，vi/th 回退英文——这几段是技术判断，翻译失准比不翻更糟。
@@ -495,7 +492,46 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
   // 技术规格回答「能不能用」，采购信息回答「怎么买、多久到、一个柜装多少」。
   // 混在一张表里，采购要滚到第 15 行才看到 MOQ，装柜量更是没有位置放。
   const specRecord = specs as Record<string, string>;
-  const techSpecs = Object.entries(specRecord).filter(([k]) => !ORDER_KEYS.includes(k));
+
+  // ── 顶部 4 个关键指标 ──
+  // 右栏原来挂着一张 6 项简表，与正文 Markdown 的完整参数表（8–15 行）撞车：
+  // 同一页两组参数、两个 H2 只差一个 s（Specification / Specifications）、
+  // 同一个零件两种叫法（Traffic face / Outer Skin），且简版比详版少了一半字段。
+  // 改成「顶部 4 个决策指标 + 正文一处完整表」，速览在前、详情在后，不再重复。
+  // 声学值不能硬编码 STC：透明板只有 STC、全封闭只有 NRC+插入损失、桥梁屏把
+  // NRC/STC 写在复合字段里，所以按 nrc → stc → insertionLoss → 正则兜底 逐级取。
+  // 卡片只有 1/4 屏宽：高度多档要压成区间（2.0m, 2.5m, 3.0m → 2.0–3.0m），
+  // NRC 带括号注释的取首值（0.90 (rail grade) → 0.90），否则一律换行撑高。
+  const compactSizes = (v: string): string => {
+    const nums = v.match(/[\d.]+/g);
+    if (nums && nums.length >= 2 && v.includes(',')) return `${nums[0]}–${nums[nums.length - 1]}m`;
+    return v;
+  };
+  const metricHeight = compactSizes(specRecord.panelHeight || specRecord.enclosureHeight || '');
+  const metricAcoustic = (() => {
+    const nrc = specRecord.nrc?.trim().split(/\s+/)[0];
+    const stc = specRecord.stc?.trim();
+    if (nrc && stc) return `NRC ${nrc} · STC ${stc}`;
+    if (nrc) return `NRC ${nrc}`;
+    if (stc) return `STC ${stc}`;
+    if (specRecord.insertionLoss) return specRecord.insertionLoss;
+    for (const v of Object.values(specRecord)) {
+      const m = /NRC\s*([\d.]+)[^\d]{1,12}STC\s*([\d.]+)/i.exec(String(v || ''));
+      if (m) return `NRC ${m[1]} · STC ${m[2]}`;
+    }
+    return '';
+  })();
+  // 交期与右栏 Ordering 同源（specs.leadTime），保证两处不会打架。
+  // 原文是 "20-30 days"，卡片里去掉英文单位按语种重拼，中文页显示「20-30 天」。
+  const leadDigits = (specRecord.leadTime || '').replace(/\s*days?\b/i, '').trim();
+  const metricLead = leadDigits ? (locale === 'zh' ? `${leadDigits} 天` : `${leadDigits} days`) : '';
+  const metricMoq = product.moq ? `${product.moq} m²` : '';
+  const keyMetrics = [
+    {label: locale === 'zh' ? '高度' : locale === 'vi' ? 'Chiều cao' : locale === 'th' ? 'ความสูง' : 'Height', value: metricHeight},
+    {label: locale === 'zh' ? '声学性能' : locale === 'vi' ? 'Tiêu âm' : locale === 'th' ? 'ประสิทธิภาพเสียง' : 'Acoustic', value: metricAcoustic},
+    {label: 'MOQ', value: metricMoq},
+    {label: locale === 'zh' ? '交期' : locale === 'vi' ? 'Thời gian giao' : locale === 'th' ? 'ระยะเวลาส่งมอบ' : 'Lead time', value: metricLead},
+  ].filter((m) => m.value);
 
   const appIntro = applicationIntros[product.categorySlug];
   const appIntroText = appIntro ? appIntro[locale] || appIntro.en : '';
@@ -723,12 +759,25 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* Product Title (H1) — uses question-style SEO title for GEO */}
-        <div className="mb-6">
+        <div className="mb-4">
           <h1 className="text-2xl md:text-3xl font-bold text-slate-900 leading-tight">{displayTitle}</h1>
           {displayTitle !== name && (
             <p className="text-sm text-slate-400 mt-1">{name}</p>
           )}
         </div>
+
+        {/* Key metrics — 四个决定询盘的数：高度、声学、起订量、交期。
+            完整工程参数在正文「Product Description」里的 Specification 表，这里不重复。 */}
+        {keyMetrics.length > 0 && (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            {keyMetrics.map((m) => (
+              <div key={m.label} className="bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm">
+                <div className="text-[11px] uppercase tracking-wider text-slate-400">{m.label}</div>
+                <div className="text-[15px] font-semibold text-slate-900 mt-1 leading-snug">{m.value}</div>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* Left: Image + Description */}
@@ -788,30 +837,17 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
                 <h2 className="text-lg font-bold text-slate-900 leading-snug" title={name}>{name}</h2>
               </div>
 
-              <p className="text-slate-600 text-sm leading-relaxed border-b pb-6">
+              <p className="text-slate-600 text-sm leading-relaxed">
                 {shortDesc}
               </p>
 
-              {/* Specs Table */}
-              <div>
-                <h2 className="text-base font-semibold text-slate-900 mb-3">{locale === 'zh' ? '技术规格' : locale === 'vi' ? 'Thông số kỹ thuật' : locale === 'th' ? 'ข้อมูลจำเพาะ' : 'Specifications'}</h2>
-                <table className="w-full text-sm table-fixed">
-                  <caption className="sr-only">{locale === 'zh' ? `${name} 技术规格参数表` : locale === 'vi' ? `${name} Bảng thông số kỹ thuật` : locale === 'th' ? `${name} ตารางข้อมูลจำเพาะทางเทคนิค` : `${name} Technical Specifications`}</caption>
-                  <tbody>
-                    {techSpecs.map(([key, value]) => (
-                      <tr key={key} className="border-b border-slate-50 last:border-0">
-                        <th scope="row" className="py-2.5 font-medium text-slate-500 whitespace-nowrap text-left">
-                          {specLabels[key]?.[locale] || specLabels[key]?.en || specLabels[zhKeyToEnKey[key]]?.[locale] || specLabels[zhKeyToEnKey[key]]?.en || key.replace(/([A-Z])/g, ' $1').replace(/^./, (s: string) => s.toUpperCase()).trim()}
-                        </th>
-                        <td className="py-2.5 text-slate-900 text-end font-medium">{value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                {product.priceRemark && (
-                  <p className="text-xs text-slate-400 mt-2">{product.priceRemark}</p>
-                )}
-              </div>
+              {/* 短描述下方原来是那张 6 项简表，与正文完整参数表重复（两个 H2 只差一个 s、
+                  同一零件两种叫法），已改为页面顶部的 4 个指标卡。
+                  这里只留双材质 SKU 的挂牌价说明（priceRemark 里带两个 $，如 steel $35 /
+                  aluminum $65）——单价产品的计价单位在下方价格块已有，重复一遍是噪音。 */}
+              {product.priceRemark && (product.priceRemark.match(/\$/g) || []).length >= 2 && (
+                <p className="text-xs text-slate-500">{product.priceRemark}</p>
+              )}
 
               {/* 采购信息：MOQ / 交期 / 装柜量 / 包装
                   这四项是采购询价前必问的。原来只有 MOQ 一行 + 四条小字注释，

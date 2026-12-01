@@ -34,11 +34,12 @@ export const RELATED_PRODUCT_OVERRIDES: Record<string, string[]> = {
     'transparent-acrylic-glass-noise-barrier',
     'bridge-noise-barrier',
   ],
-  // 直立板是通用结构，向公路和厂房两个方向带
+  // 直立板是通用结构，公路、厂房、轨道三个场景都用，按「远处公路 → 弯道 → 轨道 → 厂区」分叉。
+  // 轨道屏原来只被全封闭一款链到（入链 1 个），这里补上——直立板本身就是轨道的标准配置。
   'metal-upright-noise-barrier': [
     'highway-noise-barrier-3m',
     'metal-bent-curved-noise-barrier',
-    'transparent-acrylic-glass-noise-barrier',
+    'rail-transit-noise-barrier',
     'factory-noise-barrier-4m',
   ],
   // 弯弧多用于公路弯道与匝道，与直立同结构、与透明板同景观要求
@@ -48,12 +49,12 @@ export const RELATED_PRODUCT_OVERRIDES: Record<string, string[]> = {
     'transparent-acrylic-glass-noise-barrier',
     'bridge-noise-barrier',
   ],
-  // 透明板几乎只出现在景观段与桥梁，所以优先推这两类
+  // 透明板几乎只出现在景观段、桥梁与轨道站台（后两者都对采光有硬要求），优先推这三类
   'transparent-acrylic-glass-noise-barrier': [
     'highway-noise-barrier-3m',
     'metal-bent-curved-noise-barrier',
     'bridge-noise-barrier',
-    'metal-upright-noise-barrier',
+    'rail-transit-noise-barrier',
   ],
   // 桥梁段受风载与自重限制，客户通常同时比较透明板与弯弧
   'bridge-noise-barrier': [
