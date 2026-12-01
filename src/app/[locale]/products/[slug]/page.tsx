@@ -387,6 +387,28 @@ const zhKeyToEnKey: Record<string, string> = {
   '锌层重量': 'zincCoating',
   '面板尺寸': 'panelSize',
   '面板强度': 'panelStrength',
+  // 声屏障：specifications_zh 有两套键名——highway 那款沿用英文键，
+  // 其余 8 款是中文键。不补这张表，中文页只认 panelHeight/nrc/stc，
+  // 取不到值就退化成一两张卡（fully-enclosed 曾只剩 MOQ + 交期）。
+  '面板高度': 'panelHeight',
+  '面板宽度': 'panelWidth',
+  '面板厚度': 'panelThickness',
+  '罩体高度': 'enclosureHeight',
+  '罩体跨度': 'enclosureSpan',
+  '外皮': 'outerSkin',
+  '内皮': 'innerSkin',
+  '芯材': 'core',
+  'NRC': 'nrc',
+  'STC': 'stc',
+  '插入损失': 'insertionLoss',
+  '防火等级': 'fireRating',
+  '镀锌层': 'zincCoating',
+  '立柱': 'postType',
+  '侧墙': 'sideWall',
+  '屋顶': 'roof',
+  '透光率': 'lightTransmission',
+  '弯曲半径': 'curveRadius',
+  '标准': 'standard',
 };
 
 interface ProductDetailPageProps {
@@ -510,14 +532,23 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     if (nums && nums.length >= 2 && v.includes(',')) return `${nums[0]}–${nums[nums.length - 1]}m`;
     return v;
   };
-  const metricHeight = compactSizes(specRecord.panelHeight || specRecord.enclosureHeight || '');
+  // 取值要兼容两套键名：zh 页可能是 panelHeight，也可能是「面板高度」。
+  // 直接读 specRecord[enKey] 会让 8 款中文页取不到声学值，卡片退化成两张。
+  const specGet = (enKey: string): string => {
+    if (specRecord[enKey]) return specRecord[enKey];
+    const zhKey = Object.keys(zhKeyToEnKey).find((z) => zhKeyToEnKey[z] === enKey);
+    return (zhKey && specRecord[zhKey]) || '';
+  };
+  const metricHeight = compactSizes(specGet('panelHeight') || specGet('enclosureHeight'));
   const metricAcoustic = (() => {
-    const nrc = specRecord.nrc?.trim().split(/\s+/)[0];
-    const stc = specRecord.stc?.trim();
+    // NRC 值带注释（"0.90 (rail grade)" / "0.90（铁路级）"），只留前面的数字
+    const nrc = specGet('nrc').trim().match(/^[\d.]+/)?.[0] || '';
+    const stc = specGet('stc').trim();
     if (nrc && stc) return `NRC ${nrc} · STC ${stc}`;
     if (nrc) return `NRC ${nrc}`;
     if (stc) return `STC ${stc}`;
-    if (specRecord.insertionLoss) return specRecord.insertionLoss;
+    const il = specGet('insertionLoss');
+    if (il) return il;
     for (const v of Object.values(specRecord)) {
       const m = /NRC\s*([\d.]+)[^\d]{1,12}STC\s*([\d.]+)/i.exec(String(v || ''));
       if (m) return `NRC ${m[1]} · STC ${m[2]}`;
@@ -528,7 +559,7 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
   // 原文单位随语种变（en "20-30 days" / zh "20-30 天" / vi-th 沿用英文），
   // 卡片按当前语种重拼单位，所以这里只抠数字区间，别直接字符串去单位——
   // 否则中文页会变成「10-20 天 天」。
-  const leadDigits = (specRecord.leadTime || '').match(/\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?/)?.[0] || '';
+  const leadDigits = specGet('leadTime').match(/\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?/)?.[0] || '';
   const metricLead = leadDigits ? (locale === 'zh' ? `${leadDigits} 天` : `${leadDigits} days`) : '';
   const metricMoq = product.moq ? `${product.moq} m²` : '';
   const keyMetrics = [
