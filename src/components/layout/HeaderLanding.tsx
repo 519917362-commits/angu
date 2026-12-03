@@ -1,9 +1,7 @@
 'use client';
 import { IconEmail, IconPhone } from '../icons';
-import {localeHref} from '@/lib/routing';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 interface SocialChannel {
@@ -51,9 +49,11 @@ export function HeaderLanding({ locale, logoUrl, email, phone, ctaText, socials 
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between py-2 sm:py-2.5 gap-3 sm:gap-4">
-          {/* Logo + 品牌信息（移动端补公司名与联系方式，原手机端这块是空的） */}
+          {/* Logo + 品牌信息（移动端补公司名与联系方式，原手机端这块是空的）
+              落地页里 logo 与品牌名都**不做链接**：这是花钱买来的会话，
+              点回首页等于把这次点击成本扔掉。声屏障页同此处理。 */}
           <div className="flex items-center gap-2 min-w-0 md:shrink-0">
-            <Link href={localeHref(locale, '')} className="flex-shrink-0" aria-label="Angu Wire Mesh">
+            <span className="flex-shrink-0">
               {logoUrl ? (
                 <img src={logoUrl} alt="Angu Wire Mesh" width={80} height={80} className="h-9 w-auto" />
               ) : (
@@ -61,14 +61,11 @@ export function HeaderLanding({ locale, logoUrl, email, phone, ctaText, socials 
                   <span className="text-white font-bold text-lg">A</span>
                 </div>
               )}
-            </Link>
+            </span>
             <div className="min-w-0">
-              <Link
-                href={localeHref(locale, '')}
-                className="block font-bold text-[13px] leading-[1.15] sm:text-base sm:leading-tight text-slate-900 truncate"
-              >
+              <span className="block font-bold text-[13px] leading-[1.15] sm:text-base sm:leading-tight text-slate-900 truncate">
                 Angu Wire Mesh
-              </Link>
+              </span>
               <div className="hidden sm:block text-[11px] text-slate-400 leading-tight truncate">
                 {subtitle}
               </div>

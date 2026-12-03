@@ -158,7 +158,16 @@ const COUNTRIES = [
 
 const fieldCls =
   // text-base sm:text-sm：移动端 16px，阻断 iOS Safari 聚焦时的整页放大
-  'w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors text-base sm:text-sm';
+  // placeholder:text-slate-500：placeholder 是这些字段唯一的可见标签，
+  //   slate-400 在 slate-50 底上只有 2.56:1，达不到 4.5:1；slate-500 是 4.52:1 刚好合规
+  // focus-visible:ring-2：原来只把边框换成蓝色，键盘 Tab 过来几乎看不出焦点（WCAG 2.4.7）
+  'w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus-visible:ring-2 focus-visible:ring-blue-500/40 transition-colors text-base sm:text-sm';
+
+/**
+ * 把 "Name *" / "姓名 *" / "ชื่อ-นามสกุล *" 还原成纯标签文本。
+ * 星号和省略号是视觉提示，读屏念出来是噪音。
+ */
+const plainLabel = (s: string) => s.replace(/\s*\*+\s*$/, '').replace(/\.{3}$/, '').trim();
 
 export function QuoteForm({
   locale,
@@ -236,25 +245,40 @@ export function QuoteForm({
             <input type="text" name="website" autoComplete="off" tabIndex={-1}
               style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />
 
-            <input type="text" name="name" required autoComplete="name"
-              placeholder={c.nameLabel} className={fieldCls} />
+            {/* 每个字段都配一个 sr-only <label>：原来只有 placeholder，
+                读屏软件念不出字段名（WCAG 3.3.2 / 4.1.2），输入后标签也消失。
+                用 div 包一层是为了不让 label 多占 space-y-4 的一个间距位。 */}
+            <div>
+              <label htmlFor="qf-name" className="sr-only">{plainLabel(c.nameLabel)}</label>
+              <input id="qf-name" type="text" name="name" required autoComplete="name"
+                placeholder={c.nameLabel} className={fieldCls} />
+            </div>
 
-            <input type="email" name="email" required autoComplete="email"
-              placeholder={c.emailLabel} className={fieldCls} />
+            <div>
+              <label htmlFor="qf-email" className="sr-only">{plainLabel(c.emailLabel)}</label>
+              <input id="qf-email" type="email" name="email" required autoComplete="email"
+                placeholder={c.emailLabel} className={fieldCls} />
+            </div>
 
             {/* 国家是外贸报价的前置信息（运费/关税/标准都按国别定），
                 用 datalist 给常用市场做提示，同时允许手填任何国家 */}
-            <input type="text" name="country" required autoComplete="country-name"
-              list="angu-country-options"
-              placeholder={c.countryLabel} className={fieldCls} />
+            <div>
+              <label htmlFor="qf-country" className="sr-only">{plainLabel(c.countryLabel)}</label>
+              <input id="qf-country" type="text" name="country" required autoComplete="country-name"
+                list="angu-country-options"
+                placeholder={c.countryLabel} className={fieldCls} />
+            </div>
             <datalist id="angu-country-options">
               {COUNTRIES.map((n) => (
                 <option key={n} value={n} />
               ))}
             </datalist>
 
-            <textarea name="message" rows={3}
-              placeholder={c.msgLabel} className={`${fieldCls} resize-none`} />
+            <div>
+              <label htmlFor="qf-message" className="sr-only">{plainLabel(c.msgLabel)}</label>
+              <textarea id="qf-message" name="message" rows={3}
+                placeholder={c.msgLabel} className={`${fieldCls} resize-none`} />
+            </div>
 
             {/* 可选区：默认收起，只留一行提示 */}
             <div>
@@ -271,13 +295,22 @@ export function QuoteForm({
 
               <div id="angu-optional-fields" className={`mt-3 space-y-3 ${showMore ? '' : 'hidden'}`}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="text" name="phone" autoComplete="tel"
-                    placeholder={c.phoneLabel} className={fieldCls} />
-                  <input type="text" name="company" autoComplete="organization"
-                    placeholder={c.companyLabel} className={fieldCls} />
+                  <div>
+                    <label htmlFor="qf-phone" className="sr-only">{plainLabel(c.phoneLabel)}</label>
+                    <input id="qf-phone" type="text" name="phone" autoComplete="tel"
+                      placeholder={c.phoneLabel} className={fieldCls} />
+                  </div>
+                  <div>
+                    <label htmlFor="qf-company" className="sr-only">{plainLabel(c.companyLabel)}</label>
+                    <input id="qf-company" type="text" name="company" autoComplete="organization"
+                      placeholder={c.companyLabel} className={fieldCls} />
+                  </div>
                 </div>
-                <input type="text" name="quantity"
-                  placeholder={c.qtyLabel} className={fieldCls} />
+                <div>
+                  <label htmlFor="qf-quantity" className="sr-only">{plainLabel(c.qtyLabel)}</label>
+                  <input id="qf-quantity" type="text" name="quantity"
+                    placeholder={c.qtyLabel} className={fieldCls} />
+                </div>
               </div>
             </div>
 

@@ -200,11 +200,50 @@ export default async function FenceLandingPage({
     })),
   };
 
+  // 主推 SKU 的 Product：ItemList 里的 Thing 只能说明「有这些产品」，
+  // 带价格的 Product + AggregateOffer 才是富结果会抓的东西（产品详情页一直有，落地页之前漏了）。
+  // 价格与起订量都从目录取，不写死，避免改库后结构化数据与页面报价脱节。
+  const heroProduct = renderable.find((p: any) => p.slug === HERO_SLUG);
+  const heroPrice = Number(heroProduct?.priceUsd) || 26;
+  const heroMoq = Number(heroProduct?.moq) || 100;
+  const productLd = heroProduct
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: heroProduct.names?.[locale] || heroProduct.names?.en || '358 Anti-Climb Fence Panel',
+        description:
+          heroProduct.shortDescriptions?.[locale] || heroProduct.shortDescriptions?.en || '',
+        image: heroProduct.images?.[0] ? `${BASE_URL}${heroProduct.images[0]}` : undefined,
+        sku: heroProduct.sku || HERO_SLUG,
+        brand: { '@type': 'Brand', name: 'Angu Wire Mesh' },
+        manufacturer: { '@id': `${BASE_URL}/#organization` },
+        offers: {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'USD',
+          lowPrice: heroPrice,
+          highPrice: heroPrice,
+          offerCount: 1,
+          availability: 'https://schema.org/InStock',
+          // MTK = 平方米（UN/CEFACT 计量单位码），与页面 $/m² 口径一致
+          eligibleQuantity: { '@type': 'QuantitativeValue', minValue: heroMoq, unitCode: 'MTK' },
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: heroPrice,
+            priceCurrency: 'USD',
+            unitCode: 'MTK',
+          },
+        },
+      }
+    : null;
+
   return (
     <main className="min-h-screen bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+      {productLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }} />
+      )}
 
       {/* 1. 首屏：主词 + 价格锚点 + 双 CTA */}
       <FenceHero copy={copy} />

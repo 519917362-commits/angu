@@ -102,7 +102,9 @@ export function FenceHero({ copy }: { copy: FenceCopy }) {
                   <div className="text-[12px] sm:text-base font-extrabold text-slate-900 whitespace-nowrap leading-tight">
                     {s.value}
                   </div>
-                  <div className="text-[9px] sm:text-[10px] text-slate-500 mt-0.5 leading-tight">
+                  {/* 11px 是这三格的下限：它们承担「网孔/丝径/锌层」三个数字的口径说明，
+                      9px 在手机上基本读不出来，等于把论证白写了。（slate-500 在卡片白底 4.76:1，达标） */}
+                  <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-tight">
                     {s.label}
                   </div>
                 </div>

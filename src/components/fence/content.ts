@@ -198,7 +198,7 @@ export const fenceCopy: Record<string, FenceCopy> = {
     faq: [
       {
         q: 'What is the minimum order quantity?',
-        a: '100 m² per specification, about eight 2.4 m × 2.5 m panels. A 50 m² trial batch can be arranged with a small-batch surcharge.',
+        a: '100 m² per specification — about seventeen 2.4 × 2.5 m panels, 6 m² each. A 50 m² trial batch can be arranged with a small-batch surcharge.',
       },
       {
         q: 'Can the panels be cut on site?',
@@ -344,7 +344,7 @@ export const fenceCopy: Record<string, FenceCopy> = {
     faq: [
       {
         q: '起订量是多少？',
-        a: '每个规格 100 m² 起，约合 8 片 2.4 m × 2.5 m 网片。50 m² 试单可以安排，收少量开机费。',
+        a: '每个规格 100 m² 起，约合 17 片 2.4 m × 2.5 m 网片（单片 6 m²）。50 m² 试单可以安排，收少量开机费。',
       },
       {
         q: '网片能在现场切割吗？',
@@ -489,7 +489,7 @@ export const fenceCopy: Record<string, FenceCopy> = {
     faq: [
       {
         q: 'Số lượng đặt tối thiểu là bao nhiêu?',
-        a: '100 m² mỗi quy cách, tương đương tám tấm 2,4 m × 2,5 m. Có thể xếp đơn thử 50 m² với phụ phí lô nhỏ.',
+        a: '100 m² mỗi quy cách, tương đương mười bảy tấm 2,4 m × 2,5 m (6 m² mỗi tấm). Có thể xếp đơn thử 50 m² với phụ phí lô nhỏ.',
       },
       {
         q: 'Tấm lưới có cắt được tại công trường không?',
@@ -638,7 +638,7 @@ export const fenceCopy: Record<string, FenceCopy> = {
     faq: [
       {
         q: 'ปริมาณสั่งซื้อขั้นต่ำเท่าไร',
-        a: '100 m² ต่อสเปก ประมาณแปดแผงขนาด 2.4 ม. × 2.5 ม. สั่งทดลอง 50 m² ได้โดยมีค่าใช้จ่ายล็อตเล็ก',
+        a: '100 m² ต่อสเปก ประมาณสิบเจ็ดแผงขนาด 2.4 ม. × 2.5 ม. (แผงละ 6 ตร.ม.) สั่งทดลอง 50 m² ได้โดยมีค่าใช้จ่ายล็อตเล็ก',
       },
       {
         q: 'ตัดแผงหน้างานได้ไหม',
