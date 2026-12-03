@@ -8,6 +8,7 @@ import {renderMarkdown, type ProductLinkContext} from '@/lib/markdown';
 import {availableBlogLocales, hasBlogTranslation} from '@/lib/blog-locales';
 import {getBlogProductLinks, MAX_INLINE_PRODUCT_LINKS, RELATED_PRODUCTS_LABEL} from '@/lib/blog-product-links';
 import GabionCostAppendix from '@/components/blog/GabionCostAppendix';
+import { NoiseBarrierArticleCta } from '@/components/blog/NoiseBarrierArticleCta';
 import {localeHref} from '@/lib/routing';
 import type {Product} from '@/types/product';
 // 法人名统一从 company.ts 取，禁止在模板里再写一遍（详见 company.ts 文件头规则 1）。
@@ -373,6 +374,12 @@ const keywords = locale === 'zh' ? post.seo_keywords_zh : locale === 'vi' ? (pos
               </div>
             )}
           </div>
+
+          {/* 声屏障文章：起订量/价格/交期 + 主推型号 + 报价入口（SEO v2 C-03/C-05/C-06）。
+              放在正文之后、产品卡之前：读完最想知道的就是「多少钱、多久到、怎么报价」。 */}
+          {post.category_slug === 'noise-barrier' && (
+            <NoiseBarrierArticleCta locale={locale} postSlug={slug} products={catalogProducts} />
+          )}
 
           {/* Related products —— 文章下的产品导流，同时建立 博客 → 产品 的内链 */}
           {relatedProducts.length > 0 && (

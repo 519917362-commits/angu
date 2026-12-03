@@ -167,7 +167,13 @@ export async function CategoryPageView({
 
   const nameOf = (s: string) => categoryName(s, locale);
   const name = nameOf(slug);
+  // categoryHref 返回的是站内相对路径（/en/noise-barrier/products），
+  // 用于 <Link> 没问题；但直接塞进 JSON-LD 会被 Google 判成「无效的 id」——
+  // GSC 面包屑报告里 9 条改进项全部来自这里（crumb 与 ItemList 的 url 字段）。
+  // 结构化数据里的地址必须是完整绝对 URL，所以另取一份绝对版，不要复用 selfHref。
   const selfHref = categoryHref(locale, slug);
+  const selfHrefAbs = `${BASE_URL}${selfHref}`;
+  const abs = (p: string) => `${BASE_URL}${p}`;
 
   // 关联区块：子页面先给同级兄弟，再给其余一级品类；一级页面只给其余一级品类。
   // 父品类不出现在自己的子页面「其他产品线」里，避免层级表达前后矛盾。
@@ -180,8 +186,8 @@ export async function CategoryPageView({
   const crumbs = [
     { name: t('home', locale), item: `${BASE_URL}/${locale}` },
     { name: t('products', locale), item: `${BASE_URL}/${locale}/products` },
-    ...(parentSlug ? [{ name: nameOf(parentSlug), item: categoryHref(locale, parentSlug) }] : []),
-    { name, item: selfHref },
+    ...(parentSlug ? [{ name: nameOf(parentSlug), item: abs(categoryHref(locale, parentSlug)) }] : []),
+    { name, item: selfHrefAbs },
   ];
 
   const breadcrumbLd = {
@@ -217,7 +223,7 @@ export async function CategoryPageView({
           '@type': 'ListItem',
           position: i + 1,
           name: nameOf(s),
-          url: categoryHref(locale, s),
+          url: abs(categoryHref(locale, s)),
         })),
       }
     : {

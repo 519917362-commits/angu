@@ -13,6 +13,7 @@ import { CompanyStrength } from '@/components/noise-barrier/CompanyStrength';
 import { ProjectGallery } from '@/components/noise-barrier/ProjectGallery';
 import { QuoteForm } from '@/components/noise-barrier/QuoteForm';
 import { RelatedReading } from '@/components/noise-barrier/RelatedReading';
+import { SelectionGuide } from '@/components/noise-barrier/SelectionGuide';
 import { NoiseBarrierClient } from '@/components/noise-barrier/NoiseBarrierClient';
 import { whatsappNumber, zaloHref, lineId, facebookUrl } from '@/lib/channels';
 import { getNoiseBarrierFaqs } from '@/lib/noiseBarrierFaq';
@@ -30,7 +31,7 @@ export function generateStaticParams() {
 
 const seoContent: Record<string, { title: string; description: string; keywords: string }> = {
   vi: {
-    title: 'Tường Chắn Âm & Tấm Chắn Âm Đường Cao Tốc | Angu',
+    title: 'Tường Chắn Âm Cao Tốc, Cầu, Đường Sắt | Angu',
     description: 'Nhà sản xuất tường chắn âm và tấm chắn âm cho đường cao tốc, khu công nghiệp, cầu và metro: STC 32–34, NRC 0.85, mạ kẽm nhúng nóng 15+ năm. Giá xuất xưởng, giao cảng Hồ Chí Minh và Hải Phòng.',
     keywords: 'tường chắn âm, tấm chắn âm, tấm cách âm, tường cách âm, tấm tiêu âm, chắn ồn đường cao tốc, giảm tiếng ồn nhà máy, cách âm cầu, cách âm metro, rào chắn tiếng ồn, tấm hấp âm kim loại, mạ kẽm nhúng nóng, panel chắn âm, xuất khẩu Việt Nam, nhà sản xuất tường chắn âm Trung Quốc, giá tường chắn âm, báo giá tấm chắn âm, STC 32–34, NRC 0.85, MOQ 50m2, FOB CIF Hải Phòng Hồ Chí Minh',
   },
@@ -40,13 +41,13 @@ const seoContent: Record<string, { title: string; description: string; keywords:
     keywords: 'กำแพงกันเสียง, แผงกั้นเสียง, แผงซับเสียง, แผงดูดซับเสียง, กำแพงกันเสียงทางด่วน, ลดเสียงโรงงาน, กั้นเสียงสะพาน, กั้นเสียงรถไฟฟ้า, รั้วกันเสียง, แผงกั้นเสียงโลหะ, ชุบกัลวาไนซ์ร้อน, แผงกั้นเสียงอลูมิเนียม, แผงกั้นเสียงไฟเบอร์กลาส, ส่งออกประเทศไทย, โรงงานกำแพงกันเสียงจีน, ราคากำแพงกันเสียง, STC 32–34, NRC 0.85, MOQ 50ตรม, FOB CIF แหลมฉบัง กรุงเทพ',
   },
   en: {
-    title: 'Noise Barrier Manufacturer — Highway, Rail & Bridge | Angu',
-    description: 'Noise barrier manufacturer: highway sound walls, industrial acoustic barriers, bridge & metro panels. Hot-dip galvanized, STC 32–34, NRC 0.85. Factory-direct, ships to Vietnam & Thailand.',
+    title: 'Noise Barrier Manufacturer for Highway, Rail & Bridge | Angu',
+    description: 'Metal, transparent and rail noise barriers for highway, bridge and metro projects. MOQ from 50 m², 10–20 day production, FOB Tianjin, ISO 9001 factory.',
     keywords: 'noise barrier, sound barrier, acoustic barrier, sound wall, noise wall, acoustic panel, sound absorbing panel, highway noise barrier, industrial noise barrier, bridge noise barrier, metro noise barrier, reflective noise barrier, absorptive noise barrier, hot-dip galvanized noise barrier, aluminum noise barrier, fiberglass acoustic panel, noise barrier manufacturer China, noise barrier supplier, noise barrier price, STC 32–34, NRC 0.85, MOQ 100sqm, FOB CIF Vietnam Thailand Southeast Asia',
   },
   zh: {
-    title: '公路与工业声屏障生产厂家 — 中国工厂直供 | 安固丝网',
-    description: '高品质声屏障生产厂家：公路声屏障、工厂降噪墙、桥梁地铁隔音板。热镀锌防腐，STC 32–34，NRC 0.85。工厂直供价，出口越南泰国。',
+    title: '声屏障厂家：公路、桥梁、轨道隔音屏障 | 安固丝网',
+    description: '安平 ISO 9001 工厂直供公路声屏障、桥梁透明隔音屏障、轨道交通隔音屏障，50 m² 起订，10–20 天生产，FOB 天津。',
     keywords: '声屏障, 隔音屏障, 隔音墙, 声屏障厂家, 公路声屏障, 高速声屏障, 工厂声屏障, 工厂降噪, 桥梁声屏障, 地铁声屏障, 反射型声屏障, 吸声型声屏障, 热镀锌声屏障, 铝板声屏障, 玻璃钢声屏障, 声屏障价格, 声屏障报价, 声屏障出口, 越南, 泰国, 东南亚, STC 32–34, NRC 0.85, MOQ 100平方米',
   },
   ms: {
@@ -355,6 +356,13 @@ export default async function NoiseBarrierPage({
       {/* 1. Hero — pure display, no form */}
       <HeroSection locale={locale} heroImage={heroImage} />
 
+      {/* 1b. 选型速览（SEO v2 C-01）：可引用的定义段 + 9 款对比表 + 正文内链到造价/插入损失文章。
+          放在首屏之后：搜索访客最先需要「这是什么、有哪几种、多少钱」，工厂实力放到后面。 */}
+      <SelectionGuide
+        locale={locale}
+        products={(catalog?.products || []).filter((p: any) => (p.categorySlug || p.category_slug) === 'noise-barrier')}
+      />
+
       {/* 2. Company Strength — factory images + stats + certifications */}
       <CompanyStrength locale={locale} factoryImages={factoryImages} certifications={certifications} />
 
@@ -374,7 +382,7 @@ export default async function NoiseBarrierPage({
           原来它排在规格表之后（桌面 6085 / 8882 ≈ 68%，移动 11712 / 15203 ≈ 77%），
           中段近万像素没有一个表单，全靠吸底条兜底。产品看完就是最自然的
           "报价"时机，规格表留给真正要核参数的人往下翻。 */}
-      <QuoteForm locale={locale} whatsapp={contactInfo.whatsapp} email={contactInfo.email} />
+      <QuoteForm locale={locale} whatsapp={contactInfo.whatsapp} email={contactInfo.email} categorySlug="noise-barrier" />
 
       {/* 8. Tech Spec */}
       <TechSpecSection locale={locale} />

@@ -134,7 +134,7 @@ export async function GET() {
   // 也就不会反映到 sitemap —— Google 读到 11-03 就认为「没变，不用回来」，改了等于白改。
   // 所以每次动这两处内容，必须在这里补一条日期。
   const PATH_LASTMOD: Record<string, string> = {
-    '/noise-barrier': '2026-11-28', // 补 2 条 FAQ（术语辨析、降噪量）
+    '/noise-barrier': '2026-12-03', // SEO v2：选型速览（定义段 + 9 款对比表 + 简繁同义词）
     '/noise-barrier/products': '2026-11-28', // metaDesc 改写 + 补 FAQ
   };
 

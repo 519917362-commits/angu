@@ -22,6 +22,7 @@
 import {NextResponse} from 'next/server';
 import type {NextRequest} from 'next/server';
 import {retiredLocales, locales} from '@/lib/routing';
+import {CATEGORY_LANDING} from '@/lib/pillars';
 
 const RETIRED_PREFIX = new RegExp(`^/(${retiredLocales.join('|')})(?=/|$)`);
 
@@ -82,6 +83,26 @@ const RETIRED_TO_CATEGORY: Record<string, string> = {
   'anti-drone-wire-mesh-1-5mm': 'wire-mesh',
 };
 
+/**
+ * 「品类名当成产品 slug」的地址：/{locale}/products/noise-barrier。
+ *
+ * 搜索引擎、外链和用户都习惯按 /products/<品类> 拼地址（SEO 方案里也是这么写的），
+ * 而本站的品类页在 /{locale}/<品类> 或 /{locale}/<品类>/products，那个地址会 404。
+ * 404 对已存在的内容是浪费：白丢一条可能拿到外链的入口。
+ *
+ * 只对 CATEGORY_LANDING 里登记过的品类生效，且必须先确认该 slug 不是在售产品
+ * （当前六个品类 slug 与全部产品 slug 无交集，新增品类时请再核一次）。
+ * 落到分类页而不是落地页：落地页是薄页，分类页才是承接检索意图的那张。
+ */
+function categoryRedirect(pathname: string): string | null {
+  const seg = pathname.split('/').filter(Boolean);
+  if (seg.length !== 3) return null;
+  if (!(locales as readonly string[]).includes(seg[0])) return null;
+  if (seg[1] !== 'products') return null;
+  const landing = (CATEGORY_LANDING as Record<string, string>)[seg[2]];
+  return landing ? `/${seg[0]}/${landing}` : null;
+}
+
 export function proxy(request: NextRequest) {
   const {pathname} = request.nextUrl;
 
@@ -109,6 +130,37 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = `/${seg[0]}/${RETIRED_TO_CATEGORY[seg[2]]}`;
     return NextResponse.redirect(url, 301);
+  }
+
+  // ── 品类名当产品 slug：301 到静态分类页 ──
+  const catTarget = categoryRedirect(pathname);
+  if (catTarget) {
+    const url = request.nextUrl.clone();
+    url.pathname = catTarget;
+    url.search = '';
+    return NextResponse.redirect(url, 301);
+  }
+
+  // ── /products?category=<品类>：301 到静态分类页 ──
+  // GSC「备用网页（有适当规范标记）」46 条里，这类参数页是主力：canonical 指向
+  // /products，自己拿不到排名，还反复被抓。站内早已不再链接它们，流量只来自
+  // 旧外链与历史索引 —— 直接 301 到对应的静态分类页，把信号并过去。
+  // 只在「只有 category、没有 search」时跳：带搜索词的是站内筛选状态，保持原样。
+  if (
+    seg.length === 2 &&
+    (locales as readonly string[]).includes(seg[0]) &&
+    seg[1] === 'products'
+  ) {
+    const params = request.nextUrl.searchParams;
+    const cat = params.get('category') || '';
+    const landing = (CATEGORY_LANDING as Record<string, string>)[cat];
+    if (landing && !params.get('search')) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${seg[0]}/${landing}`;
+      url.search = '';
+      return NextResponse.redirect(url, 301);
+    }
+    return NextResponse.next();
   }
 
   // ── 品类改名 301 ──
@@ -146,5 +198,6 @@ export const config = {
     '/:locale/protection-net/:path*',
     '/:locale/protection-net',
     '/:locale/products/:slug',
+    '/:locale/products',
   ],
 };
