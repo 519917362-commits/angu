@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { routing } from '@/lib/routing';
+import { routing, NOINDEX_LANDING_SLUGS } from '@/lib/routing';
 import { getSiteConfig, getCatalog } from '@/lib/api';
 import { COMPANY } from '@/lib/company';
 import { whatsappNumber } from '@/lib/channels';
@@ -40,6 +40,9 @@ export function generateStaticParams() {
 }
 
 const BASE_URL = COMPANY.siteUrl;
+
+/** 本页对应的品类 slug。是否 noindex 由 routing.ts 的 NOINDEX_LANDING_SLUGS 决定 */
+const PAGE_SLUG = 'fence';
 
 /** 首屏主推产品：整页的论证、规格表、结构化数据都以它为准 */
 const HERO_SLUG = 'anti-climb-fence-358';
@@ -99,7 +102,14 @@ export async function generateMetadata({
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
-    robots: { index: true, follow: true },
+    // 只接广告流量，不进自然索引：本页与 /{locale}/fence/products 抢同一批词，
+    // 而落地页刻意做薄（单一 SKU、无选型），留在索引里只会与分类页内耗。
+    // follow 保持 true —— noindex 不挡链接权重传递，也不影响 Ads 投放。
+    // 名单在 routing.ts，sitemap.xml 读同一份，恢复索引只改那里一处。
+    robots: {
+      index: !(NOINDEX_LANDING_SLUGS as readonly string[]).includes(PAGE_SLUG),
+      follow: true,
+    },
     alternates: {
       canonical: `${BASE_URL}${path}`,
       languages: Object.fromEntries([

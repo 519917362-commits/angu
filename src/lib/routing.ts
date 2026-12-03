@@ -58,3 +58,18 @@ export function isLandingPage(pathname: string | null | undefined): boolean {
 
 /** @deprecated 用 isLandingPage；保留别名避免一次性改爆所有调用点。 */
 export const isNoiseBarrierLanding = isLandingPage;
+
+/**
+ * 只接付费流量、不参与自然搜索的落地页。
+ *
+ * 这类页与同品类的分类页（/{slug}/products）抢同一批关键词，而落地页的内容
+ * 是刻意做薄的（只讲一个 SKU、没有选型与长文），留在索引里只会内耗：
+ * 两页互相稀释权重，还可能出现「落地页排在分类页前面」的结果 —— 广告访客
+ * 落地即走，自然访客却需要选型信息。加 noindex 后把搜索权重集中到分类页。
+ *
+ * 两处必须联动，所以收在这里当单一数据源：
+ * 1. 页面 generateMetadata 的 robots.index
+ * 2. sitemap.xml —— 提交 sitemap 又标 noindex 是矛盾信号，
+ *    GSC 会报「已提交的网址被 noindex 标记」，还浪费抓取预算
+ */
+export const NOINDEX_LANDING_SLUGS = ['fence'] as const;

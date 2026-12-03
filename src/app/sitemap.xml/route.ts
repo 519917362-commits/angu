@@ -1,4 +1,4 @@
-import { locales as fullLocales } from '@/lib/routing';
+import { locales as fullLocales, NOINDEX_LANDING_SLUGS } from '@/lib/routing';
 import { availableBlogLocales } from '@/lib/blog-locales';
 import { REVALIDATE_SECONDS, SITE_DATA_TAG } from '@/lib/api';
 import { PILLAR_SLUGS } from '@/lib/pillars';
@@ -152,12 +152,16 @@ export async function GET() {
     // 声屏障的产品分类页：与落地页分工不同（分类页管选型，落地页管工厂与案例），
     // 两张都要收录，否则从导航点进去的分类页永远进不了索引。
     ['/noise-barrier/products', 'weekly', '0.9'],
-    // 护栏网 /fence 自 2026-12-01 起与声屏障同构：/fence 是广告落地页
-    // （由下面的 PILLAR_SLUGS 循环收录），分类页在 /fence/products，
-    // 两张分工不同，都要收录——否则从导航点进去的分类页永远进不了索引。
+    // 护栏网 /fence 自 2026-12-01 起与声屏障同构：/fence 是广告落地页，
+    // 分类页在 /fence/products。落地页已 noindex（见 routing.ts 的
+    // NOINDEX_LANDING_SLUGS），所以只收录分类页。
     ['/fence/products', 'weekly', '0.9'],
-    // 品类支柱页（/gabion、/fence、/wire-mesh、/slope-protection、/natural-disaster-protection）
-    ...PILLAR_SLUGS.map((s) => [`/${s}`, 'weekly', '0.9'] as [string, string, string]),
+    // 品类支柱页（/gabion、/fence、/wire-mesh、/slope-protection、/natural-disaster-protection）。
+    // noindex 的落地页必须排除：sitemap 收录 + 页面 noindex 是互相矛盾的信号，
+    // GSC 会报「已提交的网址被 noindex 标记」，也浪费抓取预算。
+    ...(PILLAR_SLUGS as readonly string[])
+      .filter((s) => !(NOINDEX_LANDING_SLUGS as readonly string[]).includes(s))
+      .map((s) => [`/${s}`, 'weekly', '0.9'] as [string, string, string]),
     // /privacy 页面自身输出 noindex（法务页不需要排名），不应出现在 sitemap 里：
     // sitemap 收录 + 页面 noindex 是互相矛盾的信号，会浪费抓取预算并拉低 sitemap 可信度。
     ['/terms', 'yearly', '0.3'],
