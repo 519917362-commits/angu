@@ -87,20 +87,42 @@ function priceUnit(remark?: string): string {
  * priceRemark 会直接写两个价（如「steel $35 / aluminum $65」），此时必须以实际报价为准。
  * 否则富结果会显示 $35–$45，而页面铝制款标价 $65 —— 结构化数据与页面自相矛盾。
  */
-function priceRange(price: number, remark?: string): {low: number; high: number} {
+/**
+ * Product.category 用 Google 产品分类目录（taxonomy）的英文路径。
+ * 此前直接写本地化品类名（「丝网类」「แผงกั้นเสียง」），GSC 商家信息报告判为
+ * 「字段 category 中的值无效」。目录里没有声屏障/石笼的专门类目，按最接近的上级归类：
+ * 围栏/声屏障 → Fencing & Barriers（128），丝网/石笼/边坡 → Building Materials（115）。
+ */
+const GOOGLE_CATEGORY: Record<string, string> = {
+  fence: 'Hardware > Fencing & Barriers',
+  'noise-barrier': 'Hardware > Fencing & Barriers',
+  'wire-mesh': 'Hardware > Building Materials',
+  gabion: 'Hardware > Building Materials',
+  'slope-protection': 'Hardware > Building Materials',
+  'natural-disaster-protection': 'Hardware > Building Materials',
+};
+const GOOGLE_CATEGORY_BY_PRODUCT: Record<string, string> = {
+  'concert-crowd-barrier': 'Hardware > Fencing & Barriers > Safety & Crowd Control Barriers',
+};
+
+function priceRange(price: number, remark?: string): {low: number; high: number; count: number} {
   const quoted = (remark || '').match(/\$\s*\d+(?:\.\d+)?/g) || [];
   const amounts = quoted
     .map(s => Number(s.replace(/[^\d.]/g, '')))
     .filter(n => Number.isFinite(n) && n > 0);
   if (amounts.length >= 2) {
-    return {low: Math.min(price, ...amounts), high: Math.max(price, ...amounts)};
+    return {
+      low: Math.min(price, ...amounts),
+      high: Math.max(price, ...amounts),
+      count: new Set([price, ...amounts]).size,
+    };
   }
   // 只有一个挂牌价时，low = high = 挂牌价。
   // 旧版按 price × 1.35 归整出上限（$21 → $21–30），那个上限是编的：
   // 页面从头到尾只显示一个 $21/m²，富结果却告诉买家「可能报到 30」，两边对不上。
   // 真有价差的产品，把价格写进 unit（如 "per m² — $21 base / $35 with 4 mm skin"），
   // 上面的 amounts 分支会自动取实际最低/最高，不需要估算。
-  return {low: price, high: price};
+  return {low: price, high: price, count: 1};
 }
 
 /**
@@ -671,7 +693,10 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
     description: plainText(fullDesc, 320) || shortDesc,
     url: `${baseUrl}/${locale}/products/${product.slug}`,
     ...(product.sku ? { sku: product.sku } : {}),
-    category: categoryName,
+    category:
+      GOOGLE_CATEGORY_BY_PRODUCT[product.slug] ||
+      GOOGLE_CATEGORY[product.categorySlug] ||
+      'Hardware > Building Materials',
     brand: { '@type': 'Brand', name: 'Angu Wire Mesh' },
     // 用 @id 引用 layout 里那唯一一个 Organization 节点，不再内联一份同义实体
     manufacturer: { '@id': 'https://www.angumesh.com/#organization' },
@@ -689,7 +714,7 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
   if (typeof product.priceUsd === 'number' && product.priceUsd > 0) {
     const unit = priceUnit(product.priceRemark) || 'unit';
     // 区间口径：lowPrice 与页面可见挂牌价一致（起订配置），highPrice 见 priceRange 注释。
-    const {low: priceLow, high: priceHigh} = priceRange(product.priceUsd, product.priceRemark);
+    const {low: priceLow, high: priceHigh, count: offerCount} = priceRange(product.priceUsd, product.priceRemark);
     const leadTime = leadTimeRange(product.leadTimeDays);
     productLD.offers = {
       // 只有一个价时输出 Offer（price），有两个以上真实报价时才是 AggregateOffer。
@@ -697,7 +722,7 @@ export default async function ProductDetailPage({params}: ProductDetailPageProps
       // 但富结果会渲染成「$21.00 - $21.00」这种一看就是凑出来的区间。
       ...(priceLow === priceHigh
         ? {'@type': 'Offer' as const, price: priceLow, priceCurrency: 'USD'}
-        : {'@type': 'AggregateOffer' as const, lowPrice: priceLow, highPrice: priceHigh, priceCurrency: 'USD'}),
+        : {'@type': 'AggregateOffer' as const, lowPrice: priceLow, highPrice: priceHigh, offerCount, priceCurrency: 'USD'}),
       // 单价单位（m² / panel / roll …）必须显式声明，否则 AI 只能读到「$100」，
       // 无法回答「多少钱一平米」这类采购问题。
       priceSpecification: {
