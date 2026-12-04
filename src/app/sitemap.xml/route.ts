@@ -136,6 +136,7 @@ export async function GET() {
   const PATH_LASTMOD: Record<string, string> = {
     '/noise-barrier': '2026-12-03', // SEO v2：选型速览（定义段 + 9 款对比表 + 简繁同义词）
     '/noise-barrier/products': '2026-11-28', // metaDesc 改写 + 补 FAQ
+    '/solutions': '2026-12-03', // 整改：9 方案全展开 + 选型要点 + 产品对比表 + 页内报价表单
   };
 
   const pages: [string, string, string][] = [

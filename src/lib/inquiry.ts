@@ -20,7 +20,9 @@ export type InquiryLeadSource =
   /** 护栏网广告落地页 /{locale}/fence */
   | 'google_ads_fence'
   /** 移动端底部联系条的「报价」入口（任意页面，打开弹窗） */
-  | 'mobile_contact_bar';
+  | 'mobile_contact_bar'
+  /** 行业解决方案页 /{locale}/solutions 页底报价表单 */
+  | 'solutions_page';
 
 interface SubmitOptions {
   /** 入口来源：进入后台线索数据 + Google Ads 转化分析 */

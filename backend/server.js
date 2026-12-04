@@ -1510,6 +1510,8 @@ app.get('/api/catalog', (req, res) => {
         // 避免 sitemap 和页面各写一套、以后改一处忘一处。
         // light 模式（首页列表）用不到，故只挂全量分支。
         imageAlts: safeJsonParse(row.image_alts, {}),
+        // 解决方案页的产品对比表要显示交期（与详情接口同一列）
+        leadTimeDays: row.lead_time_days || '',
       };
     });
 
