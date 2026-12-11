@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/types/product';
 import { localeHref } from '@/lib/routing';
+import { industryCopy, industrySlugs } from '@/lib/noiseBarrierIndustries';
 
 /**
  * 声屏障落地页 · 选型速览（SEO v2 方案 C-01 / 6.1 / 8.1）。
@@ -13,21 +14,15 @@ import { localeHref } from '@/lib/routing';
  *
  * 数据口径（不得编造）：
  * - 价格、起订量：读 catalog（与产品页同源，后台调价自动跟随）。
- * - 高度、插入损失、交期：抄自 DB products.specifications_en / lead_time_days（2026-12-03 核对）。
- *   这三列不在 light catalog 里，改库时请同步这里。
+ * - 高度、插入损失和交期：读完整目录的 specifications 与 leadTimeDays，缺失时不估算。
  * - 不写 EN 1793 认证：站内只有 GB/T 19889 / ISO 717 的规格口径，EN 1793 仅「按询盘提供对应版本资料」。
  */
 
-const SPEC: Record<string, { height: string; il: string; lead: string }> = {
-  'highway-noise-barrier-3m': { height: '3.0 m', il: '10–15', lead: '10–20' },
-  'metal-upright-noise-barrier': { height: '2.0–4.0 m', il: '10–20', lead: '10–20' },
-  'equipment-noise-barrier-2.5m': { height: '2.5 m', il: '—', lead: '10–20' },
-  'factory-noise-barrier-4m': { height: '4.0 m', il: '12–18', lead: '15–25' },
-  'bridge-noise-barrier': { height: '2.0–3.0 m', il: '—', lead: '20–30' },
-  'rail-transit-noise-barrier': { height: '2.5–4.0 m', il: '12–16', lead: '15–25' },
-  'metal-bent-curved-noise-barrier': { height: '3.0–4.0 m', il: '15–25', lead: '15–25' },
-  'transparent-acrylic-glass-noise-barrier': { height: '2.0–3.0 m', il: '15–25', lead: '20–30' },
-  'fully-enclosed-noise-barrier': { height: '4.0–6.0 m', il: '20–30', lead: '30–45' },
+const PURCHASE_NOTE: Record<string, string> = {
+  en: 'Minimum orders and production lead times vary by model. Use the row for your chosen model; confirm custom configurations and shipping separately.',
+  zh: '起订量和生产交期按型号区分，以所选型号对应的表格行作为参考；非标规格与运输时间另行确认。',
+  vi: 'Số lượng tối thiểu và thời gian sản xuất thay đổi theo mẫu. Xem dòng của mẫu đã chọn và xác nhận riêng cấu hình tùy chỉnh và thời gian vận chuyển.',
+  th: 'ยอดสั่งขั้นต่ำและระยะเวลาผลิตแตกต่างกันตามรุ่น ให้ดูแถวของรุ่นที่เลือกและยืนยันสเปกพิเศษกับระยะเวลาขนส่งแยกต่างหาก',
 };
 
 /** 表格行序：先公路/通用，再桥梁轨道，最后高价型号 */
@@ -149,7 +144,7 @@ export function SelectionGuide({ locale, products }: { locale: string; products:
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {rows.map((p) => {
-                    const s = SPEC[p.slug];
+                    const s = p.specifications;
                     const name = p.names?.[locale] || p.names?.en || p.slug;
                     return (
                       <tr key={p.slug} className="hover:bg-slate-50">
@@ -158,10 +153,10 @@ export function SelectionGuide({ locale, products }: { locale: string; products:
                             {name}
                           </Link>
                         </th>
-                        <td className="px-4 py-3 whitespace-nowrap">{s?.height || '—'}</td>
-                        <td className="px-4 py-3 whitespace-nowrap">{s?.il || '—'}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{s?.panelHeight || s?.totalHeight || '—'}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{s?.insertionLoss?.replace(/\s*dB\(A\)/i, '') || '—'}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{p.moq ? `${p.moq} m²` : '—'}</td>
-                        <td className="px-4 py-3 whitespace-nowrap">{s ? `${s.lead} ${c.days}` : '—'}</td>
+                        <td className="px-4 py-3 whitespace-nowrap">{p.leadTimeDays?.trim() ? `${p.leadTimeDays.trim().replace(/\s*[-–]\s*/g, '–')} ${c.days}` : '—'}</td>
                         <td className="px-4 py-3 whitespace-nowrap">{p.priceUsd ? `USD ${p.priceUsd}/m²` : '—'}</td>
                       </tr>
                     );
@@ -169,10 +164,20 @@ export function SelectionGuide({ locale, products }: { locale: string; products:
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-slate-500 leading-relaxed">{c.note}</p>
+            <p className="mt-3 text-sm text-slate-700 leading-relaxed">{PURCHASE_NOTE[locale] || PURCHASE_NOTE.en}</p>
+            <p className="mt-2 text-xs text-slate-500 leading-relaxed">{c.note}</p>
           </>
         )}
 
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {industrySlugs.map((slug) => (
+            <li key={slug}>
+              <Link href={localeHref(locale, `/industries/${slug}`)} className="flex min-h-11 items-center rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-slate-50">
+                {industryCopy(locale, slug).title}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link href={localeHref(locale, '/blog/noise-barrier-cost-per-square-meter')} className="text-blue-700 font-medium hover:underline">
             {c.costLink} →

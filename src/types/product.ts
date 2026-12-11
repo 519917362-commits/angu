@@ -19,6 +19,8 @@ export interface ProductSpecifications {
   panelHeight?: string;
   panelWidth?: string;
   wallHeight?: string;
+  totalHeight?: string;
+  insertionLoss?: string;
   unitSize?: string;
   geotextile?: string;
   geogrid?: string;

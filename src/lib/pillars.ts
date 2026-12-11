@@ -513,7 +513,7 @@ export const PILLARS: Record<CategoryCopySlug, Record<string, PillarCopy>> = {
   // 所以 H1/正文写的是「两类系统怎么配合」，不是单个 SKU 的卖点。
   'natural-disaster-protection': {
     en: {
-      metaTitle: 'Natural Disaster Protection Net Systems — Slope & Gabion | Angu',
+      metaTitle: 'Natural Disaster Protection Net Systems — Slope & Gabion',
       metaDesc:
         'One supplier for two engineered lines: rockfall and slope protection nets up to 3000 kJ, and gabion boxes for bank and toe erosion. Factory-direct, ISO 9001.',
       h1: 'Natural Disaster Protection Net Systems',

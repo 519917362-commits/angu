@@ -59,7 +59,7 @@ export async function generateMetadata({params}: {params: Promise<{locale: strin
       ? 'Pengeluar ISO 9001: penghadang bunyi, kotak gabion, jaringan batu jatuh, pagar. Kilang Anping, eksport 30+ negara, penghantaran dalam 20 hari selepas deposit.'
       : locale === 'ar'
       ? 'مصنّع ISO 9001: حواجز صوتية، صناديق جابيون، شبكات حماية الصخور، سياجات. مصنع أنبينغ، تصدير 30+ دولة، الإنتاج خلال 20 يومًا من استلام الدفعة المقدمة.'
-      : 'ISO 9001 manufacturer of noise barriers, gabion, rockfall nets and fencing. Factory-direct from Anping, China. 30+ countries, shipping within 20 days of deposit receipt.',
+      : 'Compare factory-direct noise barriers, gabion boxes, rockfall nets and fencing. Browse specifications and request a project quote from Angu Wire Mesh.',
     // 不再输出 meta keywords：Google 自 2009 年起完全忽略，Bing 仅作作弊信号，
     // 唯一确定的效果是每页多几百字节。
     alternates: {

@@ -2,6 +2,7 @@ import { locales as fullLocales, NOINDEX_LANDING_SLUGS } from '@/lib/routing';
 import { availableBlogLocales } from '@/lib/blog-locales';
 import { REVALIDATE_SECONDS, SITE_DATA_TAG } from '@/lib/api';
 import { PILLAR_SLUGS } from '@/lib/pillars';
+import { industrySlugs } from '@/lib/noiseBarrierIndustries';
 
 const BACKEND = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 const BASE_URL = 'https://www.angumesh.com';
@@ -180,6 +181,9 @@ export async function GET() {
         priority: pri,
         lastmod: PATH_LASTMOD[path] ?? SITE_LASTMOD,
       }));
+    }
+    for (const industry of industrySlugs) {
+      urls.push(urlBlock({locale, path: `/industries/${industry}`, changefreq: 'monthly', priority: '0.8'}));
     }
     // Category filter pages (/products?category=xx) 不进 sitemap：
     // 这些页面的 canonical 指向 /products，提交它们与 canonical 自相矛盾且浪费抓取配额

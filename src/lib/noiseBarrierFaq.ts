@@ -34,7 +34,7 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     },
     {
       q: 'What is the Minimum Order Quantity (MOQ)?',
-      a: 'MOQ starts at 50 m² for standard acoustic panels; most specifications are 100 m². For large projects (>5,000 m²) we offer discounted pricing and phased delivery.',
+      a: 'Minimum order quantity depends on the model, not a site-wide minimum. Compare the equipment, standard metal, transparent and fully enclosed models in the selection table above. Confirm minimum quantities for custom configurations when requesting a quote.',
     },
     {
       q: 'What is the warranty policy?',
@@ -77,7 +77,7 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     },
     {
       q: '最小起订量 (MOQ) 是多少？',
-      a: '标准吸声板 MOQ 50 平方米起，主流规格 100 平方米。大型项目（>5,000 平方米）提供折扣与分批发货。',
+      a: '起订量按型号区分，不是全站统一值。设备声屏障、常用金属款、透明款和全封闭款请分别查看上方选型表。非标规格的起订量请在询价时确认。',
     },
     {
       q: '保修政策是什么？',
@@ -117,7 +117,7 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     },
     {
       q: 'Số lượng đặt hàng tối thiểu (MOQ) là bao nhiêu?',
-      a: 'MOQ từ 50 m² cho tấm chắn âm tiêu chuẩn, các mã phổ biến 100 m². Với dự án lớn (>5.000 m²), chúng tôi có giá chiết khấu và giao hàng theo đợt.',
+      a: 'Số lượng đặt hàng tối thiểu thay đổi theo mẫu. Xem bảng chọn mẫu ở trên để so sánh tấm chắn cho thiết bị, tấm kim loại, tấm trong suốt và hệ kín. Xác nhận số lượng cho cấu hình tùy chỉnh khi yêu cầu báo giá.',
     },
     {
       q: 'Chính sách bảo hành như thế nào?',
@@ -159,7 +159,7 @@ export const noiseBarrierFaqs: Record<string, FaqItem[]> = {
     },
     {
       q: 'จำนวนสั่งซื้อขั้นต่ำ (MOQ) เท่าไหร่?',
-      a: 'MOQ เริ่ม 50 ตร.ม. สำหรับแผงกั้นเสียงมาตรฐาน รุ่นที่ใช้บ่อย 100 ตร.ม. โครงการใหญ่ (>5,000 ตร.ม.) มีส่วนลดพิเศษและจัดส่งเป็นงวด',
+      a: 'ยอดสั่งขั้นต่ำขึ้นอยู่กับรุ่น ดูตารางด้านบนเพื่อเปรียบเทียบแผงสำหรับเครื่องจักร แผงโลหะ แผงโปร่งใส และระบบปิดล้อม สำหรับสเปกพิเศษให้ยืนยันยอดขั้นต่ำเมื่อขอใบเสนอราคา',
     },
     {
       q: 'นโยบายรับประกันเป็นอย่างไร?',

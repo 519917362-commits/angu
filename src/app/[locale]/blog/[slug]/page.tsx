@@ -133,7 +133,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   // 标题里出现两次品牌也不划算。超长时丢品牌，保留完整主题。
   const brandSuffix = locale === 'zh' ? '安固' : 'Angu';
   const titledWithBrand = `${cleanTitle} | ${brandSuffix}`;
-  const finalTitle = titledWithBrand.length <= 62 ? titledWithBrand : cleanTitle;
+  const finalTitle = titledWithBrand.length <= 60 ? titledWithBrand : cleanTitle;
 
   return generatePageMeta('blog', locale, `/${locale}/blog/${slug}`, {
     title: finalTitle,

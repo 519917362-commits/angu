@@ -147,7 +147,7 @@ export default async function NoiseBarrierPage({
   // Parallel data fetching
   const [catalog, siteConfig, nbData, blogPosts] = await Promise.all([
     // 落地页只渲染产品名/图/短描述，不读正文/规格/FAQ 大字段
-    getCatalog({ light: true }),
+    getCatalog(),
     getSiteConfig(),
     getNoiseBarrierData(),
     // 技术文章：用于「技术资料」区块（此前落地页一条博客链接都没有）
