@@ -78,9 +78,8 @@ const RETIRED_TO_CATEGORY: Record<string, string> = {
   // 不锈钢绳网两款（2mm/60mm、3mm/100mm，含动物园用途）：站内没有绳网类产品
   'stainless-steel-rope-net-2mm-60mm': 'wire-mesh',
   'zoo-stainless-rope-net-3mm-100mm': 'wire-mesh',
-  // 防护网两款（反坦克、反无人机）：均为不锈钢丝网，站内无对应 SKU
-  'anti-tank-wire-mesh-4mm': 'wire-mesh',
-  'anti-drone-wire-mesh-1-5mm': 'wire-mesh',
+  // 防坦克网、防无人机网 2026-12-21 已重新上架（原 301 到 wire-mesh 的规则随之下线；
+  // 恢复上架时必须同步删这里的映射，否则中间件 301 会把刚发布的商品页整页挡死）
 };
 
 /**
