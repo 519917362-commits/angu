@@ -58,6 +58,7 @@ const STADIUM_COURT = 'stadium-fence-50mm';
 const TEMP_AU = 'temporary-fence-au-2100x2400';
 const TEMP_US = 'temporary-fence-us-6x10';
 const CROWD_BARRIER = 'concert-crowd-barrier';
+const BLAST_BARRIER = 'heavy-duty-blast-barrier-2.5m';
 
 /**
  * 关键词一律用产品特有用语，不用 gabion、fence、镀锌、丝网 这类泛词，
@@ -223,6 +224,56 @@ export const BLOG_PRODUCT_LINKS: Record<string, BlogProductLinks> = {
       {pattern: /\b868\b|\bdouble[- ]wire\b/i, slug: DOUBLE_WIRE_868},
     ],
     related: [STADIUM_COURT, CHAIN_LINK, DOUBLE_WIRE_868, ANTI_CLIMB_358],
+  },
+  /**
+   * Y 型柱带刺绳周界长文（2026-12-24 第二批）。
+   * 「Y-arm / Y-post」是本商品独有说法，358 与 razor 在正文里分别承担
+   * 「网片那一层」与「顶部换成刀片」两条路径，刀片刺绳商品页因此也被内接一次。
+   */
+  'perimeter-security-fence-height-guide': {
+    rules: [
+      {pattern: /\bY[- ](?:arm|post)s?\b|45° arm/i, slug: ARMED_358},
+      {pattern: /\b358 (?:welded )?(?:anti-?climb )?(?:panel|mesh|fence|grid|aperture)\b/i, slug: ANTI_CLIMB_358},
+      {pattern: /\brazor (?:coil|wire)\b/i, slug: RAZOR_COIL},
+    ],
+    related: [ARMED_358, ANTI_CLIMB_358, RAZOR_COIL, BLAST_BARRIER],
+  },
+  /**
+   * 北美临时围栏长文（2026-12-24 第二批）。
+   * 「6 ft × 10 ft」就是本篇主商品的模块名；AU 只锚在「Australian 2100 × 2400 mm panel」
+   * 这个完整说法上，避免正文里出现 Australian 一词时被误插。
+   */
+  'north-american-temporary-fence-guide': {
+    rules: [
+      {pattern: /\b6 ft × 10 ft\b|\b6 x 10\b|\btemporary fenc(?:e|ing)\b/i, slug: TEMP_US},
+      {pattern: /\bAustralian 2100 × 2400 mm panel\b|\bAustralian temporary fenc(?:e|ing)\b/i, slug: TEMP_AU},
+    ],
+    related: [TEMP_US, TEMP_AU, CROWD_BARRIER],
+  },
+  /**
+   * 人群护栏长文（2026-12-24 第二批）。
+   * 主锚点就是 crowd control barrier；第二条把「临时网片不是人群栏」这句
+   * 明确写进正文，顺手把临时围栏商品接上。
+   */
+  'crowd-control-barrier-guide': {
+    rules: [
+      {pattern: /\bcrowd[- ]control barrier|\bstage barrier|\bcrowd barrier/i, slug: CROWD_BARRIER},
+      {pattern: /\btemporary fence panel/i, slug: TEMP_US},
+    ],
+    related: [CROWD_BARRIER, TEMP_US, TEMP_AU],
+  },
+  /**
+   * 重型防爆栏长文（2026-12-24 第二批）。
+   * 本篇是全线最高客单价商品（280 美元/延米），同时把 358 与 Y 型柱这两档
+   * 「外围该用的东西」链回去，避免只留一个出口。
+   */
+  'anti-ram-blast-barrier-guide': {
+    rules: [
+      {pattern: /\bblast barrier|\bheavy[- ]duty (?:anti[- ]blast )?barrier/i, slug: BLAST_BARRIER},
+      {pattern: /\b358 (?:welded )?(?:anti-?climb )?(?:panel|mesh|fence|grid|aperture)\b/i, slug: ANTI_CLIMB_358},
+      {pattern: /\btopped anti-?climb (?:perimeter|fence|panel)\b|\b358 on Y-arm\b/i, slug: ARMED_358},
+    ],
+    related: [BLAST_BARRIER, ARMED_358, ANTI_CLIMB_358, DOUBLE_WIRE_868],
   },
 };
 
