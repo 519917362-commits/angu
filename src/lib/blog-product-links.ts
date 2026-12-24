@@ -48,6 +48,11 @@ const UPRIGHT_NB = 'metal-upright-noise-barrier';
 const CURVED_NB = 'metal-bent-curved-noise-barrier';
 const TRANSPARENT_NB = 'transparent-acrylic-glass-noise-barrier';
 const ENCLOSED_NB = 'fully-enclosed-noise-barrier';
+// 周界安防（2026-12-24 358 长文）：358 网片、带 45° Y 型支架的高配版、作为对照的 868 双丝、刀片刺绳
+const ANTI_CLIMB_358 = 'anti-climb-fence-358';
+const ARMED_358 = 'security-fence-barbed-top';
+const DOUBLE_WIRE_868 = 'double-wire-fence-868';
+const RAZOR_COIL = 'razor-barbed-wire-bto22';
 
 /**
  * 关键词一律用产品特有用语，不用 gabion、fence、镀锌、丝网 这类泛词，
@@ -156,6 +161,25 @@ export const BLOG_PRODUCT_LINKS: Record<string, BlogProductLinks> = {
       {pattern: /\bfactory noise barrier\b|厂界声屏障|厂房声屏障/i, slug: FACTORY_NB},
     ],
     related: [UPRIGHT_NB, HIGHWAY_NB, FACTORY_NB, BRIDGE_NB],
+  },
+  /**
+   * 358 防攀爬护栏长文（2026-12-24）。
+   *
+   * 锚文本一律用只在安防品类里出现的说法（358 panel、45° Y-arm、868 double wire），
+   * 不用 fence / mesh / 围栏 这类泛词，否则正文里「临时围栏」「球场勾花网」这些
+   * 与该商品无关的句子会被变成锚文本。
+   *
+   * MAX_INLINE_PRODUCT_LINKS = 3：四条规则按商业价值排序，第三条命中后第四条
+   * （刀片刺绳）通常不再插入，它靠页尾产品卡承接。
+   */
+  '358-anti-climb-fence-guide': {
+    rules: [
+      {pattern: /\b358 (?:welded )?(?:anti-?climb )?(?:panel|mesh|fence|line)\b|\banti-climb fence\b|358 ?网片|358 ?防攀爬/i, slug: ANTI_CLIMB_358},
+      {pattern: /\b(?:45° )?Y[- ]arm(?: posts?)?\b|\bY[- ]post\b|Y ?型柱|Y ?型支架/i, slug: ARMED_358},
+      {pattern: /\b868 double wire\b|\bdouble[- ]wire\b|868 ?双丝|双丝护栏/i, slug: DOUBLE_WIRE_868},
+      {pattern: /\bconcertina\b|BTO-22|蛇腹形|刀片刺绳/i, slug: RAZOR_COIL},
+    ],
+    related: [ANTI_CLIMB_358, ARMED_358, DOUBLE_WIRE_868, RAZOR_COIL],
   },
 };
 
