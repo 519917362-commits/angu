@@ -53,6 +53,11 @@ const ANTI_CLIMB_358 = 'anti-climb-fence-358';
 const ARMED_358 = 'security-fence-barbed-top';
 const DOUBLE_WIRE_868 = 'double-wire-fence-868';
 const RAZOR_COIL = 'razor-barbed-wire-bto22';
+// 2026-12-24 三篇护栏网长文（868 / 澳洲临时围栏 / 球场勾花网）新增的商品锚点
+const STADIUM_COURT = 'stadium-fence-50mm';
+const TEMP_AU = 'temporary-fence-au-2100x2400';
+const TEMP_US = 'temporary-fence-us-6x10';
+const CROWD_BARRIER = 'concert-crowd-barrier';
 
 /**
  * 关键词一律用产品特有用语，不用 gabion、fence、镀锌、丝网 这类泛词，
@@ -180,6 +185,44 @@ export const BLOG_PRODUCT_LINKS: Record<string, BlogProductLinks> = {
       {pattern: /\bconcertina\b|BTO-22|蛇腹形|刀片刺绳/i, slug: RAZOR_COIL},
     ],
     related: [ANTI_CLIMB_358, ARMED_358, DOUBLE_WIRE_868, RAZOR_COIL],
+  },
+  /**
+   * 868 双丝护栏长文（2026-12-24）。
+   * 「868」「double wire」是本品类专有用语；chain link 在正文里指的就是勾花网本身，
+   * 不会产生误伤（这篇文章里 chain link 只出现在对比语境）。
+   */
+  '868-double-wire-fence-guide': {
+    rules: [
+      {pattern: /\b868\b|\bdouble[- ]wire\b/i, slug: DOUBLE_WIRE_868},
+      {pattern: /\b358 (?:welded )?(?:anti-?climb )?(?:panel|mesh|fence|profile)\b/i, slug: ANTI_CLIMB_358},
+      {pattern: /\bchain[- ]link (?:fence|mesh)\b|\bchain link\b/i, slug: CHAIN_LINK},
+    ],
+    related: [DOUBLE_WIRE_868, ANTI_CLIMB_358, CHAIN_LINK, WELDED_MESH],
+  },
+  /**
+   * 澳洲临时围栏长文（2026-12-24）。
+   * 第三条锚点用 crowd barrier，正文第 5 节专门把「周界网片」与「人群护栏」分开，
+   * 避免读者把没有承重等级的临时网片当crowd control 用。
+   */
+  'australian-temporary-fence-guide': {
+    rules: [
+      {pattern: /\btemporary fenc(?:e|ing)\b/i, slug: TEMP_AU},
+      {pattern: /\bNorth American (?:temporary )?fenc(?:e|ing)\b|\bNorth American panels?\b/i, slug: TEMP_US},
+      {pattern: /\bcrowd(?:[- ]control)? barrier(?:s)?\b|\bcrowd control panel\b/i, slug: CROWD_BARRIER},
+    ],
+    related: [TEMP_AU, TEMP_US, CROWD_BARRIER],
+  },
+  /**
+   * 球场勾花网长文（2026-12-24）。
+   * 868 / 358 在本文里是「不该用在球门后面」的反面对照，链接它们同时把流量导到高价商品。
+   */
+  'sports-court-fence-specification-guide': {
+    rules: [
+      {pattern: /\bsports court (?:fence|fencing|chain link)\b|\bcourt fence\b/i, slug: STADIUM_COURT},
+      {pattern: /\bchain[- ]link (?:fence|mesh)\b|\bchain link\b/i, slug: CHAIN_LINK},
+      {pattern: /\b868\b|\bdouble[- ]wire\b/i, slug: DOUBLE_WIRE_868},
+    ],
+    related: [STADIUM_COURT, CHAIN_LINK, DOUBLE_WIRE_868, ANTI_CLIMB_358],
   },
 };
 
